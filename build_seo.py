@@ -6,7 +6,7 @@ SHOTLAB SEO static generator.
 Reads RECIPES / RECIPE_META / MODELS from index.html (single source of truth),
 mirrors the JavaScript model-prompt converters in Python, and generates:
 
-  recipes/{id}.html            40 individual SEO landing pages
+  recipes/{id}.html            63 individual SEO landing pages
   recipes/index.html           directory of all techniques
   guides/models-2026.html      2026 AI video model comparison guide
   assets/seo.css               shared deep-dark cinematic stylesheet
@@ -723,7 +723,7 @@ def footer_html(kind):
     if kind == "guide":
         links = [
             ("../index.html", "레시피 라이브러리"),
-            ("../recipes/index.html", "전체 기법 40선"),
+            ("../recipes/index.html", "전체 기법 63선"),
             ("../sitemap.xml", "사이트맵"),
         ]
     elif kind == "recipes_index":
@@ -735,7 +735,7 @@ def footer_html(kind):
     else:
         links = [
             ("../index.html", "레시피 라이브러리"),
-            ("index.html", "전체 기법 40선"),
+            ("index.html", "전체 기법 63선"),
             ("../guides/models-2026.html", "모델 비교 가이드"),
             ("../sitemap.xml", "사이트맵"),
         ]
@@ -971,7 +971,7 @@ def recipe_page(r, recipes, affiliate, packs):
         <h2>더 보기</h2>
         <div class="link-list">
           <a href="../index.html#deck={rid}"><span>메인에서 이 기법 샷 리스트로 담기</span><span>→</span></a>
-          <a href="index.html"><span>40개 기법 전체 목록</span><span>→</span></a>
+          <a href="index.html"><span>{len(recipes)}개 기법 전체 목록</span><span>→</span></a>
           <a href="../guides/models-2026.html"><span>2026 AI 영상 모델 비교 가이드</span><span>→</span></a>
         </div>
       </section>
@@ -1032,9 +1032,9 @@ def recipe_page(r, recipes, affiliate, packs):
 
 
 def recipes_index_page(recipes):
-    title = "AI 영상 연출 기법 40선 전체 목록 — 카메라 무빙·프롬프트 | SHOTLAB"
+    title = f"AI 영상 연출 기법 {len(recipes)}선 전체 목록 — 카메라 무빙·프롬프트 | SHOTLAB"
     desc = (
-        "SHOTLAB AI 영상 연출 기법 40개를 카테고리·화면비·조명별로 한눈에 정리한 디렉토리. "
+        f"SHOTLAB AI 영상 연출 기법 {len(recipes)}개를 카테고리·화면비·조명별로 한눈에 정리한 디렉토리. "
         "돌리 인, 오빗, 드론 풀백, 돌리 줌, 매크로 프로브, 수중 빛내림 등 기법별 실사 AI 클립과 모델별 프롬프트 링크."
     )
     canonical = f"{BASE}/recipes/"
@@ -1276,7 +1276,7 @@ def guide_page(models, recipes, affiliate):
 
   <section class="seo-card">
     <h2>기법별 프롬프트로 바로 이동</h2>
-    <div class="chips">{quick_links}<a class="chip" href="../recipes/index.html">전체 40개 보기 →</a></div>
+    <div class="chips">{quick_links}<a class="chip" href="../recipes/index.html">전체 {len(recipes)}개 보기 →</a></div>
   </section>
 </main>
 {footer_html("guide")}

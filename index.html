@@ -2473,6 +2473,8 @@ button, input, select { font-family: inherit; }
   .cs-vbadge { top: 5px; left: 27px; font-size: 7px; padding: 1px 4px; gap: 3px; }
   .cs-pill-vid { font-size: 8px; padding: 0 3px; }
   .cs-board-vcount { font-size: 9.5px; }
+  .cs-board-meta { flex-wrap: wrap; row-gap: 4px; }
+  .cs-board-name { flex: 1 1 auto; min-width: 0; }
   .cs-tile-body { flex-direction: column; align-items: flex-start; gap: 3px; padding: 5px 7px 6px; }
   .cs-slash { font-size: 9.5px; padding: 1px 4px; }
   .cs-kr { width: 100%; font-size: 10.5px; }
@@ -2614,7 +2616,7 @@ button, input, select { font-family: inherit; }
       <button class="nl-chip" data-nl="쇼츠 1초 후킹">쇼츠 1초 후킹</button>
     </div>
     <div class="result-meta">
-      <span id="recipe-count-label">40개 표시 중</span>
+      <span id="recipe-count-label">63개 표시 중</span>
       <span id="recipe-match-note">카드 클릭 → 모델별 프롬프트 변환 · 복사</span>
     </div>
     <div class="recipe-grid" id="recipe-grid"></div>
@@ -3324,6 +3326,167 @@ button, input, select { font-family: inherit; }
       feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (framed through doorway)',
       prompt: 'Cinematic frame-within-frame static composition looking slowly forward through a dark arched doorway into a brightly sunlit courtyard where sheer white linen curtains billow gently in the breeze, strong warm-cool contrast, soft wind sound.',
       tip: '어두운 전경 프레임(문틀·아치)과 밝은 배경의 명암 대비를 만들고 "frame within frame"을 명시하세요.'
+    },
+    {
+      cat: '인물', title: '어깨 너머 샷 (OTS)', en: 'OVER-THE-SHOULDER OTS', mp4: 'over_the_shoulder.mp4',
+      need: '"대화 상대의 어깨 너머로 인물 표정을 담아 시청자를 대화 속에 앉아 있는 듯 몰입시킬 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (over-the-shoulder framing)',
+      prompt: 'Cinematic over-the-shoulder shot inside a dimly lit Seoul coffee shop at dusk, sharp focus on a young woman reacting softly while the blurred shoulder and profile of her conversation partner frame the left edge, shallow depth of field, warm ambient tones.',
+      tip: '전경 어깨는 화면 가장자리에 흐리게 두고 상대 얼굴에 초점을 맞추세요. sharp focus on [subject], blurred shoulder in foreground를 꼭 적으세요.'
+    },
+    {
+      cat: '공간', title: '웜즈아이 뷰 (지면 초로우 앵글)', en: 'WORM\'S-EYE VIEW', mp4: 'worm_eye_view.mp4',
+      need: '"카메라를 바닥에 눕히고 위를 올려다보며 건물과 인물을 압도적으로 크게 보여줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling Camera Move(Tilt Up)',
+      prompt: 'Extreme worm\'s-eye view camera resting flat on wet asphalt looking straight up past towering glass skyscrapers converging toward a dramatic sunset sky, a solitary runner strides overhead with dramatic perspective, subtle wind and city hum.',
+      tip: 'camera resting flat on the ground looking straight up처럼 카메라 위치를 먼저 못 박고, 수직 수렴선이 강한 빌딩숲을 배경에 두세요.'
+    },
+    {
+      cat: '감정', title: '극초근접 눈동자 (ECU)', en: 'EXTREME CLOSE-UP EYE ECU', mp4: 'extreme_closeup_eye.mp4',
+      need: '"눈동자 하나에 반사된 도시 불빛과 떨림을 담아 긴장·감정을 극한으로 몰아갈 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Seedance 2.5 (extreme close-up eye ECU)',
+      prompt: 'Hyper-detailed extreme close-up of a woman\'s eye reflecting glowing neon city lights at night, iris dilating subtly with a single tear catching amber light, razor-shallow focus, intimate cinematic tension.',
+      tip: 'extreme close-up of a single eye와 iris reflecting [light]를 함께 쓰고, 속눈썹·홍채에 초점을 고정하세요.'
+    },
+    {
+      cat: '공간', title: '리딩 라인 (소실점 구도)', en: 'LEADING LINES', mp4: 'leading_lines.mp4',
+      need: '"복도·다리·기찻길처럼 선이 한 점으로 모여 시선을 주인공에게 끌어당길 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (leading lines vanishing point)',
+      prompt: 'Cinematic wide symmetrical shot down a long illuminated futuristic subway platform with crisp architectural leading lines pulling the eye straight to a lone traveler standing at the vanishing point, soft echoing footsteps and train breeze.',
+      tip: 'leading lines pulling the eye to [subject] at the vanishing point처럼 선의 방향과 도착점을 함께 적으면 구도가 정확해져요.'
+    },
+    {
+      cat: '공간', title: '네거티브 스페이스 (여백 구도)', en: 'NEGATIVE SPACE', mp4: 'negative_space.mp4',
+      need: '"피사체를 구석에 작게 두고 거대한 여백으로 고독·미니멀 감성을 강조할 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (minimal negative space composition)',
+      prompt: 'Minimalist fine-art cinema wide shot, a tiny figure wearing a red coat stands far in the lower right corner against vast misty white salt flats and pale overcast sky occupying 85 percent negative space, tranquil wind ambience.',
+      tip: 'vast negative space를 화면 비율(%)과 함께 적고, 피사체는 모서리 쪽에 작게 배치하세요.'
+    },
+    {
+      cat: '인물', title: '투샷 (대화·대치 구도)', en: 'TWO-SHOT CONVERSATION', mp4: 'two_shot_conversation.mp4',
+      need: '"두 인물을 한 화면에 나란히 담아 대화·대립 관계와 긴장감을 보여줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (balanced two-shot dialogue)',
+      prompt: 'Balanced medium two-shot inside a warm vintage diner booth at night, an unnamed man and woman seated across a wooden table from each other, dramatic side-lit profiles, rain streaming down the window behind them, subtle tense atmosphere, cinematic lighting.',
+      tip: 'both characters in profile facing each other처럼 두 사람의 배치를 적어야 한 화면에 균형 있게 담겨요.'
+    },
+    {
+      cat: '공간', title: '대칭 중앙 구도 (원포인트)', en: 'SYMMETRICAL CENTER', mp4: 'symmetrical_center.mp4',
+      need: '"호텔 로비·복도처럼 완벽한 좌우 대칭과 중앙 배치로 정돈된 아름다움을 만들 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (dead-center symmetrical composition)',
+      prompt: 'Wes Anderson-inspired dead-center symmetrical architectural shot of a pastel hotel grand lobby with a concierge standing perfectly centered under a brass chandelier, crisp straight horizon, subtle playful chime and calm atmosphere.',
+      tip: 'dead-center symmetrical composition과 perfectly centered를 넣고, 화면 수평과 중앙선을 정확히 맞추세요.'
+    },
+    {
+      cat: '공간', title: '하이퍼랩스 (이동 타임랩스)', en: 'HYPERLAPSE', mp4: 'hyperlapse.mp4',
+      need: '"도시 거리를 빠르게 종단하며 낮→밤, 시간의 압축과 흐름을 시원하게 보여줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (urban hyperlapse time-lapse)',
+      prompt: 'Dynamic urban hyperlapse gliding rapidly forward down a bustling Seoul crosswalk from golden sunset into glowing blue-hour neon traffic light trails, smooth stabilized forward motion, fast-forwarded city energy.',
+      tip: '고정 카메라 타임랩스와 달리 gliding forward down [street]처럼 이동 동사를 넣어야 하이퍼랩스가 돼요.'
+    },
+    {
+      cat: '제품', title: '레터럴 슬라이더 (수평 이동)', en: 'LATERAL SLIDER PASS', mp4: 'slider_lateral.mp4',
+      need: '"제품 앞을 미끄러지듯 옆으로 지나가며 전경 잎·기둥을 걷어내듯 리빌할 때"',
+      feature: 'Veo 3.1 / Runway Camera Control(Horizontal), Kling Camera Move(Left/Right), Seedance 2.5',
+      prompt: 'Silky smooth horizontal motorized slider shot drifting slowly sideways behind lush dark green leaves to reveal a sunlit luxury ceramic espresso cup steaming on a travertine stone table, refined commercial cinema lighting.',
+      tip: 'motorized slider drifting sideways로 수평 이동을 명시하고, 전경에 잎·기둥을 두어 지나가는 깊이감을 만드세요.'
+    },
+    {
+      cat: '공간', title: '삼분할 구도 (룰 오브 써즈)', en: 'RULE OF THIRDS', mp4: 'rule_of_thirds.mp4',
+      need: '"피사체를 화면 3분할 선 위에 두어 안정적이고 자연스러운 시선 균형을 만들 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (rule of thirds composition)',
+      prompt: 'Textbook cinematic rule-of-thirds wide shot on a coastal cliff at golden hour, a lone lighthouse keeper positioned cleanly on the right vertical third line looking out across calm ocean waves on the lower third, gentle seagulls and breeze.',
+      tip: 'positioned on the right vertical third line처럼 분할선 위치를 구체적으로 적으면 구도가 정확하게 잡혀요.'
+    },
+    {
+      cat: '인물', title: '카우보이 샷 (아메리칸 샷)', en: 'COWBOY SHOT / AMERICAN SHOT', mp4: 'cowboy_shot.mp4',
+      need: '"허벅지 중간부터 머리까지 담아 인물의 자세와 준비된 분위기를 가득 보여줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (cowboy shot mid-thigh up)',
+      prompt: 'Cinematic cowboy shot framed from mid-thigh up on a dusty windswept street at sunset, a confident coat-wearing protagonist stands ready with subtle camera micro-push-in, billowing coat hem, classic western heroic mood.',
+      tip: 'framed from mid-thigh up를 꼭 넣으세요. 허벅지 중간에서 잘리는 카우보이 샷은 액션·웨스턴에 잘 어울려요.'
+    },
+    {
+      cat: '공간', title: '이스태블리싱 샷 (공간 오프닝)', en: 'ESTABLISHING SHOT', mp4: 'establishing_shot.mp4',
+      need: '"영상 도입부에서 장소·시간·전체 분위기를 와이드 한 컷으로 먼저 알려줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (wide establishing opener)',
+      prompt: 'Grand cinematic establishing wide shot of a glowing snow-covered alpine village nestled below misty mountain peaks at blue hour, warm lights twinkling in windows, gentle falling snow and tranquil atmosphere.',
+      tip: '첫 3초 안에 장소·시간대·날씨를 다 보여 주세요. grand establishing wide shot of [place] at [time]이 기본 공식이에요.'
+    },
+    {
+      cat: '제품', title: '인서트 샷 (디테일 강조)', en: 'INSERT SHOT / DETAIL', mp4: 'insert_shot.mp4',
+      need: '"열쇠·편지·반지처럼 사건의 단서가 되는 소품 디테일을 클로즈업으로 짚어 줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (narrative insert close-up)',
+      prompt: 'Crisp narrative insert shot tight on a gloved hand slowly placing an antique brass key onto a dark mahogany table beside a sealed envelope, dramatic warm desk lamp pool of light, subtle wood clink sound.',
+      tip: 'tight insert close-up of [object]로 소품 하나만 화면에 두고, 손·배경은 단순하게 정리하세요.'
+    },
+    {
+      cat: '전환', title: '전경 가림막 리빌 (와이프)', en: 'FOREGROUND REVEAL / WIPE', mp4: 'foreground_reveal.mp4',
+      need: '"기둥·벽 같은 전경 가림막이 지나가며 숨어 있던 장면을 짠 하고 드러낼 때"',
+      feature: 'Veo 3.1 / Runway Camera Control(Horizontal), Kling Camera Move, Seedance 2.5',
+      prompt: 'Smooth cinematic horizontal tracking wipe gliding behind a dark concrete pillar to seamlessly reveal a breathtaking illuminated neon rooftop terrace overlooking a sparkling city skyline at night.',
+      tip: 'gliding behind a dark foreground pillar to reveal [scene]처럼 가림막→리빌 순서를 문장으로 명확히 적으세요.'
+    },
+    {
+      cat: '전환', title: '프리즈 프레임 (순간 정지)', en: 'FREEZE FRAME', mp4: 'freeze_frame.mp4',
+      need: '"공중 동작이 갑자기 멈춰 선 한순간을 뽑아 강한 엔딩·후킹 컷으로 쓸 때"',
+      feature: 'Veo 3.1 / Seedance 2.5 (timeline freeze), Runway Gen-4.5, 편집기 프리즈 프레임',
+      prompt: 'High-energy street dance leap shot bursting in crisp motion then dramatically hitting a razor-sharp mid-air freeze frame while glowing dust motes float gently, stylish music-video punch effect.',
+      tip: 'hits a razor-sharp mid-air freeze frame처럼 정지 구간을 문장에 넣고, 편집기에서 해당 프레임을 캡처해도 좋아요.'
+    },
+    {
+      cat: '감정', title: '키아로스쿠로 (극단 명암 대비)', en: 'CHIAROSCURO LIGHTING', mp4: 'chiaroscuro_lighting.mp4',
+      need: '"빛과 어둠을 극단적으로 대비시켜 필름 누아르의 드라마틱한 분위기를 만들 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (film noir chiaroscuro lighting)',
+      prompt: 'Moody film-noir chiaroscuro portrait inside a dark room, a single sharp venetian blind beam slices warm light across half a detective\'s thoughtful face while drifting cigarette smoke curls through deep shadows.',
+      tip: 'single sharp beam of light와 deep shadows를 함께 적고, 배경을 어둡게 만들어 명암 대비를 확실히 주세요.'
+    },
+    {
+      cat: '감정', title: '림 라이트 (역광 윤곽 할로)', en: 'RIM LIGHT HALO', mp4: 'rim_light_halo.mp4',
+      need: '"역광으로 머리카락·어깨 윤곽에 황금빛 테두리를 만들어 따뜻하고 신비로운 인물을 담을 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (golden-hour rim light halo)',
+      prompt: 'Dreamy emotional cinema close-medium shot, dazzling golden-hour backlight creates a glowing luminous halo rim light around a woman\'s windblown hair and shoulders against deep dark teal shadows, slow hair motion.',
+      tip: 'backlight creates a glowing halo around [subject]와 deep dark teal shadows처럼 역광과 어두운 배경을 같이 적으세요.'
+    },
+    {
+      cat: '공간', title: '버즈아이 (수직 조감도)', en: 'BIRD\'S-EYE URBAN', mp4: 'bird_eye_urban.mp4',
+      need: '"하늘 위 90° 수직에서 내려다보며 차·우산·인파가 패턴처럼 움직이는 도시를 담을 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling Camera Move(Tilt Down), 드론 90° 하향',
+      prompt: 'Hypnotic straight-down 90-degree bird\'s-eye aerial shot hovering directly above a bustling rainy city crosswalk where colorful umbrellas glide geometrically like living patterns across wet dark asphalt.',
+      tip: 'straight-down 90-degree bird\'s-eye aerial처럼 각도를 숫자로 못 박아야 사선으로 흐르지 않아요.'
+    },
+    {
+      cat: '감정', title: '창문 이중 반사 (윈도 리플렉션)', en: 'WINDOW REFLECTION', mp4: 'reflection_window.mp4',
+      need: '"창문·유리에 비친 도시 불빛과 안쪽 인물을 겹쳐 서정적이고 쓸쓸한 이중 레이어를 만들 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (window glass double reflection)',
+      prompt: 'Poetic cinematic shot looking into a rain-streaked train window at twilight, softly layered reflection of glowing passing city lights overlapping a pensive passenger\'s face inside, gentle rhythmic train ambience.',
+      tip: 'layered reflection ... overlapping [subject]\'s face처럼 반사층과 인물을 한 문장에 넣어 겹침을 지정하세요.'
+    },
+    {
+      cat: '공간', title: '파노라믹 초광각 (시네마스코프)', en: 'PANORAMIC ULTRA-WIDE', mp4: 'panoramic_ultrawide.mp4',
+      need: '"사막·산맥·도시 전경을 가로로 길게 펼쳐 영화관 스크린 같은 스케일을 만들 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (ultra-wide anamorphic panorama)',
+      prompt: 'Breathtaking ultra-wide anamorphic desert landscape at dawn, vast sculpted golden sand dunes stretching to the horizon with a tiny caravan moving peacefully across the ridge, sweeping epic scale.',
+      tip: 'ultra-wide anamorphic을 넣고 피사체를 작게, 지평선을 화면 아래 3분할에 두면 웅장함이 살아요.'
+    },
+    {
+      cat: '감정', title: '셔터 드래그 (잔상 모션)', en: 'SHUTTER DRAG / MOTION SMEAR', mp4: 'shutter_drag.mp4',
+      need: '"주인공만 선명하게 두고 주변 인파·불빛을 잔상으로 흘려 몽환적 속도감을 줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Seedance 2.5 (slow shutter drag smear)',
+      prompt: 'Wong Kar-wai inspired step-printed slow shutter drag shot inside a crowded neon night market, an unnamed woman in a crimson dress moves steadily in crisp focus while passersby streak past as dreamy smeared light trails.',
+      tip: 'step-printed slow shutter drag와 passersby streak past as smeared light trails를 함께 적어야 잔상 질감이 나와요.'
+    },
+    {
+      cat: '전환', title: '배럴 롤 (360° 회전)', en: 'BARREL ROLL ROTATION', mp4: 'barrel_roll.mp4',
+      need: '"화면이 360° 빙글 돌며 현실감을 흔드는 인셉션·SF 같은 전환을 만들 때"',
+      feature: 'Veo 3.1 / Runway Camera Control(Roll), Kling Camera Move(Roll), Seedance 2.5',
+      prompt: 'Mind-bending slow 360-degree camera barrel roll spinning smoothly down the center of a futuristic glowing white architectural corridor with an unnamed calm traveler walking forward, surreal sci-fi bass hum.',
+      tip: 'slow 360-degree camera barrel roll spinning smoothly처럼 회전 각도와 방향을 명시하고, 수직선이 있는 복도를 배경으로 쓰세요.'
+    },
+    {
+      cat: '공간', title: '틸트시프트 (미니어처 효과)', en: 'TILT-SHIFT MINIATURE', mp4: 'tilt_shift_miniature.mp4',
+      need: '"실제 풍경을 장난감 모형처럼 작아 보이게 만드는 미니어처 효과를 줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Seedance 2.5 (tilt-shift miniature effect)',
+      prompt: 'Charming tilt-shift miniature effect aerial shot looking down at a sunny bustling European harbor town where tiny boats, red buses, and pedestrians move briskly like handcrafted toy models.',
+      tip: 'tilt-shift miniature effect와 like handcrafted toy models를 함께 쓰고, 위에서 내려다보는 구도를 고르세요.'
     }
   ];
 
@@ -4016,6 +4179,328 @@ button, input, select { font-family: inherit; }
     "reveal": "sheer white linen curtains billowing gently in the sunlit courtyard",
     "hailuo": "Push in",
     "lockedOff": false
+  },
+  "over_the_shoulder": {
+    "light": ["골든아워"],
+    "lens": ["표준"],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a subtle over-the-shoulder push-in past the blurred shoulder",
+    "audio": "warm cafe ambience, soft chatter, gentle cup clinks",
+    "bgm": "soft warm lo-fi piano",
+    "sfx": "subtle cup clink and soft cafe murmur",
+    "start": "a blurred shoulder and profile framing the left edge of a dusk coffee shop",
+    "reveal": "a young woman reacting softly in sharp focus across the table",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "worm_eye_view": {
+    "light": ["골든아워"],
+    "lens": ["광각"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "an extreme worm's-eye view looking straight up from ground level",
+    "audio": "wet asphalt city ambience, wind, distant traffic hum",
+    "bgm": "rising epic ambient synth",
+    "sfx": "city wind whoosh and soft footsteps overhead",
+    "start": "wet asphalt filling the bottom of frame looking up between towers",
+    "reveal": "towering glass skyscrapers converging toward a dramatic sunset sky as a runner strides overhead",
+    "hailuo": "Tilt up",
+    "lockedOff": false
+  },
+  "extreme_closeup_eye": {
+    "light": ["네온"],
+    "lens": ["매크로"],
+    "mood": "긴장",
+    "ratio": "9:16",
+    "move": "a razor-shallow slow push into the iris",
+    "audio": "quiet night city hum, soft breath, faint rain",
+    "bgm": "tense low drone",
+    "sfx": "subtle heartbeat thump",
+    "start": "a woman's eye filling the frame with blurred neon bokeh",
+    "reveal": "the iris dilating as neon city lights reflect sharply in the pupil",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "leading_lines": {
+    "light": ["네온"],
+    "lens": ["광각"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a slow smooth forward glide along the leading lines toward the vanishing point",
+    "audio": "soft echoing footsteps, distant train rumble, station breeze",
+    "bgm": "sleek minimal synth pulse",
+    "sfx": "train breeze and echoing footsteps",
+    "start": "a symmetrical illuminated subway platform with converging lines",
+    "reveal": "a lone traveler standing at the vanishing point centered in frame",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "negative_space": {
+    "light": ["자연광", "안개"],
+    "lens": ["광각"],
+    "mood": "쓸쓸",
+    "ratio": "16:9",
+    "move": "a locked-off minimalist wide hold with barely perceptible drift",
+    "audio": "tranquil wind over open salt flats, faint distant breeze",
+    "bgm": "sparse ambient piano",
+    "sfx": "soft wind gust",
+    "start": "vast pale salt flats and overcast sky filling the frame",
+    "reveal": "a tiny figure in a red coat standing far in the lower right corner",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "two_shot_conversation": {
+    "light": ["로우키"],
+    "lens": ["표준"],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a locked-off balanced two-shot holding both profiles",
+    "audio": "diner room tone, rain streaming on the window, soft background murmur",
+    "bgm": "slow moody saxophone",
+    "sfx": "rain patter on glass and faint thunder",
+    "start": "two characters facing each other across a diner booth table",
+    "reveal": "tense eye contact with rain streaming down the window between them",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "symmetrical_center": {
+    "light": ["자연광"],
+    "lens": ["표준"],
+    "mood": "고급",
+    "ratio": "16:9",
+    "move": "a slow symmetrical push-in down the lobby center line",
+    "audio": "calm grand hotel lobby room tone, faint footsteps, soft chime",
+    "bgm": "whimsical playful chamber strings",
+    "sfx": "soft chime and light footsteps",
+    "start": "a pastel hotel lobby perfectly centered under a brass chandelier",
+    "reveal": "a concierge standing dead center in crisp bilateral symmetry",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "hyperlapse": {
+    "light": ["골든아워", "네온"],
+    "lens": ["광각"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a fast smooth hyperlapse gliding forward down the crosswalk",
+    "audio": "fast-forwarded city traffic whoosh, crosswalk signals, bustling crowd",
+    "bgm": "driving electronic beat",
+    "sfx": "quick whoosh transitions and traffic rush",
+    "start": "a bustling Seoul crosswalk at golden sunset",
+    "reveal": "glowing blue-hour neon traffic light trails streaking ahead",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "slider_lateral": {
+    "light": ["자연광"],
+    "lens": ["표준"],
+    "mood": "고급",
+    "ratio": "16:9",
+    "move": "a silky smooth horizontal slider drift sideways behind foreground leaves",
+    "audio": "quiet sunlit studio room tone, soft ceramic clink",
+    "bgm": "refined minimal lounge groove",
+    "sfx": "soft leaf brush and gentle slide whoosh",
+    "start": "lush dark green leaves filling the foreground",
+    "reveal": "a sunlit ceramic espresso cup steaming on a travertine stone table",
+    "hailuo": "Pan left",
+    "lockedOff": false
+  },
+  "rule_of_thirds": {
+    "light": ["골든아워"],
+    "lens": ["광각"],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a locked-off wide composition with the subject on the right third",
+    "audio": "calm ocean waves, gentle seagulls, coastal breeze",
+    "bgm": "serene cinematic piano",
+    "sfx": "soft waves and distant seagull cry",
+    "start": "a coastal cliff at golden hour with a lighthouse keeper on the right third line",
+    "reveal": "calm ocean waves rolling across the lower third",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "cowboy_shot": {
+    "light": ["골든아워"],
+    "lens": ["표준"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a subtle micro push-in on the mid-thigh-up cowboy frame",
+    "audio": "dusty wind on an empty western street, distant boots and spurs",
+    "bgm": "classic western guitar twang",
+    "sfx": "billowing coat fabric and wind gusts",
+    "start": "a coat-wearing protagonist framed from mid-thigh up on a dusty sunset street",
+    "reveal": "a confident ready stance as the coat hem billows in the wind",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "establishing_shot": {
+    "light": ["자연광"],
+    "lens": ["광각"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a slow gentle aerial-style push forward over the alpine village",
+    "audio": "gentle falling snow hush, distant village bells, cold mountain wind",
+    "bgm": "warm orchestral holiday strings",
+    "sfx": "soft snow breeze and faint village ambience",
+    "start": "a grand wide view of a snow-covered alpine village below misty peaks at blue hour",
+    "reveal": "warm lights twinkling in the windows through gently falling snow",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "insert_shot": {
+    "light": ["로우키"],
+    "lens": ["매크로"],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a locked-off tight insert hold with subtle focus settle",
+    "audio": "quiet dark room tone, soft wood clink of a brass key",
+    "bgm": "sparse suspenseful cello",
+    "sfx": "delicate brass key clink on mahogany",
+    "start": "a gloved hand holding an antique brass key over a dark mahogany table",
+    "reveal": "the key placed beside a sealed envelope in a warm pool of desk lamplight",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "foreground_reveal": {
+    "light": ["네온"],
+    "lens": ["광각"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a smooth horizontal tracking wipe gliding behind a dark pillar to reveal the view",
+    "audio": "night city ambience, distant traffic hum, soft wind on a rooftop",
+    "bgm": "sleek cinematic synth swell",
+    "sfx": "soft whoosh as the pillar passes",
+    "start": "a dark concrete pillar filling the frame",
+    "reveal": "an illuminated neon rooftop terrace overlooking a sparkling city skyline",
+    "hailuo": "Pan left",
+    "lockedOff": false
+  },
+  "freeze_frame": {
+    "light": ["자연광"],
+    "lens": ["표준"],
+    "mood": "코믹/역동",
+    "ratio": "9:16",
+    "move": "an energetic burst of motion snapping into a crisp frozen mid-air hold",
+    "audio": "whoosh of motion, sudden music stop punch, floating dust shimmer",
+    "bgm": "punchy hip-hop beat stopping on the freeze",
+    "sfx": "sharp impact freeze and dust sparkle",
+    "start": "a street dancer mid-leap bursting in crisp motion",
+    "reveal": "a razor-sharp mid-air freeze frame with glowing dust motes suspended",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "chiaroscuro_lighting": {
+    "light": ["로우키"],
+    "lens": ["표준"],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a locked-off chiaroscuro portrait with drifting smoke",
+    "audio": "quiet dark room tone, faint ticking clock, soft exhale",
+    "bgm": "low smoky noir jazz",
+    "sfx": "soft curling smoke and distant thunder",
+    "start": "a dark room with a single venetian blind beam slicing across a detective's face",
+    "reveal": "half the face lit in warm light while deep shadows swallow the rest",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "rim_light_halo": {
+    "light": ["골든아워", "역광"],
+    "lens": ["망원"],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a slow gentle push-in with windblown hair catching the backlight",
+    "audio": "soft outdoor breeze, gentle warm air, distant quiet",
+    "bgm": "emotional cinematic strings",
+    "sfx": "delicate wind through hair",
+    "start": "deep dark teal shadows behind a woman's silhouette",
+    "reveal": "a glowing golden halo rim light wrapping her windblown hair and shoulders",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "bird_eye_urban": {
+    "light": ["자연광"],
+    "lens": ["광각"],
+    "mood": "고급",
+    "ratio": "16:9",
+    "move": "a hypnotic locked-off straight-down bird's-eye aerial hover",
+    "audio": "rain on asphalt, umbrellas pattering, muffled city traffic below",
+    "bgm": "hypnotic minimal electronic pulse",
+    "sfx": "rain shimmer and distant car horn",
+    "start": "a rainy city crosswalk seen straight down from directly above",
+    "reveal": "colorful umbrellas gliding geometrically across wet dark asphalt",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "reflection_window": {
+    "light": ["네온"],
+    "lens": ["표준"],
+    "mood": "쓸쓸",
+    "ratio": "16:9",
+    "move": "a slow gentle push toward the rain-streaked train window",
+    "audio": "gentle rhythmic train ambience, soft rain streaks on glass",
+    "bgm": "melancholic solo piano",
+    "sfx": "subtle train clatter and rain patter",
+    "start": "a rain-streaked train window at twilight",
+    "reveal": "glowing city lights refracted across a pensive passenger's face",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "panoramic_ultrawide": {
+    "light": ["골든아워"],
+    "lens": ["아나모픽"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a sweeping panoramic ultra-wide slow drift across the dunes",
+    "audio": "vast desert wind, faint distant camel bells, open air",
+    "bgm": "epic sweeping orchestral theme",
+    "sfx": "soft sand wind",
+    "start": "endless sculpted golden sand dunes stretching to the horizon at dawn",
+    "reveal": "a tiny caravan moving peacefully across the ridge",
+    "hailuo": "Pan left",
+    "lockedOff": false
+  },
+  "shutter_drag": {
+    "light": ["네온"],
+    "lens": ["표준"],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a locked-off half-shutter drag hold with motion smearing in the crowd",
+    "audio": "crowded night market hum, distant chatter, sizzling street food",
+    "bgm": "dreamy slow lo-fi loop",
+    "sfx": "smeared crowd whoosh and soft neon hum",
+    "start": "a crowded neon night market with a woman in a crimson dress standing still",
+    "reveal": "passersby streaking past as dreamy smeared light trails",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "barrel_roll": {
+    "light": ["자연광"],
+    "lens": ["광각"],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a slow smooth 360-degree camera barrel roll down the corridor center line",
+    "audio": "surreal sci-fi bass hum, echoing footsteps, airy reverb",
+    "bgm": "deep ambient sci-fi drone",
+    "sfx": "low bass swell and corridor echo",
+    "start": "a futuristic glowing white architectural corridor centered in frame",
+    "reveal": "the entire frame rolls 360 degrees around a calm traveler walking forward",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "tilt_shift_miniature": {
+    "light": ["자연광"],
+    "lens": ["망원"],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a slow high-angle aerial drift over the miniature-like harbor town",
+    "audio": "sunny harbor ambience, distant tiny boat horns, gentle breeze",
+    "bgm": "playful light acoustic melody",
+    "sfx": "tiny boat horn and soft harbor bustle",
+    "start": "aerial view looking down at a sunny European harbor town",
+    "reveal": "tiny boats, red buses and pedestrians moving like handcrafted toy models",
+    "hailuo": "Tracking",
+    "lockedOff": false
   }
 };
   RECIPES.forEach(r => {
@@ -4023,7 +4508,7 @@ button, input, select { font-family: inherit; }
     Object.assign(r, RECIPE_META[r.id] || {});
   });
 
-  // ===== v15: Slash short codes on all 40 recipes =====
+  // ===== v15: Slash short codes on all 63 recipes (v18: +23) =====
   const RECIPE_SLASH = {
   "dolly_in": "DollyIn",
   "dolly_out": "DollyOut",
@@ -4064,7 +4549,30 @@ button, input, select { font-family: inherit; }
   "parallax_2d": "Parallax",
   "top_down_flatlay": "FlatLay",
   "high_angle_vulnerable": "HighAngle",
-  "frame_within_frame": "FrameInFrame"
+  "frame_within_frame": "FrameInFrame",
+  "over_the_shoulder": "OverShoulder",
+  "worm_eye_view": "WormsEye",
+  "extreme_closeup_eye": "EyeECU",
+  "leading_lines": "LeadingLines",
+  "negative_space": "NegativeSpace",
+  "two_shot_conversation": "TwoShot",
+  "symmetrical_center": "Symmetry",
+  "hyperlapse": "Hyperlapse",
+  "slider_lateral": "LateralSlider",
+  "rule_of_thirds": "RuleOfThirds",
+  "cowboy_shot": "CowboyShot",
+  "establishing_shot": "Establishing",
+  "insert_shot": "InsertShot",
+  "foreground_reveal": "ForegroundReveal",
+  "freeze_frame": "FreezeFrame",
+  "chiaroscuro_lighting": "Chiaroscuro",
+  "rim_light_halo": "RimLight",
+  "bird_eye_urban": "BirdsEye",
+  "reflection_window": "WindowReflection",
+  "panoramic_ultrawide": "UltraWide",
+  "shutter_drag": "ShutterDrag",
+  "barrel_roll": "BarrelRoll",
+  "tilt_shift_miniature": "TiltShift"
 };
   RECIPES.forEach(r => { r.slash = RECIPE_SLASH[r.id] || r.id.replace(/_/g, ''); });
 
@@ -4130,6 +4638,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "low_angle",
+        "video": "series/rally/low_angle.mp4",
         "slash": "/LowAngle",
         "name": "로우 앵글",
         "kr": "위압적 정면 공격",
@@ -4163,6 +4672,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "close_up",
+        "video": "series/rally/close_up.mp4",
         "slash": "/CloseUp",
         "name": "드라이버 클로즈업",
         "kr": "결연한 선글라스 표정",
@@ -4179,6 +4689,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "tracking",
+        "video": "series/rally/tracking.mp4",
         "slash": "/Tracking",
         "name": "측면 트래킹",
         "kr": "나란히 달리는 측면",
@@ -4195,6 +4706,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "drone",
+        "video": "series/rally/drone.mp4",
         "slash": "/Drone",
         "name": "부감 드론",
         "kr": "숲길 S코스 부감",
@@ -4228,6 +4740,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "epic_pullback",
+        "video": "series/rally/epic_pullback.mp4",
         "slash": "/EpicPullback",
         "name": "에픽 풀백",
         "kr": "절벽 산길 대장정 풀백",
@@ -4244,6 +4757,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "telephoto",
+        "video": "series/rally/telephoto.mp4",
         "slash": "/Telephoto",
         "name": "망원 관찰",
         "kr": "소나무 틈 망원 관찰",
@@ -4315,6 +4829,7 @@ button, input, select { font-family: inherit; }
     "shots": [
       {
         "file": "establishing",
+        "video": "series/midcentury/establishing.mp4",
         "slash": "/Establishing",
         "name": "광장 설정샷",
         "kr": "테라코타 광장 진입",
@@ -4382,6 +4897,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "over_shoulder",
+        "video": "series/midcentury/over_shoulder.mp4",
         "slash": "/OverShoulder",
         "name": "오버 숄더",
         "kr": "골목 끝 트램 시선",
@@ -4398,6 +4914,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "closeup_eyes",
+        "video": "series/midcentury/closeup_eyes.mp4",
         "slash": "/CloseUp",
         "name": "눈동자 클로즈업",
         "kr": "광장 비친 눈동자",
@@ -4414,6 +4931,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "low_hero",
+        "video": "series/midcentury/low_hero.mp4",
         "slash": "/LowAngle",
         "name": "로우 히어로",
         "kr": "아치와 야자수 로우",
@@ -4481,6 +4999,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "silhouette",
+        "video": "series/midcentury/silhouette.mp4",
         "slash": "/Silhouette",
         "name": "역광 실루엣",
         "kr": "아치 문틀 노을 실루엣",
@@ -4497,6 +5016,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "pullback_end",
+        "video": "series/midcentury/pullback_end.mp4",
         "slash": "/PullbackEnd",
         "name": "엔딩 풀백",
         "kr": "지붕 위로 멀어지는 엔딩",
@@ -4568,6 +5088,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "low_monolith",
+        "video": "series/luxury_ad/low_monolith.mp4",
         "slash": "/LowAngle",
         "name": "로우 모놀리스",
         "kr": "거대한 검은 모놀리스",
@@ -4601,6 +5122,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "overhead",
+        "video": "series/luxury_ad/overhead.mp4",
         "slash": "/Overhead",
         "name": "탑뷰 대칭",
         "kr": "금색 캡 수직 대칭",
@@ -4617,6 +5139,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "probe_slide",
+        "video": "series/luxury_ad/probe_slide.mp4",
         "slash": "/ProbeLens",
         "name": "프로브 슬라이드",
         "kr": "물방울 위 프로브 활공",
@@ -4633,6 +5156,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "silhouette",
+        "video": "series/luxury_ad/silhouette.mp4",
         "slash": "/BacklitRim",
         "name": "백라이트 림",
         "kr": "앰버 한 줄기 실루엣",
@@ -4700,6 +5224,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "tilt_reveal",
+        "video": "series/luxury_ad/tilt_reveal.mp4",
         "slash": "/TiltUp",
         "name": "틸트 업 리빌",
         "kr": "돌에서 금색 캡까지",
@@ -4716,6 +5241,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "packshot_end",
+        "video": "series/luxury_ad/packshot_end.mp4",
         "slash": "/PackshotEnd",
         "name": "엔딩 팩샷",
         "kr": "여백 남긴 정면 팩샷",
@@ -4753,6 +5279,7 @@ button, input, select { font-family: inherit; }
     "shots": [
       {
         "file": "wide_establishing",
+        "video": "series/cyberpunk/wide_establishing.mp4",
         "slash": "/WideNight",
         "name": "와이드 나이트",
         "kr": "네온 골목 한복판",
@@ -4820,6 +5347,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "mirror_puddle",
+        "video": "series/cyberpunk/mirror_puddle.mp4",
         "slash": "/MirrorPuddle",
         "name": "물웅덩이 미러",
         "kr": "물웅덩이에 뒤집힌 네온",
@@ -4836,6 +5364,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "over_shoulder",
+        "video": "series/cyberpunk/over_shoulder.mp4",
         "slash": "/OverShoulder",
         "name": "오버 숄더",
         "kr": "증기 복도 끝 엘리베이터",
@@ -4903,6 +5432,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "top_down",
+        "video": "series/cyberpunk/top_down.mp4",
         "slash": "/TopDown",
         "name": "탑다운 교차로",
         "kr": "교차로 위 수직 부감",
@@ -4919,6 +5449,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "silhouette_rain",
+        "video": "series/cyberpunk/silhouette_rain.mp4",
         "slash": "/NeonSilhouette",
         "name": "네온 실루엣",
         "kr": "증기 터널 역광 빗줄기",
@@ -4935,6 +5466,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "drone_rise",
+        "video": "series/cyberpunk/drone_rise.mp4",
         "slash": "/DroneRise",
         "name": "드론 라이즈",
         "kr": "홀로그램 빌딩 수직 상승",
