@@ -850,6 +850,9 @@ button, input, select { font-family: inherit; }
   grid-template-columns: 1fr;
   gap: 10px;
 }
+/* Keep off-screen wide/list cards out of the render tree (mobile memory) */
+.recipe-grid.wide-view .shot-card,
+.recipe-grid.list-view .shot-card { content-visibility: auto; contain-intrinsic-size: auto 300px; }
 .recipe-grid.list-view .shot-card {
   flex-direction: row;
   align-items: stretch;
@@ -2396,6 +2399,112 @@ button, input, select { font-family: inherit; }
 
   .pack-strip { margin: 0; padding: 12px 11px 11px; }
 }
+
+/* ===== v15: Shot Cheat Sheet — viral series boards ===== */
+.cs-head { margin-bottom: 10px; }
+.cs-eyebrow { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; color: var(--amber-bright); margin-bottom: 3px; }
+.cs-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.cs-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+.cs-title-sub { margin: 0; font-size: 12.5px; color: var(--text-sub); }
+.cs-series-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.cs-series-pill { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--text-sub); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .15s; }
+.cs-pill-emoji { font-size: 15px; line-height: 1; }
+.cs-pill-count { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; color: var(--text-mute); }
+.cs-series-pill:hover { border-color: var(--line-strong); color: var(--text); transform: translateY(-1px); }
+.cs-series-pill.active { background: linear-gradient(135deg, #f59e0b, #f97316); border-color: transparent; color: #08090c; font-weight: 800; box-shadow: 0 8px 22px rgba(245,158,11,.22); }
+.cs-series-pill.active .cs-pill-count { color: rgba(8,9,12,.62); }
+.cs-board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 9px; }
+.cs-board-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cs-board-en { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .08em; color: var(--text-mute); white-space: nowrap; }
+.cs-board-name { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-board-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--amber-bright); border: 1px solid rgba(245,158,11,.35); background: var(--amber-soft); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+.cs-board-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cs-copy-all { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--amber); background: var(--amber); color: #08090c; font-size: 12px; font-weight: 800; cursor: pointer; transition: filter .15s; white-space: nowrap; }
+.cs-copy-all:hover { filter: brightness(1.08); }
+.cs-copy-all svg { width: 13px; height: 13px; }
+.cs-hint { font-size: 10.5px; color: var(--text-mute); white-space: nowrap; }
+.cs-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1100px) { .cs-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cs-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; } }
+.cs-tile { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; cursor: pointer; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease; min-width: 0; }
+.cs-tile:hover, .cs-tile:focus-visible { transform: translateY(-2px); border-color: rgba(245,158,11,.55); background: var(--surface-hover); box-shadow: 0 14px 30px rgba(0,0,0,.38); outline: none; }
+.cs-thumb { position: relative; aspect-ratio: 16/9; background: #06070a; overflow: hidden; }
+.cs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.cs-tile:hover .cs-thumb img { transform: scale(1.035); }
+.cs-thumb-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.34) 0%, transparent 34%, transparent 72%, rgba(0,0,0,.28) 100%); pointer-events: none; }
+.cs-num { position: absolute; top: 6px; left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: .04em; color: #f8fafc; background: rgba(8,9,12,.72); border: 1px solid rgba(255,255,255,.16); border-radius: 5px; padding: 1.5px 5px; backdrop-filter: blur(6px); }
+.cs-copy-ico { position: absolute; top: 5px; right: 5px; width: 26px; height: 26px; border-radius: 7px; border: 1px solid rgba(255,255,255,.18); background: rgba(8,9,12,.72); color: #e2e8f0; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); transition: all .14s; }
+.cs-copy-ico:hover { border-color: var(--amber); color: var(--amber-bright); background: rgba(8,9,12,.9); }
+.cs-copy-ico svg { width: 12px; height: 12px; }
+.cs-tile-body { display: flex; align-items: center; gap: 6px; padding: 7px 8px 8px; min-width: 0; }
+.cs-slash { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--amber-bright); background: var(--amber-soft); border: 1px solid rgba(245,158,11,.34); border-radius: 5px; padding: 1.5px 5px; line-height: 1.35; white-space: nowrap; }
+.cs-kr { font-size: 11px; font-weight: 500; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.cs-refs-wrap { margin-top: 12px; padding: 10px 12px 11px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; }
+@media (max-width: 640px) {
+  .cs-title { font-size: 18px; }
+  .cs-title-sub { font-size: 11.5px; }
+  .cs-series-bar { gap: 5px; margin-bottom: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; -webkit-overflow-scrolling: touch; }
+  .cs-series-bar::-webkit-scrollbar { display: none; }
+  .cs-series-pill { height: 32px; padding: 0 11px; font-size: 11.5px; flex: 0 0 auto; }
+  .cs-pill-emoji { font-size: 13px; }
+  .cs-board-bar { margin-bottom: 7px; }
+  .cs-board-en { display: none; }
+  .cs-hint { display: none; }
+  .cs-copy-all { height: 31px; font-size: 11px; padding: 0 10px; }
+  .cs-tile-body { flex-direction: column; align-items: flex-start; gap: 3px; padding: 5px 7px 6px; }
+  .cs-slash { font-size: 9.5px; padding: 1px 4px; }
+  .cs-kr { width: 100%; font-size: 10.5px; }
+  .cs-refs-wrap { margin-top: 9px; padding: 9px 9px 10px; }
+}
+.cs-refs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.cs-refs-title { font-size: 12px; font-weight: 700; color: var(--text); }
+.cs-refs-title em { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .08em; color: var(--amber-bright); margin-right: 6px; }
+.cs-refs-note { font-size: 10.5px; color: var(--text-mute); }
+.cs-refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-ref-card { flex: 1 1 220px; max-width: 340px; display: flex; align-items: center; gap: 9px; padding: 6px 8px 6px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; text-align: left; color: inherit; transition: border-color .14s, background .14s, transform .14s; min-width: 0; font-family: inherit; }
+.cs-ref-card:hover { border-color: var(--amber); background: var(--surface-hover); transform: translateY(-1px); }
+.cs-ref-thumb { width: 96px; flex: 0 0 96px; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #050608; display: block; }
+.cs-ref-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-ref-info { min-width: 0; display: block; }
+.cs-ref-title { display: block; font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-ref-desc { display: block; font-size: 10px; color: var(--text-mute); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-ref-badge { display: inline-block; margin-top: 3px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--amber-bright); background: var(--amber-soft); border: 1px solid rgba(245,158,11,.3); border-radius: 4px; padding: 0 4px; line-height: 1.5; }
+@media (max-width: 560px) { .cs-ref-card { flex-basis: 100%; max-width: none; } .cs-ref-thumb { width: 104px; flex-basis: 104px; } }
+
+/* Cheat-sheet shot / reference modal */
+.cs-modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.cs-modal-backdrop.open { display: flex; }
+.cs-modal { width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.7); display: grid; grid-template-columns: 1.05fr .95fr; position: relative; }
+@media (max-width: 820px) { .cs-modal { grid-template-columns: 1fr; max-height: 94vh; } }
+.cs-modal-close { position: absolute; top: 10px; right: 10px; z-index: 5; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-strong); background: rgba(8,9,12,.8); color: var(--text); font-size: 17px; cursor: pointer; }
+.cs-modal-close:hover { border-color: var(--amber); color: var(--amber-bright); }
+.cs-modal-media { background: #050608; position: relative; display: flex; align-items: center; border-right: 1px solid var(--line); }
+.cs-modal-media img { width: 100%; height: 100%; object-fit: contain; display: block; max-height: 82vh; }
+@media (max-width: 820px) { .cs-modal-media { border-right: none; border-bottom: 1px solid var(--line); } .cs-modal-media img { max-height: 44vh; } }
+.cs-modal-num { position: absolute; left: 10px; top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #fff; background: rgba(8,9,12,.75); border: 1px solid rgba(255,255,255,.16); border-radius: 6px; padding: 2px 7px; }
+.cs-modal-info { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cs-modal-series { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .08em; color: var(--amber-bright); padding-right: 30px; }
+.cs-modal-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.cs-modal-label { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--amber-bright); background: var(--amber-soft); border: 1px solid rgba(245,158,11,.4); border-radius: 6px; padding: 2px 8px; }
+.cs-modal-name { font-size: 19px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+.cs-modal-kr { font-size: 12.5px; color: var(--text-sub); margin-top: -4px; }
+.cs-modal-box { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #d6dce8; line-height: 1.55; }
+.cs-modal-box-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .06em; color: var(--text-mute); text-transform: uppercase; margin-bottom: 4px; }
+.cs-modal-btns { display: flex; gap: 7px; }
+.cs-modal-btns .btn-primary, .cs-modal-btns .btn-secondary { height: 36px; font-size: 12.5px; }
+.cs-modal .model-tabs { margin-bottom: 0; flex-wrap: wrap; overflow: visible; row-gap: 4px; }
+.cs-modal .modal-prompt { min-height: 96px; font-size: 11.5px; }
+.cs-modal .cta-affiliate { padding: 9px 11px; }
+.cs-modal .cta-affiliate-main { font-size: 12.5px; }
+.cs-ref-modal .cs-modal-media img { max-height: 62vh; }
+.cs-ref-prompt { white-space: pre-wrap; }
+
+/* Slash short-code badge on existing recipe cards */
+.shot-slash { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--amber-bright); background: var(--amber-soft); border: 1px solid rgba(245,158,11,.28); border-radius: 4px; padding: 1px 5px; line-height: 1.3; white-space: nowrap; flex-shrink: 0; }
+.shot-en .shot-slash { margin-right: 4px; vertical-align: 1px; }
+.shot-card.compact .shot-slash { font-size: 9px; padding: 0.5px 4px; }
+@media (max-width: 520px) { .shot-card.compact .shot-ratio { display: none; } }
+
 </style>
 </head>
 <body>
@@ -2412,6 +2521,7 @@ button, input, select { font-family: inherit; }
 
     <nav class="nav-tabs" aria-label="메인 메뉴">
       <button class="nav-tab active" data-tab="recipes">레시피</button>
+      <button class="nav-tab" data-tab="cheatsheet">샷 치트시트</button>
       <button class="nav-tab" data-tab="packs">추천 팩</button>
       <button class="nav-tab" data-tab="methods">제작 방식</button>
       <button class="nav-tab" data-tab="models">목적별 추천</button>
@@ -2484,6 +2594,41 @@ button, input, select { font-family: inherit; }
       <span id="recipe-match-note">카드 클릭 → 모델별 프롬프트 변환 · 복사</span>
     </div>
     <div class="recipe-grid" id="recipe-grid"></div>
+  </section>
+
+
+  <!-- SHOT CHEAT SHEET (v15: 4 viral series × 12 shots boards) -->
+  <section class="section" id="sec-cheatsheet">
+    <div class="cs-head">
+      <span class="cs-eyebrow">VIRAL SERIES SHOT BOARDS · 48 SHOTS · 5 REFERENCE SHEETS</span>
+      <div class="cs-title-row">
+        <h2 class="cs-title">샷 치트시트 — 같은 피사체, 12가지 카메라 샷</h2>
+        <p class="cs-title-sub">하나의 캐릭터·차량·제품으로 12컷을 한 판에 비교하고, 탭 한 번에 프롬프트를 복사하세요.</p>
+      </div>
+    </div>
+    <div class="cs-series-bar" id="cs-series-bar" role="tablist" aria-label="시리즈 선택"></div>
+    <div class="cs-board-bar">
+      <div class="cs-board-meta">
+        <span class="cs-board-en" id="cs-board-en"></span>
+        <span class="cs-board-name" id="cs-board-name"></span>
+        <span class="cs-board-count">12 SHOTS · 16:9</span>
+      </div>
+      <div class="cs-board-actions">
+        <span class="cs-hint">타일 클릭 → 모델별 변환 · 빌더로 이동</span>
+        <button class="cs-copy-all" id="cs-copy-all" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          전체 12컷 프롬프트 묶음 복사
+        </button>
+      </div>
+    </div>
+    <div class="cs-board" id="cs-board"></div>
+    <div class="cs-refs-wrap">
+      <div class="cs-refs-head">
+        <span class="cs-refs-title"><em>REFERENCE</em>기준 레퍼런스 시트</span>
+        <span class="cs-refs-note">클릭 → 크게 보기 · 같은 피사체 유지 프롬프트 복사</span>
+      </div>
+      <div class="cs-refs" id="cs-refs"></div>
+    </div>
   </section>
 
   <!-- PACKS (moved out of the main recipe tab) -->
@@ -2726,6 +2871,74 @@ button, input, select { font-family: inherit; }
       <div class="pb-actions" style="margin-top:auto;">
         <button class="btn-primary" id="modal-copy">프롬프트 복사</button>
         <button class="btn-secondary" id="modal-bm">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Shot Cheat Sheet — Shot Modal -->
+<div class="cs-modal-backdrop" id="cs-modal-backdrop" aria-hidden="true">
+  <div class="cs-modal" role="dialog" aria-modal="true" aria-labelledby="cs-modal-name">
+    <button class="cs-modal-close" id="cs-modal-close" aria-label="닫기">×</button>
+    <div class="cs-modal-media">
+      <img id="cs-modal-img" alt="">
+      <span class="cs-modal-num" id="cs-modal-num">01 / 12</span>
+    </div>
+    <div class="cs-modal-info">
+      <div class="cs-modal-series" id="cs-modal-series"></div>
+      <div class="cs-modal-title-row">
+        <span class="cs-modal-label" id="cs-modal-label">/CarPOV</span>
+        <h2 class="cs-modal-name" id="cs-modal-name"></h2>
+      </div>
+      <div class="cs-modal-kr" id="cs-modal-kr"></div>
+      <div class="cs-modal-box">
+        <div class="cs-modal-box-lbl">언제 쓰나</div>
+        <div id="cs-modal-tip"></div>
+      </div>
+      <div>
+        <div class="modal-box-lbl" style="margin-bottom:6px;">바로 복붙 프롬프트 · 모델별 변환</div>
+        <div class="model-tabs" id="cs-modal-model-tabs"></div>
+        <div class="modal-prompt" id="cs-modal-prompt"></div>
+        <div class="model-tip" id="cs-modal-model-tip"></div>
+      </div>
+      <a class="cta-affiliate" id="cs-modal-cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false">
+        <span class="cta-affiliate-main">
+          <span class="cta-affiliate-label">이 샷 바로 만들기</span>
+          <span class="cta-affiliate-tool" id="cs-modal-cta-tool">Runway Gen-4.5 · Runway</span>
+          <span class="cta-affiliate-arrow">→</span>
+        </span>
+        <span class="cta-affiliate-sub" id="cs-modal-cta-sub">공식 사이트로 이동 · 새 창에서 열림</span>
+      </a>
+      <div class="cs-modal-btns">
+        <button class="btn-primary" id="cs-modal-copy">프롬프트 복사</button>
+        <button class="btn-secondary" id="cs-modal-builder">빌더에 불러오기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shot Cheat Sheet — Reference Sheet Modal -->
+<div class="cs-modal-backdrop" id="cs-ref-backdrop" aria-hidden="true">
+  <div class="cs-modal cs-ref-modal" role="dialog" aria-modal="true" aria-labelledby="cs-ref-title">
+    <button class="cs-modal-close" id="cs-ref-close" aria-label="닫기">×</button>
+    <div class="cs-modal-media">
+      <img id="cs-ref-img" alt="">
+      <span class="cs-modal-num" id="cs-ref-series"></span>
+    </div>
+    <div class="cs-modal-info">
+      <div class="cs-modal-series" id="cs-ref-eyebrow"></div>
+      <div class="cs-modal-title-row">
+        <span class="cs-modal-label" id="cs-ref-badge">REFERENCE</span>
+        <h2 class="cs-modal-name" id="cs-ref-title"></h2>
+      </div>
+      <div class="cs-modal-kr" id="cs-ref-desc"></div>
+      <div class="cs-modal-box">
+        <div class="cs-modal-box-lbl">같은 피사체 유지 프롬프트</div>
+        <div class="modal-prompt cs-ref-prompt" id="cs-ref-prompt"></div>
+      </div>
+      <div class="cs-modal-btns">
+        <button class="btn-primary" id="cs-ref-copy">유지 프롬프트 복사</button>
       </div>
     </div>
   </div>
@@ -3782,6 +3995,913 @@ button, input, select { font-family: inherit; }
     Object.assign(r, RECIPE_META[r.id] || {});
   });
 
+  // ===== v15: Slash short codes on all 40 recipes =====
+  const RECIPE_SLASH = {
+  "dolly_in": "DollyIn",
+  "dolly_out": "DollyOut",
+  "orbit": "Orbit",
+  "drone_pullback": "DronePullback",
+  "pan": "Pan",
+  "tilt": "TiltUp",
+  "tracking": "Tracking",
+  "handheld": "Handheld",
+  "whip_pan": "WhipPan",
+  "crash_zoom": "CrashZoom",
+  "rack_focus": "RackFocus",
+  "morph": "Morph",
+  "fpv": "FPV",
+  "lipsync": "LipSync",
+  "dolly_zoom": "DollyZoom",
+  "bullet_time": "BulletTime",
+  "timelapse": "Timelapse",
+  "overhead": "Overhead",
+  "low_angle": "LowAngle",
+  "dutch_angle": "DutchAngle",
+  "snorricam": "Snorricam",
+  "macro_probe": "MacroProbe",
+  "silhouette": "Silhouette",
+  "crane_up": "CraneUp",
+  "mirror_shot": "MirrorShot",
+  "slow_motion": "SlowMotion",
+  "match_cut": "MatchCut",
+  "one_take": "OneTake",
+  "anamorphic_flare": "Anamorphic",
+  "underwater": "Underwater",
+  "arc_shot": "ArcShot",
+  "pedestal_up": "PedestalUp",
+  "split_diopter": "SplitDiopter",
+  "pov_first_person": "POV",
+  "zoom_out_reveal": "ZoomOutReveal",
+  "speed_ramp": "SpeedRamp",
+  "parallax_2d": "Parallax",
+  "top_down_flatlay": "FlatLay",
+  "high_angle_vulnerable": "HighAngle",
+  "frame_within_frame": "FrameInFrame"
+};
+  RECIPES.forEach(r => { r.slash = RECIPE_SLASH[r.id] || r.id.replace(/_/g, ''); });
+
+  // ===== v15: Shot Cheat Sheet — 4 viral series × 12 shots + reference sheets =====
+  const SERIES = [
+  {
+    "id": "rally",
+    "emoji": "🏎",
+    "name": "레트로 랠리 애니",
+    "sub": "90년대 셀셰이드 레이싱 아니메 · 12컷",
+    "en": "RETRO CEL-SHADED RALLY ANIME",
+    "feature": "Kling 3.0 Multi-Ref, Veo 3.1 I2V, Runway Gen-4.5, Seedance 2.5",
+    "lock": "the exact same dusty crimson-red 1980s rally hatchback + driver with dark aviator sunglasses and red racing jacket",
+    "klingPrefix": "the exact same crimson-red 1980s rally hatchback and red-jacket driver in 90s cel-shaded anime style",
+    "refs": [
+      {
+        "file": "car_ref.jpg",
+        "title": "차량 턴어라운드 시트",
+        "desc": "앞 3/4 · 측면 · 뒤 3/4 모델시트",
+        "prompt": "Use this vehicle reference sheet as a strict identity lock: keep the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights, gold rally wheels and mud splatters in every shot — same proportions, grille, livery and colors. Render in 90s Japanese retro cel-shaded racing anime style with crisp black ink outlines and hand-painted sunlit pine forest backgrounds. No text, no watermark, 16:9."
+      },
+      {
+        "file": "driver_ref.jpg",
+        "title": "드라이버 캐릭터 시트",
+        "desc": "선글라스 · 레드 재킷 · 장갑 다각도",
+        "prompt": "Use this character reference sheet as a strict identity lock: keep the exact same young rally driver with messy dark hair, dark aviator sunglasses, red racing jacket and driving gloves in every cockpit and POV shot — same face, hair, outfit and proportions. Render in 90s Japanese retro cel-shaded racing anime style with crisp black ink outlines. No text, no watermark, 16:9."
+      }
+    ],
+    "shots": [
+      {
+        "file": "car_pov",
+        "slash": "/CarPOV",
+        "name": "보닛 POV",
+        "kr": "숲길 질주 POV",
+        "tip": "차에 타고 달리는 1인칭 오프닝. 첫 1초에 속도감을 박고 싶을 때 써요.",
+        "action": "Low hood-mounted bumper POV looking forward down the winding pine forest dirt road at high speed, motion blur on gravel, the red hood edge visible at the bottom, dust flying toward the lens.",
+        "move": "a fast hood-mounted forward POV push along the dirt road",
+        "start": "the low bumper view of the red rally car hood entering a sunlit forest bend",
+        "reveal": "the winding dirt road rushing ahead with gravel dust streaking past",
+        "audio": "roaring vintage rally engine, gravel spray, wind rushing past",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "engine rev and gravel kick-up",
+        "hailuo": "Push in",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Low hood-mounted bumper POV looking forward down the winding pine forest dirt road at high speed, motion blur on gravel, the red hood edge visible at the bottom, dust flying toward the lens."
+      },
+      {
+        "file": "jump",
+        "slash": "/Jump",
+        "name": "공중 점프",
+        "kr": "흙 언덕 공중 점프",
+        "tip": "코너·장애물 직전의 하이라이트 컷. 점프 직후 슬로우로 이어 붙이면 좋아요.",
+        "action": "Dramatic side-front mid-air jump shot as the exact same red rally car flies over a sunlit dirt crest, dust bursting beneath the tires, dynamic anime speed lines.",
+        "move": "a dramatic side-front tracking shot following the car as it launches into the air",
+        "start": "the red rally car charging up a sunlit dirt crest",
+        "reveal": "the car airborne over the crest with dust bursting beneath the tires",
+        "audio": "engine rev, dust burst, gravel shower on landing",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "whoosh and heavy dirt thump",
+        "hailuo": "Pull out",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Dramatic side-front mid-air jump shot as the exact same red rally car flies over a sunlit dirt crest, dust bursting beneath the tires, dynamic anime speed lines."
+      },
+      {
+        "file": "low_angle",
+        "slash": "/LowAngle",
+        "name": "로우 앵글",
+        "kr": "위압적 정면 공격",
+        "tip": "차를 괴물처럼 멋있게 보여 줄 때. 위협감·카리스마를 강조해요.",
+        "action": "Ultra-low ground-level hero shot looking up at the menacing front grille and roof lights of the red rally car charging toward camera through billowing dust.",
+        "move": "an ultra-low ground-level shot pushing in as the car charges toward camera",
+        "start": "a ground-level view of the dirt road with distant dust rising",
+        "reveal": "the menacing front grille and roof lights filling the frame",
+        "audio": "thundering engine approaching, gravel crunching, dust wind",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "low engine growl and dirt rumble",
+        "hailuo": "Push in",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Ultra-low ground-level hero shot looking up at the menacing front grille and roof lights of the red rally car charging toward camera through billowing dust."
+      },
+      {
+        "file": "wheel_tracking",
+        "slash": "/WheelTracking",
+        "name": "휠 밀착 추적",
+        "kr": "금색 휠 흙먼지 추적",
+        "tip": "속도감 인서트. 타이어·휠 디테일을 강조하거나 컷 사이 연결로 좋아요.",
+        "action": "Tight tracking shot hugging the spinning gold front rally wheel and fender throwing orange dirt and gravel, intense speed blur.",
+        "move": "a tight low tracking shot moving alongside the spinning front wheel",
+        "start": "the gold rally wheel biting into the dirt",
+        "reveal": "orange dirt and gravel spraying across the frame in intense motion blur",
+        "audio": "spinning tire, gravel spray, high-speed engine",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "gravel spray and tire whir",
+        "hailuo": "Orbit",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Tight tracking shot hugging the spinning gold front rally wheel and fender throwing orange dirt and gravel, intense speed blur."
+      },
+      {
+        "file": "close_up",
+        "slash": "/CloseUp",
+        "name": "드라이버 클로즈업",
+        "kr": "결연한 선글라스 표정",
+        "tip": "드라이버의 감정과 결연함을 보여 주는 감정 컷.",
+        "action": "Tight cinematic close-up inside the cockpit of the anime driver wearing dark aviator sunglasses and red jacket gripping the retro steering wheel, determined expression, pine forest streaking past the side window.",
+        "move": "a slow tight push-in on the driver face inside the cockpit",
+        "start": "a tight interior close-up of the driver gripping the retro steering wheel",
+        "reveal": "his determined expression behind dark aviator sunglasses as trees streak past",
+        "audio": "engine hum inside the cockpit, rattling dashboard, muffled gravel",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "cockpit rattle and engine drone",
+        "hailuo": "Push in",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Tight cinematic close-up inside the cockpit of the anime driver wearing dark aviator sunglasses and red jacket gripping the retro steering wheel, determined expression, pine forest streaking past the side window."
+      },
+      {
+        "file": "tracking",
+        "slash": "/Tracking",
+        "name": "측면 트래킹",
+        "kr": "나란히 달리는 측면",
+        "tip": "차 전체 실루엣과 속도를 한 번에 보여 주는 기본 추적 컷.",
+        "action": "Crisp side tracking shot moving parallel at high speed beside the red rally car sliding along the mountain forest track, motion-blurred trees.",
+        "move": "a crisp side tracking shot moving parallel with the car at high speed",
+        "start": "a clean side profile of the red rally car entering frame",
+        "reveal": "the car sliding along the forest track with motion-blurred trees behind",
+        "audio": "engine at high revs, wind roar, gravel road noise",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "doppler engine pass and wind whoosh",
+        "hailuo": "Pan right",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Crisp side tracking shot moving parallel at high speed beside the red rally car sliding along the mountain forest track, motion-blurred trees."
+      },
+      {
+        "file": "drone",
+        "slash": "/Drone",
+        "name": "부감 드론",
+        "kr": "숲길 S코스 부감",
+        "tip": "오프닝·전환용 스케일 컷. 코스 전체와 지형을 보여 줘요.",
+        "action": "High sweeping aerial drone shot looking down diagonally at the tiny red rally car carving S-curves through a vast sunlit green pine mountain forest trail, leaving a long dust plume.",
+        "move": "a high aerial drone shot sweeping diagonally down over the forest trail",
+        "start": "a wide aerial view of the sunlit pine mountain forest",
+        "reveal": "the tiny red car carving S-curves through the trees with a long dust plume",
+        "audio": "high altitude wind, distant engine echoing through forest",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "airy wind whoosh",
+        "hailuo": "Pull out",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: High sweeping aerial drone shot looking down diagonally at the tiny red rally car carving S-curves through a vast sunlit green pine mountain forest trail, leaving a long dust plume."
+      },
+      {
+        "file": "fpv",
+        "slash": "/FPV",
+        "name": "FPV 추격",
+        "kr": "바짝 뒤쫓는 FPV",
+        "tip": "쇼츠 후킹용 초근접 추격. 빠른 템포 전환에 딱.",
+        "action": "Aggressive tilted FPV chase-drone shot banking right behind the red rally car rear wing as it kicks up dense gravel dust through tight trees.",
+        "move": "an aggressive tilted FPV chase-drone shot banking behind the car",
+        "start": "a tilted FPV view close behind the red rear wing",
+        "reveal": "the car weaving through tight trees kicking up dense gravel dust",
+        "audio": "screaming engine, drone propeller whine, gravel spray",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "FPV drone buzz and wind rush",
+        "hailuo": "Push in",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Aggressive tilted FPV chase-drone shot banking right behind the red rally car rear wing as it kicks up dense gravel dust through tight trees."
+      },
+      {
+        "file": "epic_pullback",
+        "slash": "/EpicPullback",
+        "name": "에픽 풀백",
+        "kr": "절벽 산길 대장정 풀백",
+        "tip": "시리즈 마무리·엔딩 여운 컷. 금빛 풍경으로 스케일을 넓혀요.",
+        "action": "Sweeping distant rear three-quarter pullback showing the red rally car speeding away along a cliffside mountain pass with golden sunlight and a sweeping valley vista.",
+        "move": "a sweeping aerial pullback retreating behind and above the car",
+        "start": "a rear three-quarter view of the red car on a cliffside pass",
+        "reveal": "the car speeding away into a vast golden sunlit valley vista",
+        "audio": "open mountain wind, distant engine fading, birdsong",
+        "bgm": "soaring 90s synth rock outro",
+        "sfx": "wide airy whoosh",
+        "hailuo": "Pull out",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Sweeping distant rear three-quarter pullback showing the red rally car speeding away along a cliffside mountain pass with golden sunlight and a sweeping valley vista."
+      },
+      {
+        "file": "telephoto",
+        "slash": "/Telephoto",
+        "name": "망원 관찰",
+        "kr": "소나무 틈 망원 관찰",
+        "tip": "숨겨진 시점의 긴장감. 다음 컷을 기대하게 하는 관찰 샷.",
+        "action": "Compressed telephoto lens shot peering through dark pine tree silhouettes in the foreground, watching the red rally car race across a sunlit distant dirt bend.",
+        "move": "a static compressed telephoto shot peering through foreground pine silhouettes",
+        "start": "dark pine tree silhouettes framing a distant sunlit dirt bend",
+        "reveal": "the red rally car racing across the distant bend between the trunks",
+        "audio": "quiet forest wind, distant engine hum",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "distant engine growl",
+        "hailuo": "Static",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Compressed telephoto lens shot peering through dark pine tree silhouettes in the foreground, watching the red rally car race across a sunlit distant dirt bend."
+      },
+      {
+        "file": "driver_pov",
+        "slash": "/DriverPOV",
+        "name": "운전석 POV",
+        "kr": "핸들 잡은 1인칭",
+        "tip": "운전자 시점 몰입 컷. 코너 진입 직전 긴장감을 담을 때.",
+        "action": "Interior over-the-steering-wheel driver POV showing gloved hands gripping a retro rally steering wheel, dusty cracked windshield looking straight at a sharp forest hairpin turn.",
+        "move": "a first-person driver POV pushing forward toward the windshield",
+        "start": "gloved hands gripping the retro rally steering wheel",
+        "reveal": "a sharp sunlit forest hairpin turn through the dusty cracked windshield",
+        "audio": "engine revving up, gravel under tires, cockpit rattle",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "steering wheel creak and engine rev",
+        "hailuo": "Push in",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Interior over-the-steering-wheel driver POV showing gloved hands gripping a retro rally steering wheel, dusty cracked windshield looking straight at a sharp forest hairpin turn."
+      },
+      {
+        "file": "drift_whippan",
+        "slash": "/DriftWhipPan",
+        "name": "드리프트 휩팬",
+        "kr": "드리프트 휩팬",
+        "tip": "피크 하이라이트. 다음 컷으로 휙 넘기는 전환 직전에 배치하세요.",
+        "action": "Explosive diagonal drift whip-pan shot capturing the red rally car sideways around a hairpin dirt corner with heavy motion blur and giant clouds of dust exploding outward.",
+        "move": "an explosive diagonal whip-pan following the car drifting sideways",
+        "start": "the red rally car entering a hairpin dirt corner sideways",
+        "reveal": "giant clouds of dust exploding outward with heavy diagonal motion blur",
+        "audio": "tires screeching on dirt, roaring engine, dust blast",
+        "bgm": "driving 90s synth rock loop",
+        "sfx": "whip-pan whoosh and gravel explosion",
+        "hailuo": "Pan left",
+        "en": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: Explosive diagonal drift whip-pan shot capturing the red rally car sideways around a hairpin dirt corner with heavy motion blur and giant clouds of dust exploding outward."
+      }
+    ],
+    "style": "90s Japanese retro cel-shaded racing anime style, crisp black ink outlines, vintage hand-painted forest background, the exact same dusty matte crimson-red boxy 1980s rally hatchback with white racing stripes, roof lights and gold rally wheels, the same driver with dark aviator sunglasses and red racing jacket, sunlit pine forest dirt mountain road. Shot: "
+  },
+  {
+    "id": "midcentury",
+    "emoji": "🎨",
+    "name": "미드센추리 2D",
+    "sub": "1960s 구아슈 단편 애니 · 12컷",
+    "en": "MID-CENTURY MODERN 2D ANIMATION",
+    "feature": "Seedance 2.5, Kling 3.0, Veo 3.1, Runway Gen-4.5",
+    "lock": "the exact same young woman with navy bob, mustard-yellow blouse and cream skirt carrying a brown leather satchel",
+    "klingPrefix": "the exact same woman with navy bob, mustard-yellow blouse and cream skirt in 1960s mid-century gouache style",
+    "refs": [
+      {
+        "file": "char_ref.jpg",
+        "title": "주인공 캐릭터 시트",
+        "desc": "네이비 보브 · 머스터드 블라우스 · 가죽 가방",
+        "prompt": "Use this character reference sheet as a strict identity lock: keep the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel in every shot — same face, hair, outfit and proportions. Render in 1960s mid-century modern flat 2D gouache illustration style with warm terracotta and cream courtyard palette, teal sky and textured brush strokes. No text, no watermark, 16:9."
+      }
+    ],
+    "shots": [
+      {
+        "file": "establishing",
+        "slash": "/Establishing",
+        "name": "광장 설정샷",
+        "kr": "테라코타 광장 진입",
+        "tip": "시리즈 오프닝. 공간과 화풍을 먼저 각인시키는 와이드 컷.",
+        "action": "Wide painterly establishing shot of the sunlit terracotta courtyard and fountain with the tiny protagonist walking into frame.",
+        "move": "a slow wide establishing push-in across the terracotta courtyard",
+        "start": "a wide sunlit terracotta plaza with a stone fountain",
+        "reveal": "the tiny woman in mustard yellow walking into frame",
+        "audio": "courtyard morning ambience, fountain trickle, distant bicycle bell",
+        "bgm": "playful 1960s jazzy accordion",
+        "sfx": "soft footsteps and water trickle",
+        "hailuo": "Push in",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Wide painterly establishing shot of the sunlit terracotta courtyard and fountain with the tiny protagonist walking into frame."
+      },
+      {
+        "file": "pendulum_swing",
+        "slash": "/PendulumSwing",
+        "name": "진자 스윙",
+        "kr": "아치를 휘두르는 스윙",
+        "tip": "지루한 이동을 리듬감 있게. 빠른 전환의 중간 연결 컷.",
+        "action": "Dynamic tilted swinging camera arc sweeping past geometric arches as she dashes forward across sunlight and shadow.",
+        "move": "a dynamic swinging pendulum arc sweeping past the tall arches",
+        "start": "the woman dashing beneath geometric arches",
+        "reveal": "sunlight and shadow bands streaking past in a tilted swing",
+        "audio": "brisk footsteps, echoing arcade, light breeze",
+        "bgm": "playful 1960s jazzy accordion",
+        "sfx": "swinging whoosh",
+        "hailuo": "Pan left",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Dynamic tilted swinging camera arc sweeping past geometric arches as she dashes forward across sunlight and shadow."
+      },
+      {
+        "file": "orbit_360",
+        "slash": "/360Orbit",
+        "name": "360 오빗",
+        "kr": "그녀 주위 한 바퀴",
+        "tip": "주인공 얼굴·의상 일관성을 보여 주는 대표 회전 컷.",
+        "action": "Mid-shot dynamic rotation around her looking up amazed while warm cream curtains and doves swirl in a circle.",
+        "move": "a smooth 360-degree orbit circling around the woman",
+        "start": "a mid-shot of the woman looking up in wonder",
+        "reveal": "warm cream curtains and white doves swirling in a circle behind her",
+        "audio": "fluttering curtains, dove wings, airy courtyard reverie",
+        "bgm": "whimsical 1960s orchestral swing",
+        "sfx": "wing flutter and soft swirl",
+        "hailuo": "Orbit",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Mid-shot dynamic rotation around her looking up amazed while warm cream curtains and doves swirl in a circle."
+      },
+      {
+        "file": "vertical_arc",
+        "slash": "/VerticalArc",
+        "name": "수직 아크",
+        "kr": "기둥 스치는 수직 상승",
+        "tip": "인물을 돋보이게 하는 상승 무빙. 조명이 쏟아지는 순간에.",
+        "action": "Dramatic upward vertical curved shot rising past ornate stone columns as sunlight beams down on her.",
+        "move": "a dramatic upward vertical arc rising past the ornate columns",
+        "start": "the woman framed at the base of tall ornamented stone columns",
+        "reveal": "sunlight beams pouring down on her as the camera rises",
+        "audio": "soft wind, distant chimes, airy hall reverb",
+        "bgm": "whimsical 1960s orchestral swing",
+        "sfx": "rising airy whoosh",
+        "hailuo": "Tilt up",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Dramatic upward vertical curved shot rising past ornate stone columns as sunlight beams down on her."
+      },
+      {
+        "file": "over_shoulder",
+        "slash": "/OverShoulder",
+        "name": "오버 숄더",
+        "kr": "골목 끝 트램 시선",
+        "tip": "시청자를 주인공의 시선에 붙이는 몰입 컷.",
+        "action": "Intimate over-the-shoulder shot from behind her navy bob gazing down a bright cobblestone alley toward a distant tram.",
+        "move": "a gentle over-the-shoulder push-in past her shoulder",
+        "start": "behind her navy bob looking down the cobblestone alley",
+        "reveal": "a distant vintage tram approaching in the bright alley",
+        "audio": "cobblestone footsteps, distant tram bell, alley echo",
+        "bgm": "playful 1960s jazzy accordion",
+        "sfx": "distant tram bell",
+        "hailuo": "Push in",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Intimate over-the-shoulder shot from behind her navy bob gazing down a bright cobblestone alley toward a distant tram."
+      },
+      {
+        "file": "closeup_eyes",
+        "slash": "/CloseUp",
+        "name": "눈동자 클로즈업",
+        "kr": "광장 비친 눈동자",
+        "tip": "감정 클로즈업. 대사나 내레이션을 얹기 좋은 순간.",
+        "action": "Tight warm gouache close-up of her expressive eyes catching golden courtyard reflections and a soft smile.",
+        "move": "a very slow push-in to an extreme close-up of her eyes",
+        "start": "a tight gouache close-up of her face and eyes",
+        "reveal": "golden courtyard reflections shimmering in her eyes with a soft smile",
+        "audio": "soft breath, distant plaza ambience",
+        "bgm": "gentle 1960s piano and strings",
+        "sfx": "subtle blink and room tone",
+        "hailuo": "Push in",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Tight warm gouache close-up of her expressive eyes catching golden courtyard reflections and a soft smile."
+      },
+      {
+        "file": "low_hero",
+        "slash": "/LowAngle",
+        "name": "로우 히어로",
+        "kr": "아치와 야자수 로우",
+        "tip": "자신감·해방감을 주는 로우 앵글. 포스터용 대표 컷.",
+        "action": "Confident low-angle shot looking up past tall sunlit terracotta arches and crisp geometric palm shadows.",
+        "move": "a confident low-angle shot tilting up past the terracotta arches",
+        "start": "a low view looking up at tall sunlit terracotta arches",
+        "reveal": "crisp geometric palm shadows against the teal sky",
+        "audio": "warm breeze, rustling palm leaves, distant children playing",
+        "bgm": "bright 1960s orchestral swing",
+        "sfx": "leaf rustle and airy swell",
+        "hailuo": "Tilt up",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Confident low-angle shot looking up past tall sunlit terracotta arches and crisp geometric palm shadows."
+      },
+      {
+        "file": "high_loneliness",
+        "slash": "/HighAngle",
+        "name": "하이 앵글",
+        "kr": "작은 노란 인물과 그림자",
+        "tip": "고독·왜소함을 강조하는 하이 앵글. 대비되는 장면 뒤에.",
+        "action": "Steep top-down high-angle shot showing her tiny mustard-yellow figure casting a dramatic long blue diagonal shadow across the geometric plaza tiles.",
+        "move": "a steep high-angle shot looking down over the geometric plaza tiles",
+        "start": "a steep top-down view of the geometric plaza tiles",
+        "reveal": "her tiny mustard-yellow figure with a long blue diagonal shadow",
+        "audio": "hollow plaza wind, distant echo of footsteps",
+        "bgm": "sparse 1960s piano",
+        "sfx": "quiet airy tone",
+        "hailuo": "Static",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Steep top-down high-angle shot showing her tiny mustard-yellow figure casting a dramatic long blue diagonal shadow across the geometric plaza tiles."
+      },
+      {
+        "file": "whip_pan",
+        "slash": "/WhipPan",
+        "name": "수평 휩팬",
+        "kr": "시장 차양 휩팬",
+        "tip": "장소 이동을 리듬감 있게 이어 주는 전환 컷.",
+        "action": "Energetic horizontal painterly whip-pan motion blur streaks sweeping past market awnings and bicycles as she turns her head.",
+        "move": "an energetic horizontal whip-pan sweeping past market awnings",
+        "start": "colorful market awnings and parked bicycles",
+        "reveal": "the woman turning her head as painterly motion streaks fly past",
+        "audio": "market chatter, bicycle bell, fabric flapping",
+        "bgm": "upbeat 1960s accordion run",
+        "sfx": "whip-pan swish",
+        "hailuo": "Pan left",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Energetic horizontal painterly whip-pan motion blur streaks sweeping past market awnings and bicycles as she turns her head."
+      },
+      {
+        "file": "dutch_tension",
+        "slash": "/DutchTilt",
+        "name": "더치 틸트",
+        "kr": "비스듬한 골목과 고양이",
+        "tip": "가벼운 긴장과 유머. 다음 반전 포인트 직전에 써요.",
+        "action": "Playful tilted Dutch-angle framing inside a narrow sunlit alley with leaning pastel buildings and a surprised cat darting past.",
+        "move": "a playful tilted Dutch-angle shot holding inside the narrow alley",
+        "start": "a tilted view of leaning pastel alley buildings",
+        "reveal": "a surprised cat darting across the frame past her feet",
+        "audio": "quick paw steps, alley echo, tiny bell jingle",
+        "bgm": "playful 1960s pizzicato",
+        "sfx": "cat scurry and comic pluck",
+        "hailuo": "Static",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Playful tilted Dutch-angle framing inside a narrow sunlit alley with leaning pastel buildings and a surprised cat darting past."
+      },
+      {
+        "file": "silhouette",
+        "slash": "/Silhouette",
+        "name": "역광 실루엣",
+        "kr": "아치 문틀 노을 실루엣",
+        "tip": "감성 터닝 포인트. 음악이 바뀌는 구간에 배치하세요.",
+        "action": "Romantic sunset backlit silhouette standing in a glowing arched doorway against a vivid coral-and-teal evening sky.",
+        "move": "a slow static push toward the glowing arched doorway",
+        "start": "a dark arched doorway silhouetted against coral and teal sky",
+        "reveal": "her slender silhouette backlit in golden sunset haze",
+        "audio": "evening breeze, distant vespers, soft silence",
+        "bgm": "romantic 1960s strings swell",
+        "sfx": "gentle evening wind",
+        "hailuo": "Push in",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Romantic sunset backlit silhouette standing in a glowing arched doorway against a vivid coral-and-teal evening sky."
+      },
+      {
+        "file": "pullback_end",
+        "slash": "/PullbackEnd",
+        "name": "엔딩 풀백",
+        "kr": "지붕 위로 멀어지는 엔딩",
+        "tip": "시리즈 엔딩. 여운을 남기며 화면을 넓히는 풀백.",
+        "action": "Serene distant elevated pullback looking over terracotta rooftops as evening lights flicker on and she walks toward the horizon.",
+        "move": "a serene elevated pullback retreating over the terracotta rooftops",
+        "start": "an elevated view over warm terracotta rooftops at dusk",
+        "reveal": "evening lights flickering on as she walks toward the horizon",
+        "audio": "evening wind, distant bells, soft city settle",
+        "bgm": "warm nostalgic 1960s orchestral outro",
+        "sfx": "wide evening breeze",
+        "hailuo": "Pull out",
+        "en": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: Serene distant elevated pullback looking over terracotta rooftops as evening lights flicker on and she walks toward the horizon."
+      }
+    ],
+    "style": "1960s mid-century modern flat 2D gouache illustration style, warm sunlit terracotta and cream courtyard, soft textured brush strokes, teal sky, clean geometric shadows, the exact same young woman with a navy bob haircut, mustard-yellow blouse and cream skirt carrying a vintage brown leather satchel. Shot: "
+  },
+  {
+    "id": "luxury_ad",
+    "emoji": "✨",
+    "name": "럭셔리 제품 광고",
+    "sub": "옵시디언 향수 커머셜 · 12컷",
+    "en": "LUXURY PRODUCT COMMERCIAL",
+    "feature": "Veo 3.1, Kling 3.0, Seedance 2.5, Runway Gen-4.5",
+    "lock": "the exact same matte obsidian perfume bottle with brushed gold cap on wet dark basalt stone",
+    "klingPrefix": "the exact same matte obsidian perfume bottle with brushed gold cap on wet basalt in luxury commercial style",
+    "refs": [
+      {
+        "file": "product_ref.jpg",
+        "title": "제품 턴어라운드 시트",
+        "desc": "정면 · 측면 · 탑다운 스튜디오 시트",
+        "prompt": "Use this product reference sheet as a strict identity lock: keep the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and glowing amber liquid on the sculpted wet dark basalt stone pedestal in every shot — same silhouette, cap, reflections and proportions. Render in ultra-clean high-fashion commercial cinematography with moody rim lighting, warm amber caustics and soft haze. No text, no brand logos, no watermark, 16:9."
+      }
+    ],
+    "shots": [
+      {
+        "file": "macro_cap",
+        "slash": "/MacroCap",
+        "name": "캡 매크로",
+        "kr": "골드 캡 질감 초근접",
+        "tip": "오프닝 훅. 재질(금속·유리)을 먼저 보여 줘 비싼 느낌을 각인.",
+        "action": "Extreme macro close-up of the brushed gold cap texture with condensation micro-droplets, shallow depth of field, amber rim highlights.",
+        "move": "an extreme macro slow glide across the brushed gold cap",
+        "start": "an extreme macro of the brushed gold cap edge",
+        "reveal": "condensation micro-droplets sparkling across the gold texture",
+        "audio": "quiet studio room tone, faint glass shimmer",
+        "bgm": "sleek minimal ambient pulse",
+        "sfx": "subtle metallic shimmer",
+        "hailuo": "Static",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Extreme macro close-up of the brushed gold cap texture with condensation micro-droplets, shallow depth of field, amber rim highlights."
+      },
+      {
+        "file": "orbit_360",
+        "slash": "/Orbit360",
+        "name": "3/4 오빗",
+        "kr": "골드 림라이트 회전",
+        "tip": "제품 입체감을 보여 주는 대표 회전 컷. 제품 레퍼런스 1장 필수.",
+        "action": "Dramatic mid-shot three-quarter rotating product showcase catching sleek golden rim highlights against dark smoke haze.",
+        "move": "a smooth 180-degree orbital tracking shot circling the perfume bottle",
+        "start": "a front three-quarter hero angle of the obsidian bottle",
+        "reveal": "sleek golden rim highlights wrapping the glass against dark smoke haze",
+        "audio": "minimal studio hum, glass resonance",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "glassy shimmer and soft click",
+        "hailuo": "Orbit",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Dramatic mid-shot three-quarter rotating product showcase catching sleek golden rim highlights against dark smoke haze."
+      },
+      {
+        "file": "low_monolith",
+        "slash": "/LowAngle",
+        "name": "로우 모놀리스",
+        "kr": "거대한 검은 모놀리스",
+        "tip": "평범한 제품을 모뉴먼트처럼 키우고 싶을 때.",
+        "action": "Monumental low-angle hero shot making the perfume bottle look towering like a dark skyscraper on wet basalt stone.",
+        "move": "a monumental low-angle push-in looking up the bottle",
+        "start": "a low view of the wet dark basalt pedestal",
+        "reveal": "the obsidian perfume bottle towering like a dark skyscraper",
+        "audio": "deep low drone, distant water drip",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "low sub bass swell",
+        "hailuo": "Push in",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Monumental low-angle hero shot making the perfume bottle look towering like a dark skyscraper on wet basalt stone."
+      },
+      {
+        "file": "water_splash",
+        "slash": "/WaterSplash",
+        "name": "워터 스플래시",
+        "kr": "결정 물보라 슬로모션",
+        "tip": "시선이 멈추는 피크 컷. 슬로모션·물 효과에 강한 모델로.",
+        "action": "Crisp high-speed slow-motion splash of crystal water exploding around the base of the obsidian bottle catching amber light.",
+        "move": "a high-speed slow-motion orbit around the bottle as water bursts",
+        "start": "the obsidian bottle base on wet basalt",
+        "reveal": "crystal water exploding around the base catching amber light",
+        "audio": "bright water splash in slow motion, studio reverb",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "slow-motion water burst",
+        "hailuo": "Orbit",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Crisp high-speed slow-motion splash of crystal water exploding around the base of the obsidian bottle catching amber light."
+      },
+      {
+        "file": "overhead",
+        "slash": "/Overhead",
+        "name": "탑뷰 대칭",
+        "kr": "금색 캡 수직 대칭",
+        "tip": "캡·로고를 정면 대칭으로 깔끔하게 보여 주는 구성.",
+        "action": "Clean symmetrical top-down bird eye shot looking directly down at the circular gold cap surrounded by rippling black water rings.",
+        "move": "a smooth vertical top-down descent over the circular gold cap",
+        "start": "a clean overhead view of the circular gold cap",
+        "reveal": "rippling black water rings expanding symmetrically around the bottle",
+        "audio": "soft water ripple, clean studio tone",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "gentle water ring ripple",
+        "hailuo": "Tilt down",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Clean symmetrical top-down bird eye shot looking directly down at the circular gold cap surrounded by rippling black water rings."
+      },
+      {
+        "file": "probe_slide",
+        "slash": "/ProbeLens",
+        "name": "프로브 슬라이드",
+        "kr": "물방울 위 프로브 활공",
+        "tip": "제품 내부로 빨려 들어가는 듯한 하이엔드 CF 인서트.",
+        "action": "Dramatic sweeping probe-lens perspective skimming razor-close over wet stone droplets leading straight toward the glowing amber bottle core.",
+        "move": "a sweeping probe-lens glide skimming low over the wet stone",
+        "start": "a razor-close probe view of droplets on wet dark stone",
+        "reveal": "the glowing amber bottle core emerging directly ahead",
+        "audio": "intimate close studio tone, faint liquid shimmer",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "soft airy slide and glass shimmer",
+        "hailuo": "Push in",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Dramatic sweeping probe-lens perspective skimming razor-close over wet stone droplets leading straight toward the glowing amber bottle core."
+      },
+      {
+        "file": "silhouette",
+        "slash": "/BacklitRim",
+        "name": "백라이트 림",
+        "kr": "앰버 한 줄기 실루엣",
+        "tip": "브랜드 무드·포스터용. 여백을 남기고 감성을 얹을 때.",
+        "action": "Minimalist pure silhouette illuminated by a razor-thin warm amber backlight halo carving the glass edges out of pitch darkness.",
+        "move": "a very slow static push toward the backlit silhouette",
+        "start": "pitch darkness with a faint warm amber halo",
+        "reveal": "a razor-thin amber backlight carving the bottle silhouette",
+        "audio": "hollow dark room tone, soft resonant hum",
+        "bgm": "sparse ambient synth pad",
+        "sfx": "deep quiet hum",
+        "hailuo": "Push in",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Minimalist pure silhouette illuminated by a razor-thin warm amber backlight halo carving the glass edges out of pitch darkness."
+      },
+      {
+        "file": "caustic_shadow",
+        "slash": "/CausticLight",
+        "name": "코스틱 라이트",
+        "kr": "현무암에 번지는 골든 빛",
+        "tip": "빛 자체를 주인공으로. 배경에 카피를 얹기 좋아요.",
+        "action": "Artistic angled sunlight refraction casting sparkling golden liquid caustic ripples across matte dark stone behind the bottle.",
+        "move": "a slow lateral slide revealing caustic light ripples on the stone",
+        "start": "golden caustic light ripples dancing on matte dark stone",
+        "reveal": "the obsidian bottle framed against sparkling amber light patterns",
+        "audio": "soft studio air, faint glassy shimmer",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "shimmering light sparkle",
+        "hailuo": "Pan left",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Artistic angled sunlight refraction casting sparkling golden liquid caustic ripples across matte dark stone behind the bottle."
+      },
+      {
+        "file": "mist_reveal",
+        "slash": "/MistReveal",
+        "name": "미스트 리빌",
+        "kr": "앰버 안개 속 등장",
+        "tip": "신제품 티저·리빌. 안개가 걷히며 제품을 공개해요.",
+        "action": "Mysterious atmospheric shot of the bottle partially emerging from silky swirling amber-lit fog and vapor clouds.",
+        "move": "a slow push-in through swirling amber-lit fog",
+        "start": "thick swirling amber-lit mist hiding the pedestal",
+        "reveal": "the obsidian bottle emerging as the fog parts around it",
+        "audio": "hushed airy mist, low atmospheric hum",
+        "bgm": "mysterious ambient drone",
+        "sfx": "soft fog swirl",
+        "hailuo": "Push in",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Mysterious atmospheric shot of the bottle partially emerging from silky swirling amber-lit fog and vapor clouds."
+      },
+      {
+        "file": "reflection_mirror",
+        "slash": "/MirrorShot",
+        "name": "미러 리플렉션",
+        "kr": "검은 수면 완벽 대칭",
+        "tip": "제품을 예술 작품처럼. 대칭 구도로 고급감을 배가.",
+        "action": "Crisp hyper-clean double reflection sitting on glossy black mirror water creating a flawless vertical symmetry.",
+        "move": "a slow downward tilt revealing the mirror reflection",
+        "start": "the obsidian bottle standing on glossy black mirror water",
+        "reveal": "a flawless vertical double reflection in perfect symmetry",
+        "audio": "still water tone, clean resonant studio",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "delicate water shimmer",
+        "hailuo": "Tilt down",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Crisp hyper-clean double reflection sitting on glossy black mirror water creating a flawless vertical symmetry."
+      },
+      {
+        "file": "tilt_reveal",
+        "slash": "/TiltUp",
+        "name": "틸트 업 리빌",
+        "kr": "돌에서 금색 캡까지",
+        "tip": "디테일에서 브랜드 캡으로 시선을 끌어올리는 리빌 컷.",
+        "action": "Angled dramatic tilt climbing up from wet glistening stone reflections toward the glowing brushed gold crown cap.",
+        "move": "a dramatic slow tilt up from the wet stone base to the gold cap",
+        "start": "glistening wet dark stone reflections at the base",
+        "reveal": "the glowing brushed gold crown cap at the top of the bottle",
+        "audio": "rising studio tone, delicate glass chime",
+        "bgm": "sleek minimal synth pulse",
+        "sfx": "soft upward whoosh",
+        "hailuo": "Tilt up",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Angled dramatic tilt climbing up from wet glistening stone reflections toward the glowing brushed gold crown cap."
+      },
+      {
+        "file": "packshot_end",
+        "slash": "/PackshotEnd",
+        "name": "엔딩 팩샷",
+        "kr": "여백 남긴 정면 팩샷",
+        "tip": "광고 엔딩. 카피·로고를 얹을 여백을 남기는 마지막 컷.",
+        "action": "Balanced wide commercial hero packshot centered with generous negative space for ad typography, subtle warm vignette.",
+        "move": "a slow gentle settle back into a centered hero packshot",
+        "start": "a balanced centered view of the obsidian bottle",
+        "reveal": "a clean wide hero packshot with generous negative space",
+        "audio": "clean warm studio room tone, soft final shimmer",
+        "bgm": "sleek minimal synth resolve",
+        "sfx": "soft brand sting",
+        "hailuo": "Static",
+        "en": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: Balanced wide commercial hero packshot centered with generous negative space for ad typography, subtle warm vignette."
+      }
+    ],
+    "style": "Ultra-clean high-fashion commercial cinematography, the exact same minimalist matte obsidian black glass perfume bottle with a brushed gold magnetic cap and subtle glowing amber liquid inside, standing on a sculpted wet dark basalt stone pedestal, moody studio rim lighting, warm amber caustics, soft haze. Shot: "
+  },
+  {
+    "id": "cyberpunk",
+    "emoji": "🌃",
+    "name": "사이버펑크 누아르",
+    "sub": "빗속 네온 액션 · 12컷",
+    "en": "CYBERPUNK ACTION NOIR",
+    "feature": "Runway Gen-4.5, Veo 3.1, Kling 3.0, Seedance 2.5",
+    "lock": "the exact same hooded courier in matte-black techwear trench coat with cyan collar trim",
+    "klingPrefix": "the exact same hooded courier in matte-black techwear with cyan trim in neon-noir live-action style",
+    "refs": [
+      {
+        "file": "char_ref.jpg",
+        "title": "쿠리어 캐릭터 시트",
+        "desc": "후드 코트 · 시안 칼라 · 다각도",
+        "prompt": "Use this character reference sheet as a strict identity lock: keep the exact same lone courier protagonist wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim in every shot — same face, hood, outfit and proportions. Render in hyper-detailed cinematic sci-fi neo-noir live-action style, rain-slicked neon night street, cyan and magenta reflections on wet asphalt, atmospheric mist. No readable text, no signs, no watermark, 16:9."
+      }
+    ],
+    "shots": [
+      {
+        "file": "wide_establishing",
+        "slash": "/WideNight",
+        "name": "와이드 나이트",
+        "kr": "네온 골목 한복판",
+        "tip": "오프닝 세계관 소개. 인물을 화면 중앙에 작게 두고 네온 스케일을 보여 줘요.",
+        "action": "Sweeping wide establishing shot of towering rainy neon alley reflecting cyan and magenta pools with the lone hooded courier centered.",
+        "move": "a slow wide push-in down the rainy neon alley",
+        "start": "a wide rainy neon alley with cyan and magenta reflections",
+        "reveal": "the lone hooded courier standing centered in the wet neon glow",
+        "audio": "steady rain, distant city hum, neon buzz",
+        "bgm": "dark synthwave pulse",
+        "sfx": "rain hiss and distant siren",
+        "hailuo": "Push in",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Sweeping wide establishing shot of towering rainy neon alley reflecting cyan and magenta pools with the lone hooded courier centered."
+      },
+      {
+        "file": "crash_zoom",
+        "slash": "/CrashZoom",
+        "name": "크래시 줌",
+        "kr": "바이저로 확 꽂는 급줌",
+        "tip": "쇼츠 0~1초 후킹. 시선을 얼굴로 강제로 꽂아요.",
+        "action": "Kinetic radial speed-blur zoom snapping tightly toward the hooded courier glowing eye visor mid-sprint.",
+        "move": "a sudden fast crash zoom snapping toward the glowing eye visor",
+        "start": "the hooded courier sprinting through neon rain",
+        "reveal": "an extreme tight close-up of the glowing eye visor",
+        "audio": "sharp zoom whoosh, rain rush, synth stab",
+        "bgm": "dark synthwave pulse",
+        "sfx": "impact zoom whoosh",
+        "hailuo": "Push in",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Kinetic radial speed-blur zoom snapping tightly toward the hooded courier glowing eye visor mid-sprint."
+      },
+      {
+        "file": "bullet_time",
+        "slash": "/BulletTime",
+        "name": "불릿 타임",
+        "kr": "빗방울 멈춘 공중 도약",
+        "tip": "결정적 순간을 길게 보여 주는 하이라이트. 액션의 정점에 배치.",
+        "action": "Frozen mid-air raindrop time-slice shot as the courier leaps sideways across a neon puddle in slow motion.",
+        "move": "a bullet-time slow motion arc rotating around the airborne courier",
+        "start": "the courier launching sideways over a glowing neon puddle",
+        "reveal": "suspended raindrops frozen mid-air around the body in slow motion",
+        "audio": "muffled deep bass, frozen rain shimmer, slowed heartbeat",
+        "bgm": "dark synthwave pulse",
+        "sfx": "time-freeze whoosh and droplet chimes",
+        "hailuo": "Orbit",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Frozen mid-air raindrop time-slice shot as the courier leaps sideways across a neon puddle in slow motion."
+      },
+      {
+        "file": "low_tracking",
+        "slash": "/LowTracking",
+        "name": "로우 트래킹",
+        "kr": "물 튀는 부츠 추격",
+        "tip": "발밑 밀착 추격. 속도감과 현장감을 동시에.",
+        "action": "Ground-hugging wet-asphalt tracking shot behind heavy boots splashing cyan neon puddles at full speed.",
+        "move": "a ground-hugging low tracking shot following the heavy boots",
+        "start": "heavy black boots splashing onto wet neon-lit asphalt",
+        "reveal": "cyan neon puddles exploding upward at full sprint speed",
+        "audio": "sprinting boots, water splashes, breath, rain",
+        "bgm": "dark synthwave pulse",
+        "sfx": "splash and boot thud",
+        "hailuo": "Pan right",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Ground-hugging wet-asphalt tracking shot behind heavy boots splashing cyan neon puddles at full speed."
+      },
+      {
+        "file": "mirror_puddle",
+        "slash": "/MirrorPuddle",
+        "name": "물웅덩이 미러",
+        "kr": "물웅덩이에 뒤집힌 네온",
+        "tip": "시각적 전환·간지 컷. 화면을 뒤집어 보여 줘도 좋아요.",
+        "action": "Razor-sharp inverted reflection framed purely inside a glossy dark rainwater puddle showing the courier stepping past neon towers.",
+        "move": "a slow push-in framed entirely on the puddle reflection",
+        "start": "a glossy dark rainwater puddle reflecting neon towers",
+        "reveal": "the courier inverted silhouette stepping past cyan and magenta neon",
+        "audio": "soft rain drips, distant city reverb",
+        "bgm": "dark synthwave pulse",
+        "sfx": "water drip and soft ripple",
+        "hailuo": "Push in",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Razor-sharp inverted reflection framed purely inside a glossy dark rainwater puddle showing the courier stepping past neon towers."
+      },
+      {
+        "file": "over_shoulder",
+        "slash": "/OverShoulder",
+        "name": "오버 숄더",
+        "kr": "증기 복도 끝 엘리베이터",
+        "tip": "목표를 향한 긴장감. 다음 장면으로 시선을 연결해요.",
+        "action": "Tense over-the-shoulder view looking down the steam-filled corridor toward a glowing distant elevator door.",
+        "move": "a tense over-the-shoulder push-in down the steam-filled corridor",
+        "start": "behind the courier shoulder looking down a steam corridor",
+        "reveal": "a glowing distant elevator door emerging through the mist",
+        "audio": "steam hiss, distant elevator chime, low tension drone",
+        "bgm": "tense dark synth bed",
+        "sfx": "steam vent hiss",
+        "hailuo": "Push in",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Tense over-the-shoulder view looking down the steam-filled corridor toward a glowing distant elevator door."
+      },
+      {
+        "file": "dolly_zoom",
+        "slash": "/VertigoZoom",
+        "name": "버티고 줌",
+        "kr": "충격 얼굴 뒤 일그러짐",
+        "tip": "반전 공개·충격의 순간. 카메라와 줌을 반대로 움직이는 효과.",
+        "action": "Dramatic warped perspective corridor compression behind the courier stunned face as neon lights stretch into deep blur.",
+        "move": "a dolly zoom vertigo effect pulling back while zooming in on the face",
+        "start": "a medium close-up of the courier stunned face",
+        "reveal": "the neon corridor behind stretching into a warped vertigo blur",
+        "audio": "pitch-drop synth swell, rain pressure, heartbeat",
+        "bgm": "dark synthwave pulse",
+        "sfx": "vertigo riser and low throb",
+        "hailuo": "Pull out",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Dramatic warped perspective corridor compression behind the courier stunned face as neon lights stretch into deep blur."
+      },
+      {
+        "file": "anamorphic_flare",
+        "slash": "/Anamorphic",
+        "name": "아나모픽 플레어",
+        "kr": "가로로 번지는 시안 플레어",
+        "tip": "간판 같은 영화 룩. 챕터 전환·타이틀 배경으로 좋아요.",
+        "action": "Cinema wide shot with bold horizontal cyan anamorphic lens flare streaking across the rain behind the standing courier.",
+        "move": "a slow cinema push-in with anamorphic flare streaking across frame",
+        "start": "the courier standing still in the rainlit street",
+        "reveal": "a bold horizontal cyan anamorphic flare streaking across the frame",
+        "audio": "rain ambience, deep synth swell, distant thunder",
+        "bgm": "cinematic dark synthwave",
+        "sfx": "lens flare shimmer and bass swell",
+        "hailuo": "Push in",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Cinema wide shot with bold horizontal cyan anamorphic lens flare streaking across the rain behind the standing courier."
+      },
+      {
+        "file": "snorricam",
+        "slash": "/Snorricam",
+        "name": "스노리캠",
+        "kr": "얼굴 고정 배경 폭주",
+        "tip": "달리면서도 표정을 놓치지 않는 몰입 컷. 후킹·추격 씬에.",
+        "action": "Intense chest-mounted locked-on face shot while the chaotic neon street violently smears past behind the running protagonist.",
+        "move": "a locked-on chest-mounted Snorricam shot on the face while the street smears past",
+        "start": "the courier determined face locked center frame",
+        "reveal": "chaotic neon street lights violently smearing past behind him",
+        "audio": "heavy breathing, pounding footsteps, warped city noise",
+        "bgm": "dark synthwave pulse",
+        "sfx": "muffled rush and heartbeat",
+        "hailuo": "Static",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Intense chest-mounted locked-on face shot while the chaotic neon street violently smears past behind the running protagonist."
+      },
+      {
+        "file": "top_down",
+        "slash": "/TopDown",
+        "name": "탑다운 교차로",
+        "kr": "교차로 위 수직 부감",
+        "tip": "고독·스케일 강조. 챕터 오프닝 부감으로 적합.",
+        "action": "Steep vertical bird eye view straight down onto a glowing intersection crosswalk where the lone courier stands casting crisp neon cross-shadows.",
+        "move": "a steep vertical top-down descent over the glowing intersection",
+        "start": "a steep top-down view of the glowing crosswalk intersection",
+        "reveal": "the lone courier standing small with crisp neon cross-shadows",
+        "audio": "distant traffic hum, rain, echoing city pulse",
+        "bgm": "sparse dark synth bed",
+        "sfx": "city reverb and soft rain",
+        "hailuo": "Tilt down",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Steep vertical bird eye view straight down onto a glowing intersection crosswalk where the lone courier stands casting crisp neon cross-shadows."
+      },
+      {
+        "file": "silhouette_rain",
+        "slash": "/NeonSilhouette",
+        "name": "네온 실루엣",
+        "kr": "증기 터널 역광 빗줄기",
+        "tip": "포스터급 실루엣. 감정·테마를 담은 여운 컷.",
+        "action": "Stark pitch-black silhouette framed inside a glowing magenta-and-cyan steam tunnel with diagonal pouring rain backlit.",
+        "move": "a slow static push toward the backlit silhouette in the tunnel",
+        "start": "a glowing magenta-and-cyan steam tunnel filled with diagonal rain",
+        "reveal": "the courier pitch-black silhouette backlit against the neon mist",
+        "audio": "hollow tunnel rain, deep low tone, distant drip",
+        "bgm": "dark ambient synth pad",
+        "sfx": "tunnel wind and rain wash",
+        "hailuo": "Push in",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Stark pitch-black silhouette framed inside a glowing magenta-and-cyan steam tunnel with diagonal pouring rain backlit."
+      },
+      {
+        "file": "drone_rise",
+        "slash": "/DroneRise",
+        "name": "드론 라이즈",
+        "kr": "홀로그램 빌딩 수직 상승",
+        "tip": "시리즈 엔딩. 수직 상승으로 도시 스케일과 여운을 남겨요.",
+        "action": "Epic soaring aerial pullback rising vertically above the courier into foggy holographic skyscrapers fading into night clouds.",
+        "move": "an epic aerial drone rise climbing vertically above the courier",
+        "start": "above the courier standing in the neon street",
+        "reveal": "foggy holographic skyscrapers fading into night clouds far below",
+        "audio": "high altitude wind, distant city wash, rain fading",
+        "bgm": "cinematic dark synthwave outro",
+        "sfx": "soaring riser and wind",
+        "hailuo": "Pull up",
+        "en": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: Epic soaring aerial pullback rising vertically above the courier into foggy holographic skyscrapers fading into night clouds."
+      }
+    ],
+    "style": "Hyper-detailed cinematic sci-fi neo-noir live-action film still, the exact same lone courier wearing a weathered matte-black techwear hooded trench coat with subtle cyan glowing collar trim, rain-slicked neon night street in a futuristic Seoul-inspired metropolis, cyan and magenta neon reflections rippling on wet asphalt, atmospheric mist. Shot: "
+  }
+];
+
   // ===== Model Prompt Tabs / Converters =====
   const MODEL_TABS = [
     { id:'base', label:'기본', tip:'기존 T2V/I2V 프롬프트예요. 모델 탭을 누르면 각 모델 전용 문법으로 즉시 변환됩니다.' },
@@ -4093,6 +5213,7 @@ button, input, select { font-family: inherit; }
   let pbModel = 'base';
   let dpFilter = { light: '', lens: '', mood: '', ratio: '' };
   let sharedDeckIds = null;
+  let compactVideoObserver = null;
 
   // ===== Shot Size Cheat Sheet (Higgsfield / StudioBinder standard) =====
   const SHOT_SIZES = [
@@ -4254,6 +5375,8 @@ button, input, select { font-family: inherit; }
       document.getElementById('recipe-search').focus();
     } else if (e.key === 'Escape') {
       if (document.getElementById('deck-backdrop').classList.contains('open')) closeSharedDeck(true);
+      closeCsRef();
+      closeCsModal();
       closeModal();
       closeDrawer();
     }
@@ -4426,14 +5549,24 @@ button, input, select { font-family: inherit; }
     if (el) el.classList.toggle('active', k === viewMode);
   });
 
+  function releaseGridMedia(grid) {
+    if (compactVideoObserver) { compactVideoObserver.disconnect(); compactVideoObserver = null; }
+    if (!grid) return;
+    grid.querySelectorAll('video').forEach(v => {
+      try { v.pause(); } catch(e) {}
+    });
+  }
+
   function mediaMarkup(r, compact) {
     if (r.mp4) {
       if (compact) {
-        return `<video class="compact-video" src="${r.mp4}" poster="posters/${r.id}.jpg" muted loop playsinline preload="none" data-hover="1"></video>
+        // src is attached lazily by the viewport observer (data-src) so 40 videos don't all download/decode at once.
+        return `<video class="compact-video" data-src="${r.mp4}" poster="posters/${r.id}.jpg" muted loop playsinline webkit-playsinline autoplay preload="metadata" data-autoplay="1"></video>
               <div class="media-overlay"></div>
               <span class="badge-top-left badge-real">AI CLIP</span>`;
       }
-      return `<video src="${r.mp4}" autoplay loop muted playsinline preload="metadata"></video>
+      // Wide/list views lazy-load the video only when it enters the viewport (mobile memory safe).
+      return `<video data-src="${r.mp4}" poster="posters/${r.id}.jpg" muted loop playsinline webkit-playsinline preload="none" data-lazy="1"></video>
               <div class="media-overlay"></div>
               <span class="badge-top-left badge-real">AI CLIP</span>`;
     }
@@ -4476,12 +5609,14 @@ button, input, select { font-family: inherit; }
       noteEl.textContent = nf ? `DP 필터 ${nf}개 적용 중 · 카드 클릭 → 모델별 프롬프트 변환` : '카드 클릭 → 모델별 프롬프트 변환 · 복사';
     }
     if (!items.length) {
+      releaseGridMedia(grid);
       grid.innerHTML = `<div class="empty-state">조건에 맞는 레시피가 없어요. <button class="mini-btn" id="empty-reset" style="margin-left:6px;">필터 초기화</button></div>`;
       const er = document.getElementById('empty-reset');
       if (er) er.addEventListener('click', resetFilters);
       return;
     }
     const compact = viewMode === 'compact';
+    releaseGridMedia(grid);
     grid.classList.remove('compact-view', 'wide-view', 'list-view');
     grid.classList.add(viewMode + '-view');
     grid.innerHTML = items.map(({ r, i }) => {
@@ -4500,7 +5635,7 @@ button, input, select { font-family: inherit; }
           </div>
           <div class="shot-body">
             <h3 class="shot-title">${r.title}</h3>
-            <div class="shot-meta-line"><span class="shot-cat">${r.cat}</span><span class="shot-ratio">${ratioLabel(r)}</span></div>
+            <div class="shot-meta-line"><span class="shot-cat">${r.cat}</span><span class="shot-slash">/${escapeHtml(r.slash || "")}</span><span class="shot-ratio">${ratioLabel(r)}</span></div>
           </div>
         </article>`;
       }
@@ -4514,7 +5649,7 @@ button, input, select { font-family: inherit; }
             <h3 class="shot-title">${r.title}</h3>
             <span class="shot-cat">${r.cat}</span>
           </div>
-          <div class="shot-en">${r.en}</div>
+          <div class="shot-en"><span class="shot-slash">/${escapeHtml(r.slash || "")}</span>${r.en}</div>
           <div class="shot-need">${r.need}</div>
           <div class="shot-tags">${dpTagsHtml(r, r._nlMatched && !!q)}</div>
           <div class="shot-tools">${r.feature}</div>
@@ -4526,20 +5661,45 @@ button, input, select { font-family: inherit; }
       </article>`;
     }).join('');
 
-    if (compact) {
-      grid.querySelectorAll('.shot-card').forEach(card => {
-        const v = card.querySelector('video[data-hover]');
-        if (!v) return;
-        card.addEventListener('mouseenter', () => {
-          if (v.preload === 'none') v.preload = 'metadata';
-          const p = v.play();
-          if (p && p.catch) p.catch(() => {});
-        });
-        card.addEventListener('mouseleave', () => {
-          v.pause();
-          try { v.currentTime = 0; } catch(e) {}
-        });
+    // v15.1: cards auto-play in view on both mobile and desktop (IntersectionObserver).
+    // Off-screen videos are paused so 40 simultaneous decodes don't choke phones.
+    // Re-applied after every render (filter/search/view switch) via disconnect() + observe().
+    {
+      const vids = Array.from(grid.querySelectorAll('video'));
+      vids.forEach(v => {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.loop = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
       });
+      const playVideo = (v) => {
+        v.muted = true;
+        v.playsInline = true;
+        if (v.dataset.src && !v.getAttribute('src')) {
+          v.src = v.dataset.src;
+          v.preload = 'metadata';
+        }
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      if ('IntersectionObserver' in window) {
+        compactVideoObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const v = entry.target;
+            if (entry.isIntersecting) {
+              playVideo(v);
+            } else {
+              try { v.pause(); } catch(e) {}
+            }
+          });
+        }, { rootMargin: '120px 0px', threshold: 0.15 });
+        vids.forEach(v => compactVideoObserver.observe(v));
+      } else {
+        vids.forEach(playVideo);
+      }
     }
 
     grid.querySelectorAll('.shot-card').forEach(card => {
@@ -4611,7 +5771,7 @@ button, input, select { font-family: inherit; }
     }
     document.getElementById('modal-cat').textContent = r.cat;
     document.getElementById('modal-title').textContent = r.title;
-    document.getElementById('modal-en').textContent = r.en;
+    document.getElementById('modal-en').textContent = '/' + (r.slash || '') + ' · ' + r.en;
     document.getElementById('modal-tags').innerHTML = dpTagsHtml(r, false);
     document.getElementById('modal-need').textContent = r.need;
     document.getElementById('modal-feature').textContent = r.feature;
@@ -5402,11 +6562,219 @@ button, input, select { font-family: inherit; }
     });
   }
 
+
+  // ===== v15: Shot Cheat Sheet UI =====
+  const CS_MODEL_TABS = MODEL_TABS.filter(t => ['base', 'veo', 'kling', 'runway', 'seedance'].includes(t.id));
+  let csSeriesId = 'rally';
+  let csShotIdx = -1;
+  let csModel = 'base';
+  let csRefOpen = false;
+
+  function csSeries(id) { return SERIES.find(s => s.id === id) || SERIES[0]; }
+  function csShotPrompt(series, shot, model) {
+    if (model === 'base') return trimPeriod(shot.en) + '.';
+    const ctx = {
+      id: series.id + '_' + shot.file,
+      prompt: trimPeriod(shot.en) + '.',
+      move: shot.move || 'a smooth controlled camera move',
+      lightText: series.light || 'cinematic lighting',
+      lensText: series.lens || 'cinematic lens',
+      audio: shot.audio || 'soft ambient room tone, subtle cinematic atmosphere',
+      bgm: shot.bgm || 'minimal ambient music',
+      sfx: shot.sfx || 'subtle whoosh and room tone',
+      start: (series.klingPrefix ? series.klingPrefix + ', ' : '') + (shot.start || 'the opening frame with the subject clearly placed'),
+      reveal: shot.reveal || 'the final frame with the camera move completed',
+      hailuo: shot.hailuo || 'Static',
+      lockedOff: false,
+      line: '',
+      ratio: '16:9'
+    };
+    return convertPrompt(model, ctx);
+  }
+  function csCopyAllText(series) {
+    const lines = [
+      `SHOTLAB 샷 치트시트 — ${series.emoji} ${series.name} (12컷)`,
+      `스타일: ${series.style}`,
+      `피사체 고정: ${series.lock}`,
+      ''
+    ];
+    series.shots.forEach((sh, i) => {
+      lines.push(`${String(i + 1).padStart(2, '0')} ${sh.slash} — ${sh.name} · ${sh.kr}`);
+      lines.push(trimPeriod(sh.en) + '.');
+      lines.push('');
+    });
+    return lines.join('\n').trim();
+  }
+  function renderCheatsheet() {
+    const s = csSeries(csSeriesId);
+    const bar = document.getElementById('cs-series-bar');
+    if (bar) {
+      bar.innerHTML = SERIES.map(x => `<button class="cs-series-pill${x.id === s.id ? ' active' : ''}" type="button" role="tab" aria-selected="${x.id === s.id}" data-cs-series="${x.id}"><span class="cs-pill-emoji">${x.emoji}</span>${escapeHtml(x.name)}<span class="cs-pill-count">12</span></button>`).join('');
+      bar.querySelectorAll('[data-cs-series]').forEach(b => b.addEventListener('click', () => {
+        csSeriesId = b.dataset.csSeries;
+        renderCheatsheet();
+      }));
+    }
+    const en = document.getElementById('cs-board-en');
+    if (en) en.textContent = s.en;
+    const name = document.getElementById('cs-board-name');
+    if (name) name.textContent = s.sub;
+    const grid = document.getElementById('cs-board');
+    if (grid) {
+      grid.innerHTML = s.shots.map((sh, i) => `
+        <article class="cs-tile" data-cs-shot="${i}" tabindex="0" role="button" aria-label="${escapeHtml(sh.slash + ' ' + sh.name)} — ${escapeHtml(sh.kr)}">
+          <div class="cs-thumb">
+            <img src="series/${s.id}/${sh.file}.jpg" alt="${escapeHtml(sh.name)} (${escapeHtml(sh.slash)})" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+            <div class="cs-thumb-shade"></div>
+            <span class="cs-num">${String(i + 1).padStart(2, '0')}</span>
+            <button class="cs-copy-ico" type="button" data-cs-copy="${i}" title="프롬프트 복사" aria-label="${escapeHtml(sh.slash)} 프롬프트 복사">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="cs-tile-body">
+            <span class="cs-slash">${escapeHtml(sh.slash)}</span>
+            <span class="cs-kr">${escapeHtml(sh.kr)}</span>
+          </div>
+        </article>`).join('');
+      grid.querySelectorAll('.cs-tile').forEach(tile => {
+        const idx = Number(tile.dataset.csShot);
+        tile.addEventListener('click', e => { if (!e.target.closest('[data-cs-copy]')) openCsModal(idx); });
+        tile.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCsModal(idx); }
+        });
+      });
+      grid.querySelectorAll('[data-cs-copy]').forEach(btn => btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const sh = s.shots[Number(btn.dataset.csCopy)];
+        copyText(trimPeriod(sh.en) + '.', `${sh.slash} 프롬프트 복사 완료`);
+      }));
+    }
+    const refs = document.getElementById('cs-refs');
+    if (refs) {
+      refs.innerHTML = s.refs.map((ref, i) => `
+        <button class="cs-ref-card" type="button" data-cs-ref="${i}">
+          <span class="cs-ref-thumb"><img src="series/${s.id}/${ref.file}" alt="${escapeHtml(ref.title)}" loading="lazy" decoding="async"></span>
+          <span class="cs-ref-info">
+            <span class="cs-ref-title">${escapeHtml(ref.title)}</span>
+            <span class="cs-ref-desc">${escapeHtml(ref.desc)}</span>
+            <span class="cs-ref-badge">같은 피사체 유지 프롬프트 →</span>
+          </span>
+        </button>`).join('');
+      refs.querySelectorAll('[data-cs-ref]').forEach(b => b.addEventListener('click', () => openCsRef(Number(b.dataset.csRef))));
+    }
+  }
+
+  const csModalBd = document.getElementById('cs-modal-backdrop');
+  function renderCsModal() {
+    if (csShotIdx < 0) return;
+    const s = csSeries(csSeriesId);
+    const sh = s.shots[csShotIdx];
+    const img = document.getElementById('cs-modal-img');
+    img.src = `series/${s.id}/${sh.file}.jpg`;
+    img.alt = `${sh.slash} ${sh.name}`;
+    document.getElementById('cs-modal-num').textContent = `${String(csShotIdx + 1).padStart(2, '0')} / ${s.shots.length}`;
+    document.getElementById('cs-modal-series').textContent = `${s.emoji} ${s.name} · ${s.en}`;
+    document.getElementById('cs-modal-label').textContent = sh.slash;
+    document.getElementById('cs-modal-name').textContent = sh.name;
+    document.getElementById('cs-modal-kr').textContent = sh.kr;
+    document.getElementById('cs-modal-tip').textContent = sh.tip;
+    document.getElementById('cs-modal-prompt').textContent = csShotPrompt(s, sh, csModel);
+    const mt = CS_MODEL_TABS.find(t => t.id === csModel) || CS_MODEL_TABS[0];
+    document.getElementById('cs-modal-model-tip').innerHTML = `<b>${mt.label}</b><span>${escapeHtml(mt.tip)}</span>`;
+    document.querySelectorAll('#cs-modal-model-tabs .model-tab').forEach(b => b.classList.toggle('active', b.dataset.model === csModel));
+    applyAffiliateCta(document.getElementById('cs-modal-cta'), csModel === 'base' ? recommendedToolKey({ feature: s.feature }) : csModel);
+  }
+  function renderCsModelTabs() {
+    const wrap = document.getElementById('cs-modal-model-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = CS_MODEL_TABS.map(t => `<button class="model-tab${t.id === csModel ? ' active' : ''}" type="button" data-model="${t.id}">${t.label}</button>`).join('');
+    wrap.querySelectorAll('.model-tab').forEach(b => b.addEventListener('click', () => {
+      csModel = b.dataset.model;
+      renderCsModal();
+    }));
+  }
+  function openCsModal(idx) {
+    csShotIdx = idx;
+    csModel = 'base';
+    renderCsModal();
+    csModalBd.classList.add('open');
+    csModalBd.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCsModal() {
+    if (!csModalBd) return;
+    csModalBd.classList.remove('open');
+    csModalBd.setAttribute('aria-hidden', 'true');
+    csShotIdx = -1;
+    if (!csRefOpen) document.body.style.overflow = '';
+  }
+  function loadCsShotIntoBuilder() {
+    if (csShotIdx < 0) return;
+    const s = csSeries(csSeriesId);
+    const sh = s.shots[csShotIdx];
+    Object.keys(pbSel).forEach(k => { pbSel[k] = ''; });
+    document.querySelectorAll('#pb-camera .pb-chip, #pb-shot .pb-chip, #pb-light .pb-chip, #pb-style .pb-chip, #pb-audio .pb-chip').forEach(c => c.classList.remove('active'));
+    pbMode = 't2v';
+    document.querySelectorAll('#pb-mode-toggle .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.pbmode === 't2v'));
+    pbModel = 'base';
+    document.getElementById('pb-subject').value = trimPeriod(sh.en);
+    updatePb();
+    closeCsModal();
+    switchTab('prompt');
+    showToast(`${sh.slash} 프롬프트를 빌더에 불러왔어요`);
+  }
+  const csRefBd = document.getElementById('cs-ref-backdrop');
+  function openCsRef(idx) {
+    const s = csSeries(csSeriesId);
+    const ref = s.refs[idx];
+    if (!ref) return;
+    const img = document.getElementById('cs-ref-img');
+    img.src = `series/${s.id}/${ref.file}`;
+    img.alt = `${ref.title} — ${s.name}`;
+    document.getElementById('cs-ref-series').textContent = `${s.emoji} ${s.name}`;
+    document.getElementById('cs-ref-eyebrow').textContent = `${s.en} · REFERENCE SHEET`;
+    document.getElementById('cs-ref-title').textContent = ref.title;
+    document.getElementById('cs-ref-desc').textContent = ref.desc;
+    document.getElementById('cs-ref-prompt').textContent = ref.prompt;
+    csRefOpen = true;
+    csRefBd.classList.add('open');
+    csRefBd.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCsRef() {
+    if (!csRefBd) return;
+    csRefBd.classList.remove('open');
+    csRefBd.setAttribute('aria-hidden', 'true');
+    csRefOpen = false;
+    if (csShotIdx < 0) document.body.style.overflow = '';
+  }
+  document.getElementById('cs-copy-all').addEventListener('click', () => {
+    const s = csSeries(csSeriesId);
+    copyText(csCopyAllText(s), `${s.emoji} ${s.name} 12컷 프롬프트 복사 완료`);
+  });
+  document.getElementById('cs-modal-close').addEventListener('click', closeCsModal);
+  csModalBd.addEventListener('click', e => { if (e.target === csModalBd) closeCsModal(); });
+  document.getElementById('cs-modal-copy').addEventListener('click', () => {
+    const s = csSeries(csSeriesId);
+    const sh = s.shots[csShotIdx];
+    if (!sh) return;
+    const lbl = csModel === 'base' ? '기본' : (CS_MODEL_TABS.find(t => t.id === csModel) || {}).label;
+    copyText(document.getElementById('cs-modal-prompt').textContent, `${sh.slash} ${lbl} 프롬프트 복사 완료!`);
+  });
+  document.getElementById('cs-modal-builder').addEventListener('click', loadCsShotIntoBuilder);
+  document.getElementById('cs-ref-close').addEventListener('click', closeCsRef);
+  csRefBd.addEventListener('click', e => { if (e.target === csRefBd) closeCsRef(); });
+  document.getElementById('cs-ref-copy').addEventListener('click', () => {
+    copyText(document.getElementById('cs-ref-prompt').textContent, '같은 피사체 유지 프롬프트 복사 완료!');
+  });
+
   // Initial render
   renderPacks();
   renderDpFilters();
   syncDpUi();
   renderRecipes();
+  renderCheatsheet();
+  renderCsModelTabs();
   renderMethods();
   renderPurposes();
   renderWorkflows();
