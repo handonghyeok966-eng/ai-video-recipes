@@ -2341,7 +2341,7 @@ button, input, select { font-family: inherit; }
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 5px;
+    gap: 4px;
     padding-bottom: 1px;
     -webkit-overflow-scrolling: touch;
   }
@@ -2354,7 +2354,7 @@ button, input, select { font-family: inherit; }
     padding-right: 4px;
     background: var(--bg-elev);
   }
-  .dp-chip { flex: 0 0 auto; height: 26px; padding: 0 9px; font-size: 11px; }
+  .dp-chip { flex: 0 0 auto; height: 26px; padding: 0 7px; font-size: 10.5px; }
 
   /* thin compact toolbar below the filter */
   .toolbar { padding: 8px 10px; gap: 6px; margin-bottom: 8px; border-radius: 12px; }
@@ -2371,11 +2371,12 @@ button, input, select { font-family: inherit; }
   }
   #recipe-filters::-webkit-scrollbar { display: none; }
   #recipe-filters .chip { flex: 0 0 auto; height: 28px; padding: 0 10px; font-size: 11.5px; }
-  .toolbar-actions { flex-wrap: nowrap; gap: 6px; }
+  .toolbar-actions { flex-wrap: nowrap; gap: 5px; overflow: hidden; }
   .toolbar-actions .shorts-btn,
-  .toolbar-actions .chip-toggle { height: 28px; padding: 0 9px; font-size: 11px; }
-  .toolbar-actions .view-switch { margin-left: auto; }
-  .toolbar-actions .view-btn { height: 24px; padding: 0 7px; font-size: 10.5px; }
+  .toolbar-actions .chip-toggle { height: 28px; padding: 0 8px; font-size: 10.5px; white-space: nowrap; }
+  .toolbar-actions .view-switch { margin-left: auto; flex-shrink: 0; }
+  .toolbar-actions .view-btn { height: 24px; padding: 0 8px; font-size: 0; gap: 0; }
+  .toolbar-actions .view-btn svg { width: 13px; height: 13px; }
 
   .nl-row {
     flex-wrap: nowrap;
@@ -4004,8 +4005,8 @@ button, input, select { font-family: inherit; }
   function updateNavFade() {
     if (!navTabsEl) return;
     const max = navTabsEl.scrollWidth - navTabsEl.clientWidth;
-    navTabsEl.classList.toggle('fade-left', navTabsEl.scrollLeft > 2);
-    navTabsEl.classList.toggle('fade-right', max > 2 && navTabsEl.scrollLeft < max - 2);
+    navTabsEl.classList.toggle('fade-left', navTabsEl.scrollLeft > 10);
+    navTabsEl.classList.toggle('fade-right', max > 2 && navTabsEl.scrollLeft < max - 10);
   }
   if (navTabsEl) navTabsEl.addEventListener('scroll', updateNavFade, { passive: true });
   window.addEventListener('resize', updateNavFade);
