@@ -1,347 +1,759 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AI 영상 연출 레시피</title>
-<meta name="description" content="AI 영상(Veo 3.1, Kling 3.0, Runway Gen-4.5, Seedance 2.5 등)을 만들 때 장면별 카메라 무빙·프롬프트·제작 방식·모델 비교를 한 페이지에 정리한 실전 연출 레시피 가이드.">
+<title>SHOTLAB — AI 영상 연출 레시피</title>
+<meta name="description" content="AI 영상(Veo 3.1, Kling 3.0, Runway Gen-4.5, Seedance 2.5 등) 장면별 카메라 무빙·프롬프트·제작 방식·모델 비교를 한눈에 찾는 실전 연출 레시피 라이브러리.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="AI 영상 연출 레시피">
-<meta property="og:description" content="원하는 장면을 찾으면 실제 AI 클립 프리뷰, 써야 할 툴 기능 위치, 바로 복붙하는 프롬프트까지 한 번에 보여줘요.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AI 영상 연출 레시피">
-<meta name="twitter:description" content="장면별 카메라 무빙·프롬프트·제작 방식·모델 비교를 한 페이지에 정리한 AI 영상 연출 레시피 가이드.">
+<meta property="og:title" content="SHOTLAB — AI 영상 연출 레시피">
+<meta property="og:description" content="원하는 장면을 검색하면 실제 AI 클립 프리뷰, 툴별 기능 위치, 원클릭 프롬프트까지 한눈에.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <style>
-/*
- * Three things this page could be:
- * 1. A stack of storyboard index cards on a corkboard.
- * 2. A cinema editing suite / shot-recipe monitor console (#0b0e14 matte
- *    slate ground, crisp 1px hairline borders, amber #f5a524 & cyan #38bdf8
- *    monitor indicators) where creators look up "what shot do I need?" and
- *    immediately see moving footage, the exact tool feature, and the prompt.
- * 3. A bright film-school textbook with margin diagrams.
- *
- * Chosen: #2 (Cinema shot-recipe monitor console).
- */
 :root {
-  --bg: #0b0e14;
-  --surface: #131823;
-  --surface-2: #1a2130;
-  --surface-3: #222b3e;
+  --bg: #08090c;
+  --bg-elev: #0e1015;
+  --surface: #12151c;
+  --surface-hover: #171b24;
+  --surface-2: #1c212c;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
-  --text: #f3f5f9;
-  --text-sub: #a9b4c8;
-  --text-mute: #7c879c;
-  --amber: #f5a524;
-  --amber-soft: rgba(245, 165, 36, 0.14);
+  --text: #f5f6f8;
+  --text-sub: #a1a8b8;
+  --text-mute: #6b7280;
+  --amber: #f59e0b;
+  --amber-bright: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.13);
   --cyan: #38bdf8;
-  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --cyan-soft: rgba(56, 189, 248, 0.12);
   --green: #34d399;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --rose: #fb7185;
-  --rose-soft: rgba(251, 113, 133, 0.14);
-  --radius: 16px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f4f5f8;
-    --surface: #ffffff;
-    --surface-2: #eceff5;
-    --surface-3: #e1e6ef;
-    --line: rgba(15, 23, 42, 0.08);
-    --line-strong: rgba(15, 23, 42, 0.16);
-    --text: #0f172a;
-    --text-sub: #475569;
-    --text-mute: #64748b;
-    --amber: #b45309;
-    --amber-soft: rgba(217, 119, 6, 0.12);
-    --cyan: #0369a1;
-    --cyan-soft: rgba(2, 132, 199, 0.12);
-    --green: #047857;
-    --green-soft: rgba(5, 150, 105, 0.12);
-    --rose: #be123c;
-    --rose-soft: rgba(225, 29, 72, 0.11);
-    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  }
+  --green-soft: rgba(52, 211, 153, 0.12);
+  --rose: #f43f5e;
+  --rose-soft: rgba(244, 63, 94, 0.14);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --max-w: 1320px;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-html, body {
-  margin: 0; padding: 0;
+html {
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.52;
-  overflow-x: hidden;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+.display { font-family: 'Space Grotesk', 'Pretendard', sans-serif; }
+button, input, select { font-family: inherit; }
 
-.app {
-  max-width: 1100px;
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* ===== Top Navbar ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 60px;
+  background: rgba(8, 9, 12, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: var(--max-w);
+  height: 100%;
   margin: 0 auto;
-  padding: 14px 14px 0;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+}
+.brand-mark svg { width: 15px; height: 15px; color: #08090c; }
+.brand-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+.brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-mute);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 6px;
 }
 
-/* Header */
-.hero {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 18px 16px 16px;
-  box-shadow: var(--shadow);
-}
-.hero-top {
+.nav-tabs {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  position: relative;
+  height: 100%;
+  border: none;
+  background: none;
+  color: var(--text-sub);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 0 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active {
+  color: var(--text);
+  font-weight: 600;
+}
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  background: var(--amber);
+  border-radius: 2px 2px 0 0;
+}
+
+.nav-actions {
+  display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  flex-shrink: 0;
 }
-.rec-pill {
-  display: inline-flex; align-items: center; gap: 6px;
+.cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-sub);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.cmd-btn:hover {
+  border-color: var(--line-strong);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+}
+.cmd-btn kbd {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; font-weight: 700;
-  color: var(--rose); background: var(--rose-soft);
-  padding: 4px 10px; border-radius: 999px;
+  font-size: 10px;
+  color: var(--text-mute);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
 }
-.rec-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: var(--rose);
+.saved-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.saved-btn:hover { border-color: var(--amber); color: var(--amber-bright); }
+.saved-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--amber-soft);
+  color: var(--amber-bright);
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: #060709;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: saturate(0.95) contrast(1.06);
+  pointer-events: none;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 22% 45%, rgba(245, 158, 11, 0.10), transparent 60%),
+    linear-gradient(90deg, rgba(8,9,12,0.92) 0%, rgba(8,9,12,0.68) 55%, rgba(8,9,12,0.52) 100%),
+    linear-gradient(180deg, rgba(8,9,12,0.35) 0%, rgba(8,9,12,0.96) 100%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 36px 20px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.hero-copy { max-width: 680px; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber-bright);
+  margin-bottom: 10px;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 10px var(--rose);
   animation: pulse 1.8s ease-in-out infinite;
 }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
-
-.timecode {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px; color: var(--text-mute);
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
 }
 .hero h1 {
-  margin: 0 0 6px;
-  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
-  font-size: 27px; font-weight: 400; line-height: 1.18;
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
 }
 .hero p {
-  margin: 0; font-size: 13.5px; color: var(--text-sub);
+  margin: 0;
+  color: #cbd2df;
+  font-size: 14.5px;
+  max-width: 560px;
 }
-
-/* Sticky nav */
-.nav-wrap {
-  position: sticky; top: 0; z-index: 30;
-  background: var(--bg);
-  padding: 10px 0 8px;
-  min-width: 0;
-}
-.tabs {
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-}
-.tabs::-webkit-scrollbar { display: none; }
-.tab-btn {
-  flex: 0 0 auto;
-  min-height: 44px; padding: 0 14px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-sub);
-  font-family: 'Pretendard', sans-serif;
-  font-size: 13.5px; font-weight: 600;
-  cursor: pointer; white-space: nowrap;
-}
-.tab-btn.active {
-  background: var(--amber); border-color: var(--amber); color: #0b0e14;
-}
-@media (prefers-color-scheme: light) {
-  .tab-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; }
-}
-
-.section { display: none; animation: fadeUp .18s ease; }
-.section.active { display: block; }
-@keyframes fadeUp { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
-
-.sec-head { margin: 4px 0 10px; }
-.sec-head h2 { margin: 0 0 3px; font-size: 18px; font-weight: 700; }
-.sec-head p { margin: 0; font-size: 13px; color: var(--text-sub); }
-
-/* Search + Filter */
-.search-bar {
-  width: 100%; min-height: 46px;
-  padding: 0 14px;
-  border-radius: 12px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
-  font-family: 'Pretendard', sans-serif;
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-.search-bar:focus { outline: none; border-color: var(--amber); }
-
-.chip-row {
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-  margin-bottom: 12px; padding-bottom: 2px;
-}
-.chip-row::-webkit-scrollbar { display: none; }
-.chip {
-  flex: 0 0 auto; min-height: 40px; padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-sub);
-  font-family: 'Pretendard', sans-serif;
-  font-size: 12.5px; font-weight: 600;
-  cursor: pointer; white-space: nowrap;
-}
-.chip.active {
-  background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan);
-}
-
-/* Badges */
-.badge {
-  display: inline-flex; align-items: center;
-  font-size: 11px; font-weight: 700;
-  padding: 2px 7px; border-radius: 6px;
-  margin-right: 4px;
-}
-.b-amber { background: var(--amber-soft); color: var(--amber); }
-.b-cyan { background: var(--cyan-soft); color: var(--cyan); }
-.b-green { background: var(--green-soft); color: var(--green); }
-.b-rose { background: var(--rose-soft); color: var(--rose); }
-.b-gray { background: var(--surface-3); color: var(--text-sub); }
-
-/* Shot Recipe Grid */
-.recipe-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-@media (min-width: 760px) {
-  .recipe-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-.recipe-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.recipe-card.has-video {
-  border-color: rgba(245, 165, 36, 0.38);
-}
-
-/* Media / Preview Stage */
-.stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #070a0f;
-  overflow: hidden;
+.hero-stats {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 22px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14, 16, 21, 0.72);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
 }
-.stage video {
-  width: 100%; height: 100%;
+.stat-item { display: flex; flex-direction: column; gap: 2px; }
+.stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+.stat-num.amber { color: var(--amber-bright); }
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+.stat-div { width: 1px; height: 28px; background: var(--line); }
+
+/* ===== Main Shell ===== */
+.main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+}
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.22s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Sticky Filter Toolbar ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 240px;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 210px;
+  max-width: 340px;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--text-mute);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.search-input::placeholder { color: var(--text-mute); }
+.search-input:focus {
+  border-color: var(--amber);
+  background: #141821;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: rgba(255,255,255,0.03);
+}
+.chip.active {
+  background: var(--text);
+  color: #08090c;
+  border-color: var(--text);
+  font-weight: 600;
+}
+.chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s;
+  white-space: nowrap;
+}
+.chip-toggle .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--text-mute);
+}
+.chip-toggle.active {
+  border-color: rgba(245,158,11,0.5);
+  background: var(--amber-soft);
+  color: var(--amber-bright);
+}
+.chip-toggle.active .dot { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+.view-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px;
+  background: var(--surface);
+}
+.view-btn {
+  border: none;
+  background: none;
+  color: var(--text-mute);
+  width: 28px;
+  height: 26px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.view-btn.active { background: var(--surface-2); color: var(--text); }
+.view-btn svg { width: 14px; height: 14px; }
+
+.result-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--text-mute);
+}
+
+/* ===== Recipe Grid (ShotDeck-inspired) ===== */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 1024px) {
+  .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .recipe-grid { grid-template-columns: 1fr; }
+}
+
+.shot-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.shot-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.2);
+  background: var(--surface-hover);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.shot-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #06070a;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.shot-media video {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease;
 }
-.stage-badge {
-  position: absolute; top: 8px; left: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px; font-weight: 700;
-  padding: 3px 8px; border-radius: 6px;
-  background: rgba(7, 10, 15, 0.78);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(6px);
-}
-.stage-badge.ai {
-  color: #fbbf24;
-  border-color: rgba(245, 165, 36, 0.55);
-}
+.shot-card:hover .shot-media video { transform: scale(1.03); }
 
-/* Viewfinder animated previews (for non-video cards) */
-.vf {
-  position: relative; width: 100%; height: 100%;
-  background: radial-gradient(circle at 50% 45%, #1e293b 0%, #090d14 78%);
+.media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 35%, transparent 65%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+.badge-top-left {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+.badge-real {
+  background: rgba(8, 9, 12, 0.78);
+  color: var(--amber-bright);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+.badge-real::before {
+  content: '';
+  width: 5px; height: 5px; border-radius: 50%; background: var(--amber);
+}
+.badge-sim {
+  background: rgba(8, 9, 12, 0.72);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.bm-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(8,9,12,0.7);
+  backdrop-filter: blur(8px);
+  color: #cbd5e1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  z-index: 3;
+}
+.bm-btn:hover { border-color: var(--amber); color: var(--amber-bright); }
+.bm-btn.saved {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #08090c;
+}
+.bm-btn svg { width: 14px; height: 14px; }
+
+.shot-body {
+  padding: 13px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.shot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shot-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.shot-cat {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background: rgba(255,255,255,0.06);
+  padding: 2px 7px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.shot-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-mute);
+  margin-top: -5px;
+  letter-spacing: 0.03em;
+}
+.shot-need {
+  font-size: 12.5px;
+  color: #c8cfdc;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.vf-grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-  background-size: 33.33% 33.33%;
-  pointer-events: none;
+.shot-tools {
+  font-size: 11.5px;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.vf-frame {
-  position: absolute; inset: 12px;
-  border: 1.5px solid rgba(56, 189, 248, 0.45);
-  border-radius: 8px;
-  pointer-events: none;
+.shot-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shot-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(245,158,11,0.38);
+  background: var(--amber-soft);
+  color: var(--amber-bright);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.shot-copy-btn:hover {
+  background: var(--amber);
+  color: #08090c;
+  border-color: var(--amber);
+}
+.shot-detail-link {
+  font-size: 12px;
+  color: var(--text-sub);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* List View */
+.recipe-grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.recipe-grid.list-view .shot-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+.recipe-grid.list-view .shot-media {
+  width: 240px;
+  flex-shrink: 0;
+  border-bottom: none;
+  border-right: 1px solid var(--line);
+}
+.recipe-grid.list-view .shot-need { -webkit-line-clamp: 2; }
+@media (max-width: 680px) {
+  .recipe-grid.list-view .shot-card { flex-direction: column; }
+  .recipe-grid.list-view .shot-media { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
+}
+
+/* ===== Viewfinder (for animated preview shots) ===== */
+.vf {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 45%, #1c2233 0%, #090b10 80%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
 }
 .vf-scene {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-}
-.vf-subject {
-  width: 66px; height: 66px; border-radius: 16px;
-  background: linear-gradient(135deg, #f5a524, #fb7185);
-  box-shadow: 0 12px 30px rgba(245, 165, 36, 0.35);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; color: #0b0e14;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
 }
 .vf-bg-bars {
-  position: absolute; bottom: 0; left: -20%; right: -20%; height: 42%;
-  display: flex; align-items: flex-end; justify-content: space-around; opacity: 0.35;
+  position: absolute;
+  inset: -16%;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
-.vf-bar { width: 10%; background: #38bdf8; border-radius: 4px 4px 0 0; }
+.vf-subject {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(245,158,11,0.7);
+  background: radial-gradient(circle at 35% 30%, rgba(245,158,11,0.38), rgba(56,189,248,0.12));
+  box-shadow: 0 0 36px rgba(245,158,11,0.22), inset 0 0 20px rgba(255,255,255,0.08);
+  display: grid;
+  place-items: center;
+}
+.vf-subject::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.85);
+}
+.vf-reticle {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  pointer-events: none;
+}
 .vf-label {
-  position: absolute; bottom: 8px; right: 10px;
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; color: rgba(255,255,255,.65);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.45);
 }
-
-/* Keyframes for each camera move */
-@keyframes kPan { 0%,100%{transform:translateX(-28%)} 50%{transform:translateX(28%)} }
-@keyframes kTilt { 0%,100%{transform:translateY(22%)} 50%{transform:translateY(-22%)} }
-@keyframes kTrack { 0%{transform:translateX(-38%) scale(.9)} 50%{transform:translateX(38%) scale(1.06)} 100%{transform:translateX(-38%) scale(.9)} }
-@keyframes kHandheld {
-  0%{transform:translate(0,0) rotate(0)}
-  20%{transform:translate(4px,-3px) rotate(1.2deg)}
-  40%{transform:translate(-5px,2px) rotate(-1deg)}
-  60%{transform:translate(3px,4px) rotate(.8deg)}
-  80%{transform:translate(-3px,-4px) rotate(-1.2deg)}
-  100%{transform:translate(0,0) rotate(0)}
-}
-@keyframes kWhip {
-  0%,35%{transform:translateX(-36%) scaleX(1); filter:blur(0)}
-  48%{transform:translateX(0) scaleX(1.55); filter:blur(4px)}
-  60%,100%{transform:translateX(36%) scaleX(1); filter:blur(0)}
-}
-@keyframes kRackFg { 0%,45%{filter:blur(0);transform:scale(1.04)} 55%,100%{filter:blur(5px);transform:scale(.96)} }
-@keyframes kRackBg { 0%,45%{filter:blur(5px);opacity:.45} 55%,100%{filter:blur(0);opacity:1} }
-@keyframes kCrash { 0%,55%{transform:scale(.75)} 70%,100%{transform:scale(1.85)} }
-@keyframes kMorph {
-  0%,30%{border-radius:14px; background:linear-gradient(135deg,#38bdf8,#6366f1); transform:rotate(0) scale(1)}
-  55%,85%{border-radius:50%; background:linear-gradient(135deg,#f5a524,#fb7185); transform:rotate(180deg) scale(1.18)}
-  100%{border-radius:14px; background:linear-gradient(135deg,#38bdf8,#6366f1); transform:rotate(360deg) scale(1)}
-}
-@keyframes kFpPov { 0%{transform:translateY(8px) scale(.75)} 50%{transform:translateY(-4px) scale(1.42)} 100%{transform:translateY(8px) scale(.75)} }
-@keyframes kLip { 0%,100%{transform:scaleY(.35)} 25%{transform:scaleY(1.15)} 50%{transform:scaleY(.55)} 75%{transform:scaleY(1.3)} }
-
 .anim-pan .vf-bg-bars { animation: kPan 3.6s ease-in-out infinite; }
 .anim-tilt .vf-bg-bars { animation: kTilt 3.6s ease-in-out infinite; }
 .anim-tilt .vf-subject { animation: kTilt 3.6s ease-in-out infinite; }
@@ -354,343 +766,724 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 .anim-fpv .vf-scene { animation: kFpPov 2.6s ease-in-out infinite; }
 .anim-rack .vf-subject { animation: kRackFg 3.2s ease-in-out infinite; }
 .anim-rack .vf-bg-bars { animation: kRackBg 3.2s ease-in-out infinite; opacity: 0.9; }
-.anim-lip .mouth {
-  width: 34px; height: 12px; border-radius: 999px; background: #0b0e14;
-  animation: kLip 1.2s ease-in-out infinite;
-}
 
-/* Recipe Body */
-.recipe-body {
-  padding: 13px 14px 14px;
-  display: flex; flex-direction: column; gap: 8px;
-  flex: 1;
+/* ===== Methods Section ===== */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
-.need-line {
-  font-size: 13px; font-weight: 700;
-  color: var(--amber);
-  line-height: 1.38;
+.sec-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.recipe-title {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+.sec-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-sub);
 }
-.recipe-title h3 {
-  margin: 0; font-size: 16px; font-weight: 700;
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-.recipe-en {
+@media (max-width: 780px) { .method-grid { grid-template-columns: 1fr; } }
+
+.method-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.method-card:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+.method-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.method-code {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--text-mute);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber-bright);
+  background: var(--amber-soft);
+  padding: 2px 8px;
+  border-radius: 5px;
 }
-.info-box {
-  background: var(--surface-2);
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 12.5px; color: var(--text-sub);
+.method-diff {
+  font-size: 11px;
+  color: var(--text-mute);
 }
-.info-box strong { color: var(--text); font-weight: 700; }
+.method-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.method-desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #c7cedb;
+}
+.method-row {
+  font-size: 12px;
+  color: var(--text-sub);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.method-row strong { color: var(--text); font-weight: 600; }
 
-.prompt-strip {
-  display: flex; align-items: center; gap: 8px;
-  background: #070a0f;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  padding: 8px 10px;
+/* ===== Models Table & Grid ===== */
+.model-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin-bottom: 18px;
 }
-.prompt-strip code {
-  flex: 1; min-width: 0;
+.model-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+  font-size: 13px;
+}
+.model-table th {
+  text-align: left;
+  padding: 12px 14px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px; color: #e2e8f0;
-  word-break: break-word;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
 }
-.copy-chip {
-  flex: 0 0 auto; min-height: 36px; padding: 0 11px;
-  border-radius: 8px; border: 0;
-  background: var(--amber); color: #0b0e14;
-  font-family: 'Pretendard', sans-serif;
-  font-size: 12px; font-weight: 700;
-  cursor: pointer;
+.model-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+  color: #d6dce8;
+  vertical-align: top;
 }
-.tip-line {
-  font-size: 12px; color: var(--text-mute);
-  margin-top: auto;
+.model-table tr:last-child td { border-bottom: none; }
+.model-table tr:hover td { background: rgba(255,255,255,0.02); }
+.m-name { font-weight: 700; color: var(--text); font-size: 14px; }
+.m-maker { font-size: 11.5px; color: var(--text-mute); margin-top: 2px; }
+.m-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  white-space: nowrap;
 }
+.m-badge.warn { background: var(--rose-soft); color: var(--rose); }
+.m-badge.ok { background: var(--green-soft); color: var(--green); }
+.m-badge.amber { background: var(--amber-soft); color: var(--amber-bright); }
 
-/* Panels & Other Tabs */
+/* ===== Prompt Builder (2-col Studio) ===== */
+.pb-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 900px) { .pb-layout { grid-template-columns: 1fr; } }
+
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 15px;
+  padding: 18px;
+}
+.pb-group { margin-bottom: 16px; }
+.pb-group:last-child { margin-bottom: 0; }
+.pb-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin-bottom: 7px;
+}
+.pb-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 13.5px;
+  outline: none;
+}
+.pb-input:focus { border-color: var(--amber); }
+.pb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pb-chip {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.pb-chip:hover { border-color: var(--line-strong); color: var(--text); }
+.pb-chip.active {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber-bright);
+  font-weight: 600;
+}
+
+.pb-sticky { position: sticky; top: 80px; }
+.pb-output {
+  background: #07080b;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  padding: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #f8fafc;
+  min-height: 124px;
+  white-space: pre-wrap;
+  word-break: break-word;
   margin-bottom: 12px;
 }
-.tech-list, .model-grid {
-  display: grid; grid-template-columns: 1fr; gap: 10px;
+.pb-actions {
+  display: flex;
+  gap: 8px;
 }
-@media (min-width: 760px) {
-  .tech-list, .model-grid { grid-template-columns: repeat(2, 1fr); }
+.btn-primary {
+  flex: 1;
+  height: 40px;
+  border: none;
+  border-radius: 9px;
+  background: var(--amber);
+  color: #08090c;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s;
 }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--amber); color: var(--amber-bright); }
 
-.tech-card {
+/* ===== Workflow Grid ===== */
+.wf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 820px) { .wf-grid { grid-template-columns: 1fr; } }
+
+.wf-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+  padding: 18px;
 }
-.tech-card.open { border-color: var(--amber); }
-.tech-head {
-  width: 100%; min-height: 66px; padding: 13px 14px;
-  background: transparent; border: 0; color: var(--text);
-  text-align: left; cursor: pointer;
-  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-  font-family: 'Pretendard', sans-serif;
+.wf-title { margin: 0 0 4px; font-size: 16.5px; font-weight: 700; }
+.wf-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--text-sub); }
+.wf-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.13s;
 }
-.tech-title { font-size: 15px; font-weight: 700; margin: 2px 0; }
-.tech-short { font-size: 12.5px; color: var(--text-sub); }
-.chev { font-family: 'JetBrains Mono', monospace; color: var(--text-mute); transition: transform .15s; }
-.tech-card.open .chev { transform: rotate(90deg); color: var(--amber); }
-.tech-body {
-  display: none; padding: 11px 14px 14px;
+.wf-step:hover { background: rgba(255,255,255,0.03); }
+.wf-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--line-strong);
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #08090c;
+  font-size: 11px;
+  font-weight: 800;
+}
+.wf-step.done .wf-check {
+  background: var(--green);
+  border-color: var(--green);
+}
+.wf-step.done .wf-step-t {
+  text-decoration: line-through;
+  color: var(--text-mute);
+}
+.wf-step-t { font-size: 13px; font-weight: 600; color: var(--text); }
+.wf-step-d { font-size: 12px; color: var(--text-mute); }
+
+/* ===== Detail Modal ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: 100%;
+  max-width: 980px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  position: relative;
+}
+@media (max-width: 820px) {
+  .modal { grid-template-columns: 1fr; }
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: rgba(8,9,12,0.75);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+.modal-close:hover { border-color: var(--amber); color: var(--amber-bright); }
+.modal-media {
+  background: #050608;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  border-right: 1px solid var(--line);
+}
+.modal-media video {
+  width: 100%;
+  height: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+}
+.modal-info {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modal-title { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.modal-en { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber-bright); margin-top: -10px; }
+.modal-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 13px;
+  font-size: 13px;
+  color: #d6dce8;
+}
+.modal-box-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.modal-prompt {
+  background: #07080b;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 12px 13px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #f8fafc;
+}
+.modal-tip {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  color: #fde68a;
+}
+
+/* ===== Saved Drawer ===== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: flex-end;
+}
+.drawer-backdrop.open { display: flex; }
+.drawer {
+  width: min(420px, 100vw);
+  height: 100%;
+  background: var(--bg-elev);
+  border-left: 1px solid var(--line-strong);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.drawer-head h3 { margin: 0; font-size: 16px; }
+.saved-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.saved-item-prompt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+.saved-item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.mini-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.mini-btn:hover { border-color: var(--amber); color: var(--amber-bright); }
+.mini-btn.danger:hover { border-color: var(--rose); color: var(--rose); }
+
+/* ===== Footer ===== */
+.footer {
   border-top: 1px solid var(--line);
-  font-size: 13px; color: var(--text-sub);
+  background: #06070a;
+  padding: 24px 20px;
 }
-.tech-card.open .tech-body { display: block; }
-.tech-body p { margin: 0 0 6px; }
-.tech-body strong { color: var(--text); }
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-mute);
+}
+.footer a { color: var(--text-sub); text-decoration: none; }
+.footer a:hover { color: var(--amber-bright); }
 
-.model-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px;
-}
-.model-card.ended { opacity: 0.7; border-style: dashed; }
-.model-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.model-name { font-size: 16px; font-weight: 700; }
-.model-maker { font-size: 12px; color: var(--text-mute); }
-.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
-.spec-box { background: var(--surface-2); border-radius: 10px; padding: 7px 9px; }
-.spec-k { font-size: 11px; color: var(--text-mute); }
-.spec-v { font-size: 12.5px; font-weight: 600; color: var(--text); margin-top: 1px; }
-.model-note { font-size: 12.5px; color: var(--text-sub); margin: 0; }
-
-.matrix { width: 100%; border-collapse: collapse; font-size: 13px; }
-.matrix th, .matrix td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); }
-.matrix th { color: var(--text-mute); font-size: 12px; }
-.matrix tr:last-child td { border-bottom: 0; }
-
-/* Prompt Builder */
-.builder-group { margin-bottom: 13px; }
-.builder-label {
-  display: flex; justify-content: space-between;
-  font-size: 13px; font-weight: 700; margin-bottom: 6px;
-}
-.builder-label span { font-size: 11.5px; font-weight: 400; color: var(--text-mute); }
-.opt-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-.opt-btn {
-  min-height: 42px; padding: 0 11px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--surface-2);
-  color: var(--text-sub); font-size: 12.5px; font-weight: 600; cursor: pointer;
-}
-.opt-btn.selected {
-  background: var(--amber-soft); border-color: var(--amber); color: var(--amber);
-}
-.input-box {
-  width: 100%; min-height: 44px; padding: 0 12px;
-  border-radius: 10px; border: 1px solid var(--line-strong);
-  background: var(--surface-2); color: var(--text); font-size: 14px;
-}
-.prompt-out {
-  background: #070a0f; color: #e2e8f0;
-  border: 1px solid var(--line-strong); border-radius: 12px;
-  padding: 13px; font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;
-}
-.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.btn-primary, .btn-secondary {
-  flex: 1 1 120px; min-height: 46px; border-radius: 12px;
-  font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid transparent;
-}
-.btn-primary { background: var(--amber); color: #0b0e14; }
-.btn-secondary { background: var(--surface-2); border-color: var(--line-strong); color: var(--text); }
-.saved-list { display: grid; gap: 8px; margin-top: 8px; }
-.saved-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
-.saved-text { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text); margin-bottom: 6px; word-break: break-word; }
-.mini-btn { min-height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-sub); font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px; }
-
-/* Workflows */
-.wf-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
-.wf-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.wf-head h3 { margin: 4px 0 0; font-size: 15.5px; }
-.wf-prog { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--green); font-weight: 700; }
-.prog-bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0; }
-.prog-fill { height: 100%; background: var(--green); transition: width .2s; }
-.check-row { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 6px; border-radius: 10px; cursor: pointer; }
-.check-box { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 2px; border-radius: 6px; border: 2px solid var(--line-strong); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #0b0e14; }
-.check-row.done .check-box { background: var(--green); border-color: var(--green); }
-.check-row.done .check-label { text-decoration: line-through; color: var(--text-mute); }
-.check-label { font-size: 13.5px; color: var(--text); }
-.check-desc { display: block; font-size: 12px; color: var(--text-mute); text-decoration: none; margin-top: 1px; }
-
-.footer-cta {
-  margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 14px 15px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-}
-.footer-cta p { margin: 0; font-size: 13px; color: var(--text-sub); }
-.footer-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-mute); }
-.cta-link {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 0 15px; border-radius: 10px;
-  background: var(--cyan); color: #0b0e14;
-  font-size: 13px; font-weight: 700; text-decoration: none;
-}
-
+/* Toast */
 .toast {
-  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
-  transform: translateX(-50%) translateY(18px);
-  background: #0f172a; color: #fff;
-  border: 1px solid rgba(255,255,255,.2);
-  padding: 10px 16px; border-radius: 999px;
-  font-size: 13px; font-weight: 600;
-  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 90;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #f5f6f8;
+  color: #08090c;
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 200;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-mute);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 720px) {
+  .brand-tag, .cmd-btn span, .cmd-btn kbd { display: none; }
+  .nav-inner { padding: 0 12px; gap: 8px; }
+  .nav-tab { padding: 0 9px; font-size: 12.5px; }
+  .hero-inner { padding: 26px 16px 22px; }
+  .hero-stats { width: 100%; justify-content: space-between; gap: 10px; padding: 10px 12px; }
+  .main { padding: 16px 14px 48px; }
+}
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="hero">
-    <div class="hero-top">
-      <div class="rec-pill"><span class="rec-dot"></span>SHOT RECIPE · 2026.12</div>
-      <div class="timecode">AI CLIP 4종 + LIVE PREVIEW</div>
-    </div>
-    <h1>이런 장면 만들 때, 뭘 어떻게 넣을까?</h1>
-    <p>원하는 장면(연출)을 찾으면 움직이는 프리뷰, 써야 할 툴 기능 위치, 바로 복붙하는 프롬프트까지 한 번에 보여줘요.</p>
-  </header>
 
-  <nav class="nav-wrap" aria-label="섹션 탭">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="recipes">🎬 장면별 레시피</button>
-      <button class="tab-btn" data-tab="methods">🧠 제작 방식</button>
-      <button class="tab-btn" data-tab="models">📊 2026 모델</button>
-      <button class="tab-btn" data-tab="prompt">✨ 프롬프트 빌더</button>
-      <button class="tab-btn" data-tab="workflow">✅ 워크플로우</button>
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand" id="brand-home">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="brand-name">SHOTLAB</span>
+      <span class="brand-tag">2026.12</span>
     </div>
-  </nav>
 
-  <!-- TAB 1: 장면별 레시피 (메인) -->
+    <nav class="nav-tabs" aria-label="메인 메뉴">
+      <button class="nav-tab active" data-tab="recipes">레시피</button>
+      <button class="nav-tab" data-tab="methods">제작 방식</button>
+      <button class="nav-tab" data-tab="models">모델 비교</button>
+      <button class="nav-tab" data-tab="prompt">프롬프트 빌더</button>
+      <button class="nav-tab" data-tab="workflow">워크플로우</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="cmd-btn" id="open-search-btn" title="빠른 검색 (⌘K)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>검색</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="saved-btn" id="open-drawer-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span class="saved-pill" id="saved-count-nav">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <video class="hero-video" src="drone_pullback.mp4" autoplay loop muted playsinline preload="metadata"></video>
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow"><span class="live-dot"></span> AI VIDEO SHOT LIBRARY</div>
+      <h1>원하는 장면을 찾고, 바로 복붙하세요</h1>
+      <p>Veo 3.1 · Kling 3.0 · Runway Gen-4.5 · Seedance 2.5 기준 카메라 무빙 프리뷰, 툴 기능 위치, 실패 방지 팁을 한눈에 정리한 실전 레시피 보드.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num amber" id="stat-recipes">14</span><span class="stat-lbl">연출 레시피</span></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><span class="stat-num">4</span><span class="stat-lbl">AI 실사 클립</span></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><span class="stat-num" id="stat-models">6</span><span class="stat-lbl">2026 모델</span></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><span class="stat-num" id="stat-methods">11</span><span class="stat-lbl">제작 방식</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <!-- RECIPES -->
   <section class="section active" id="sec-recipes">
-    <input class="search-bar" id="recipe-search" type="search" placeholder="예: 줌인, 제품, 회전, 변신, 표정, 드론, 립싱크 검색...">
-    <div class="chip-row" id="recipe-filters">
-      <button class="chip active" data-rfilter="all">전체 12</button>
-      <button class="chip" data-rfilter="감정">감정·몰입</button>
-      <button class="chip" data-rfilter="제품">제품·광고</button>
-      <button class="chip" data-rfilter="공간">공간·전경</button>
-      <button class="chip" data-rfilter="전환">속도·전환</button>
-      <button class="chip" data-rfilter="인물">인물·대화</button>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="recipe-search" class="search-input" type="search" placeholder="장면·기법·툴 검색 (예: 줌인, 오빗, 드론, 립싱크)">
+        </div>
+        <div class="chips" id="recipe-filters"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="chip-toggle" id="only-real-btn"><span class="dot"></span>실사 클립만</button>
+        <div class="view-switch">
+          <button class="view-btn active" id="view-grid-btn" title="갤러리 보기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-btn" id="view-list-btn" title="리스트 보기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="result-meta">
+      <span id="recipe-count-label">14개 레시피</span>
+      <span>카드 클릭 시 큰 화면 + 상세 팁 보기</span>
     </div>
     <div class="recipe-grid" id="recipe-grid"></div>
   </section>
 
-  <!-- TAB 2: AI 제작 방식 -->
+  <!-- METHODS -->
   <section class="section" id="sec-methods">
     <div class="sec-head">
-      <h2>AI 영상 제작 방식 10종</h2>
-      <p>프롬프트 외에 어떤 입력·제어 기능을 써야 원하는 결과가 나오는지 정리했어요.</p>
+      <div>
+        <h2 class="sec-title">제작 방식 & 기술 맵</h2>
+        <p class="sec-sub">목적에 따라 T2V, I2V, FFLF, Act-Two, ComfyUI 제어 중 무엇을 고를지 한눈에 비교합니다.</p>
+      </div>
+      <div class="chips" id="method-filters"></div>
     </div>
-    <div class="chip-row" id="method-filters">
-      <button class="chip active" data-filter="all">전체</button>
-      <button class="chip" data-filter="기초">입문·기초</button>
-      <button class="chip" data-filter="제어">정밀 제어</button>
-      <button class="chip" data-filter="편집">편집·후반</button>
-      <button class="chip" data-filter="로컬">로컬·고급</button>
-    </div>
-    <div class="tech-list" id="tech-list"></div>
+    <div class="method-grid" id="method-grid"></div>
   </section>
 
-  <!-- TAB 3: 2026 모델 비교 -->
+  <!-- MODELS -->
   <section class="section" id="sec-models">
     <div class="sec-head">
-      <h2>2026년 12월 기준 주요 모델</h2>
-      <p>공식 문서와 현재 서비스 상태 기준 (Sora 2 API는 2026년 9월 종료).</p>
+      <div>
+        <h2 class="sec-title">2026.12 핵심 모델 비교</h2>
+        <p class="sec-sub">현재 바로 쓸 수 있는 주요 영상 모델의 강점·용도·특이사항을 테이블로 한눈에 확인하세요.</p>
+      </div>
+      <div class="chips" id="model-filters"></div>
     </div>
-    <div class="chip-row" id="model-filters">
-      <button class="chip active" data-mfilter="all">전체</button>
-      <button class="chip" data-mfilter="audio">네이티브 오디오</button>
-      <button class="chip" data-mfilter="4k">4K 지원</button>
-      <button class="chip" data-mfilter="open">로컬·오픈웨이트</button>
-    </div>
-    <div class="model-grid" id="model-grid"></div>
-    <div class="panel" style="margin-top:12px">
-      <h3 style="margin:0 0 8px;font-size:15px">목적별 한 줄 선택</h3>
-      <table class="matrix">
-        <thead><tr><th>원하는 결과</th><th>추천 툴</th></tr></thead>
-        <tbody>
-          <tr><td>대사 + 효과음 + 시네마틱 컷</td><td><strong>Veo 3.1</strong> · <strong>Kling 3.0</strong></td></tr>
-          <tr><td>15~30초 원테이크 · 캐릭터 30장 참조</td><td><strong>Seedance 2.5</strong></td></tr>
-          <tr><td>실사 V2V · HDR/ProRes 후반작업</td><td><strong>Runway Gen-4.5 + Aleph 2.0</strong></td></tr>
-          <tr><td>무료·무제한 로컬 / LoRA 학습</td><td><strong>Wan 2.2 + ComfyUI</strong> (16GB VRAM)</td></tr>
-          <tr><td>PDF·슬라이드·문서 → 영상</td><td><strong>Wan 3.0</strong></td></tr>
-        </tbody>
+    <div class="model-table-wrap">
+      <table class="model-table">
+        <thead>
+          <tr>
+            <th>모델</th>
+            <th>상태</th>
+            <th>길이 · 해상도</th>
+            <th>오디오 · 입력</th>
+            <th>특징 / 주의</th>
+          </tr>
+        </thead>
+        <tbody id="model-tbody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- TAB 4: 프롬프트 빌더 -->
+  <!-- PROMPT BUILDER -->
   <section class="section" id="sec-prompt">
     <div class="sec-head">
-      <h2>시네마틱 프롬프트 빌더</h2>
-      <p>탭해서 조합하면 바로 복붙 가능한 영어 프롬프트가 완성돼요.</p>
-    </div>
-    <div class="panel">
-      <div class="builder-group">
-        <div class="builder-label">주체 (Subject)<span>누구/무엇이 나오나요?</span></div>
-        <input class="input-box" id="pb-subject" type="text" value="A lone barista pouring steaming latte art">
-      </div>
-      <div class="builder-group">
-        <div class="builder-label">카메라 무빙<span>한 컷에 하나만!</span></div>
-        <div class="opt-wrap" id="pb-camera"></div>
-      </div>
-      <div class="builder-group">
-        <div class="builder-label">샷·구도</div>
-        <div class="opt-wrap" id="pb-shot"></div>
-      </div>
-      <div class="builder-group">
-        <div class="builder-label">조명·분위기</div>
-        <div class="opt-wrap" id="pb-light"></div>
-      </div>
-      <div class="builder-group">
-        <div class="builder-label">스타일·질감</div>
-        <div class="opt-wrap" id="pb-style"></div>
-      </div>
-      <div class="builder-group">
-        <div class="builder-label">오디오 힌트<span>Veo 3.1 / Kling 3.0용</span></div>
-        <div class="opt-wrap" id="pb-audio"></div>
-      </div>
-      <div class="prompt-out" id="pb-output"></div>
-      <div class="btn-row">
-        <button class="btn-primary" id="pb-copy">프롬프트 복사</button>
-        <button class="btn-secondary" id="pb-save">보관함에 저장</button>
+      <div>
+        <h2 class="sec-title">프롬프트 빌더</h2>
+        <p class="sec-sub">요소만 클릭해서 조합하면 바로 복사할 수 있는 영문 시네마틱 프롬프트가 완성됩니다.</p>
       </div>
     </div>
-    <div class="panel">
-      <div class="builder-label">저장한 프롬프트 <span id="saved-count">0개</span></div>
-      <div class="saved-list" id="saved-list"></div>
+    <div class="pb-layout">
+      <div class="panel">
+        <div class="pb-group">
+          <label class="pb-label" for="pb-subject">피사체 · 장면 설명 (Subject)</label>
+          <input id="pb-subject" class="pb-input" type="text" placeholder="예: A minimalist matte black perfume bottle on wet stone" value="A steaming ceramic latte cup on a wooden cafe table">
+        </div>
+        <div class="pb-group"><span class="pb-label">카메라 무빙 (Camera Move)</span><div class="pb-chips" id="pb-camera"></div></div>
+        <div class="pb-group"><span class="pb-label">샷 사이즈 (Shot Size)</span><div class="pb-chips" id="pb-shot"></div></div>
+        <div class="pb-group"><span class="pb-label">조명 (Lighting)</span><div class="pb-chips" id="pb-light"></div></div>
+        <div class="pb-group"><span class="pb-label">스타일 · 렌즈 (Style)</span><div class="pb-chips" id="pb-style"></div></div>
+        <div class="pb-group"><span class="pb-label">사운드 · 분위기 (Audio / Mood)</span><div class="pb-chips" id="pb-audio"></div></div>
+      </div>
+      <div class="panel pb-sticky">
+        <div class="modal-box-lbl" style="margin-bottom:8px;">GENERATED PROMPT</div>
+        <div class="pb-output" id="pb-output"></div>
+        <div class="pb-actions">
+          <button class="btn-primary" id="pb-copy">프롬프트 복사</button>
+          <button class="btn-secondary" id="pb-save">저장함에 담기</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- TAB 5: 워크플로우 -->
+  <!-- WORKFLOW -->
   <section class="section" id="sec-workflow">
     <div class="sec-head">
-      <h2>실전 워크플로우 체크리스트</h2>
-      <p>체크한 진행 상황은 자동 저장돼요.</p>
+      <div>
+        <h2 class="sec-title">실전 워크플로우 체크리스트</h2>
+        <p class="sec-sub">클릭하면 진행 상태가 브라우저에 자동 저장됩니다.</p>
+      </div>
     </div>
-    <div id="wf-container"></div>
+    <div class="wf-grid" id="wf-grid"></div>
   </section>
+</main>
 
-  <footer class="footer-cta">
-    <p><strong>AI 영상 연출 레시피</strong> · 원하는 장면을 찾아 프롬프트를 복사해 바로 사용하세요.</p>
-    <span class="footer-note">2026.12 기준 · Veo 3.1 / Kling 3.0 / Seedance 2.5 / Runway Gen-4.5 / Wan</span>
-  </footer>
+<footer class="footer">
+  <div class="footer-inner">
+    <span><strong style="color:var(--text);">SHOTLAB</strong> · AI 영상 연출 레시피 라이브러리 (2026.12)</span>
+    <span><a href="https://github.com/handonghyeok966-eng/ai-video-recipes" target="_blank" rel="noopener">GitHub 저장소</a></span>
+  </div>
+</footer>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="닫기">×</button>
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-info">
+      <div>
+        <span class="shot-cat" id="modal-cat"></span>
+      </div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-en" id="modal-en"></div>
+      <div class="modal-box">
+        <div class="modal-box-lbl">언제 쓰나</div>
+        <div id="modal-need"></div>
+      </div>
+      <div class="modal-box">
+        <div class="modal-box-lbl">어느 툴 기능 위치</div>
+        <div id="modal-feature"></div>
+      </div>
+      <div>
+        <div class="modal-box-lbl">바로 복붙 프롬프트</div>
+        <div class="modal-prompt" id="modal-prompt"></div>
+      </div>
+      <div class="modal-tip" id="modal-tip"></div>
+      <div class="pb-actions" style="margin-top:auto;">
+        <button class="btn-primary" id="modal-copy">프롬프트 복사</button>
+        <button class="btn-secondary" id="modal-bm">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Saved Drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3>저장한 레시피 · 프롬프트</h3>
+      <button class="mini-btn" id="drawer-close">닫기</button>
+    </div>
+    <div id="drawer-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -935,260 +1728,435 @@ body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
     }
   ];
 
-  // ===== Utils =====
+  // ===== State =====
+  const LS_SAVED = 'shotlab_saved_v1';
+  const LS_WF = 'shotlab_wf_v1';
+  let savedItems = [];
+  let wfDone = {};
+  try { savedItems = JSON.parse(localStorage.getItem(LS_SAVED) || '[]'); } catch(e) { savedItems = []; }
+  try { wfDone = JSON.parse(localStorage.getItem(LS_WF) || '{}'); } catch(e) { wfDone = {}; }
+
+  let curTab = 'recipes';
+  let recipeCat = '전체';
+  let onlyReal = false;
+  let viewMode = 'grid';
+  let methodCat = '전체';
+  let modelCat = '전체';
+  let activeModalIdx = -1;
+
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
   function showToast(msg) {
-    toastEl.textContent = msg; toastEl.classList.add('show');
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
   }
-  function legacyCopy(txt) {
-    const ta = document.createElement('textarea');
-    ta.value = txt;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, txt.length);
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch(e) {}
-    document.body.removeChild(ta);
-    showToast(ok ? '프롬프트 복사했어요!' : '프롬프트를 길게 눌러 복사해 주세요');
-  }
-  function copyText(txt) {
+  function copyText(text, label) {
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(txt).then(
-        () => showToast('프롬프트 복사했어요!'),
-        () => legacyCopy(txt)
-      );
+      navigator.clipboard.writeText(text).then(() => showToast(label || '복사했어요!')).catch(() => fallbackCopy(text, label));
     } else {
-      legacyCopy(txt);
+      fallbackCopy(text, label);
     }
   }
+  function fallbackCopy(text, label) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(label || '복사했어요!'); } catch(e) { showToast('직접 복사해 주세요'); }
+    document.body.removeChild(ta);
+  }
+  function persistSaved() {
+    try { localStorage.setItem(LS_SAVED, JSON.stringify(savedItems)); } catch(e) {}
+    document.getElementById('saved-count-nav').textContent = savedItems.length;
+  }
+  function isSavedPrompt(prompt) {
+    return savedItems.some(it => it.prompt === prompt);
+  }
+  function toggleSave(title, prompt) {
+    const idx = savedItems.findIndex(it => it.prompt === prompt);
+    if (idx >= 0) {
+      savedItems.splice(idx, 1);
+      showToast('저장함에서 뺐어요');
+    } else {
+      savedItems.unshift({ title, prompt, at: Date.now() });
+      showToast('저장함에 담았어요');
+    }
+    persistSaved();
+    renderRecipes();
+    renderDrawer();
+    updateModalBm();
+  }
 
-  // ===== Tabs =====
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const sections = document.querySelectorAll('.section');
+  // ===== Stats =====
+  document.getElementById('stat-recipes').textContent = RECIPES.length;
+  document.getElementById('stat-models').textContent = MODELS.length;
+  document.getElementById('stat-methods').textContent = METHODS.length;
+  persistSaved();
+
+  // ===== Navigation Tabs =====
   function switchTab(tab) {
-    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    sections.forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
-    try { sessionStorage.setItem('aivid_tab', tab); } catch(e) {}
+    curTab = tab;
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
   }
-  tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-  try {
-    const last = sessionStorage.getItem('aivid_tab');
-    if (last && document.getElementById('sec-' + last)) switchTab(last);
-  } catch(e) {}
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.getElementById('brand-home').addEventListener('click', () => {
+    switchTab('recipes');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
-  // ===== Tab 1: Recipes =====
-  const recipeGrid = document.getElementById('recipe-grid');
-  const recipeSearch = document.getElementById('recipe-search');
-  let recipeFilter = 'all';
-
-  function buildStage(r) {
-    if (r.mp4) {
-      return `<div class="stage">
-        <video src="${r.mp4}" autoplay loop muted playsinline preload="auto" aria-label="${r.title} AI 생성 예시 클립"></video>
-        <div class="stage-badge ai">● AI REAL CLIP</div>
-      </div>`;
+  // Cmd/Ctrl+K search
+  document.getElementById('open-search-btn').addEventListener('click', () => {
+    switchTab('recipes');
+    const el = document.getElementById('recipe-search');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => el.focus(), 180);
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      switchTab('recipes');
+      document.getElementById('recipe-search').focus();
+    } else if (e.key === 'Escape') {
+      closeModal();
+      closeDrawer();
     }
-    const inner = r.anim === 'anim-lip'
-      ? `<div class="vf-subject" style="flex-direction:column;gap:8px"><div style="display:flex;gap:12px"><span style="width:7px;height:7px;border-radius:50%;background:#0b0e14"></span><span style="width:7px;height:7px;border-radius:50%;background:#0b0e14"></span></div><div class="mouth"></div></div>`
-      : `<div class="vf-subject">CAM</div>`;
-    return `<div class="stage ${r.anim}">
-      <div class="vf">
-        <div class="vf-bg-bars">
-          <div class="vf-bar" style="height:45%"></div>
-          <div class="vf-bar" style="height:82%"></div>
-          <div class="vf-bar" style="height:60%"></div>
-          <div class="vf-bar" style="height:95%"></div>
-          <div class="vf-bar" style="height:52%"></div>
-        </div>
-        <div class="vf-grid"></div>
-        <div class="vf-frame"></div>
-        <div class="vf-scene">${inner}</div>
-        <div class="stage-badge">LIVE PREVIEW</div>
-        <div class="vf-label">${r.en}</div>
-      </div>
-    </div>`;
+  });
+
+  // ===== Recipes =====
+  const recipeCats = ['전체', ...new Set(RECIPES.map(r => r.cat))];
+  const rFilterEl = document.getElementById('recipe-filters');
+  recipeCats.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (cat === '전체' ? ' active' : '');
+    b.textContent = cat;
+    b.addEventListener('click', () => {
+      recipeCat = cat;
+      rFilterEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+      renderRecipes();
+    });
+    rFilterEl.appendChild(b);
+  });
+
+  document.getElementById('recipe-search').addEventListener('input', renderRecipes);
+  document.getElementById('only-real-btn').addEventListener('click', function() {
+    onlyReal = !onlyReal;
+    this.classList.toggle('active', onlyReal);
+    renderRecipes();
+  });
+  document.getElementById('view-grid-btn').addEventListener('click', function() {
+    viewMode = 'grid';
+    this.classList.add('active');
+    document.getElementById('view-list-btn').classList.remove('active');
+    document.getElementById('recipe-grid').classList.remove('list-view');
+  });
+  document.getElementById('view-list-btn').addEventListener('click', function() {
+    viewMode = 'list';
+    this.classList.add('active');
+    document.getElementById('view-grid-btn').classList.remove('active');
+    document.getElementById('recipe-grid').classList.add('list-view');
+  });
+
+  function mediaMarkup(r) {
+    if (r.mp4) {
+      return `<video src="${r.mp4}" autoplay loop muted playsinline preload="metadata"></video>
+              <div class="media-overlay"></div>
+              <span class="badge-top-left badge-real">AI CLIP</span>`;
+    }
+    return `<div class="vf ${r.anim || ''}">
+              <div class="vf-bg-bars"></div>
+              <div class="vf-scene"><div class="vf-subject"></div></div>
+              <div class="vf-reticle"></div>
+              <span class="vf-label">${r.en}</span>
+            </div>
+            <span class="badge-top-left badge-sim">PREVIEW</span>`;
   }
 
   function renderRecipes() {
-    const q = (recipeSearch.value || '').trim().toLowerCase();
-    const items = RECIPES.filter(r => {
-      if (recipeFilter !== 'all' && r.cat !== recipeFilter) return false;
+    const q = (document.getElementById('recipe-search').value || '').trim().toLowerCase();
+    const grid = document.getElementById('recipe-grid');
+    const items = RECIPES.map((r, i) => ({ r, i })).filter(({ r }) => {
+      if (recipeCat !== '전체' && r.cat !== recipeCat) return false;
+      if (onlyReal && !r.mp4) return false;
       if (!q) return true;
-      return (r.title + r.en + r.need + r.feature + r.prompt + r.cat).toLowerCase().includes(q);
+      return [r.title, r.en, r.cat, r.need, r.feature, r.prompt, r.tip].join(' ').toLowerCase().includes(q);
     });
+    document.getElementById('recipe-count-label').textContent = `${items.length}개 레시피`;
     if (!items.length) {
-      recipeGrid.innerHTML = `<div class="panel" style="text-align:center;color:var(--text-mute)">검색 결과가 없어요. 다른 키워드로 찾아보세요!</div>`;
+      grid.innerHTML = `<div class="empty-state">조건에 맞는 레시피가 없어요. 검색어를 지워 보세요.</div>`;
       return;
     }
-    recipeGrid.innerHTML = items.map((r, idx) => `
-      <article class="recipe-card ${r.mp4 ? 'has-video' : ''}">
-        ${buildStage(r)}
-        <div class="recipe-body">
-          <div><span class="badge ${r.mp4 ? 'b-amber' : 'b-cyan'}">${r.cat}</span>${r.mp4 ? '<span class="badge b-green">실제 AI 클립</span>' : ''}</div>
-          <div class="need-line">${r.need}</div>
-          <div class="recipe-title">
-            <h3>${r.title}</h3>
-            <span class="recipe-en">${r.en}</span>
-          </div>
-          <div class="info-box"><strong>어느 기능 쓸까:</strong> ${r.feature}</div>
-          <div class="prompt-strip">
-            <code>${r.prompt}</code>
-            <button class="copy-chip" data-rp="${idx}">복사</button>
-          </div>
-          <div class="tip-line">💡 ${r.tip}</div>
+    grid.innerHTML = items.map(({ r, i }) => {
+      const saved = isSavedPrompt(r.prompt);
+      return `<article class="shot-card" data-idx="${i}">
+        <div class="shot-media">
+          ${mediaMarkup(r)}
+          <button class="bm-btn ${saved ? 'saved' : ''}" data-bm="${i}" title="${saved ? '저장 취소' : '저장하기'}">
+            <svg viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
         </div>
-      </article>
-    `).join('');
-    recipeGrid.querySelectorAll('[data-rp]').forEach(btn => {
-      btn.addEventListener('click', () => copyText(items[Number(btn.dataset.rp)].prompt));
-    });
-  }
-
-  recipeSearch.addEventListener('input', renderRecipes);
-  document.getElementById('recipe-filters').querySelectorAll('.chip').forEach(ch => {
-    ch.addEventListener('click', () => {
-      recipeFilter = ch.dataset.rfilter;
-      document.querySelectorAll('#recipe-filters .chip').forEach(x => x.classList.toggle('active', x === ch));
-      renderRecipes();
-    });
-  });
-  renderRecipes();
-
-  // ===== Tab 2: Methods =====
-  const techList = document.getElementById('tech-list');
-  let methodFilter = 'all', openMethod = 'I2V (Image-to-Video)';
-  function renderMethods() {
-    const items = methodFilter === 'all' ? METHODS : METHODS.filter(m => m.cat === methodFilter);
-    techList.innerHTML = items.map(m => {
-      const open = openMethod === m.title;
-      return `<article class="tech-card ${open ? 'open' : ''}">
-        <button class="tech-head" data-mt="${m.title.replace(/"/g,'&quot;')}">
-          <div><span class="badge ${m.badge}">${m.cat}</span><div class="tech-title">${m.title}</div><div class="tech-short">${m.short}</div></div>
-          <span class="chev">›</span>
-        </button>
-        <div class="tech-body">
-          <p><strong>설명:</strong> ${m.what}</p>
-          <p><strong>추천 용도:</strong> ${m.best}</p>
-          <p><strong>주요 툴:</strong> ${m.tools}</p>
-          <p style="margin:0"><strong>주의:</strong> ${m.caution}</p>
+        <div class="shot-body">
+          <div class="shot-head">
+            <h3 class="shot-title">${r.title}</h3>
+            <span class="shot-cat">${r.cat}</span>
+          </div>
+          <div class="shot-en">${r.en}</div>
+          <div class="shot-need">${r.need}</div>
+          <div class="shot-tools">${r.feature}</div>
+          <div class="shot-footer">
+            <button class="shot-copy-btn" data-copy="${i}">프롬프트 복사</button>
+            <span class="shot-detail-link">상세 보기 →</span>
+          </div>
         </div>
       </article>`;
     }).join('');
-    techList.querySelectorAll('.tech-head').forEach(b => {
-      b.addEventListener('click', () => { openMethod = openMethod === b.dataset.mt ? '' : b.dataset.mt; renderMethods(); });
+
+    grid.querySelectorAll('.shot-card').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('[data-copy]') || e.target.closest('[data-bm]')) return;
+        openModal(Number(card.dataset.idx));
+      });
+    });
+    grid.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const r = RECIPES[Number(btn.dataset.copy)];
+        copyText(r.prompt, `${r.title} 프롬프트 복사 완료`);
+      });
+    });
+    grid.querySelectorAll('[data-bm]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const r = RECIPES[Number(btn.dataset.bm)];
+        toggleSave(r.title, r.prompt);
+      });
     });
   }
-  document.getElementById('method-filters').querySelectorAll('.chip').forEach(ch => {
-    ch.addEventListener('click', () => {
-      methodFilter = ch.dataset.filter;
-      document.querySelectorAll('#method-filters .chip').forEach(x => x.classList.toggle('active', x === ch));
+
+  // ===== Detail Modal =====
+  const modalBd = document.getElementById('modal-backdrop');
+  function updateModalBm() {
+    if (activeModalIdx < 0) return;
+    const r = RECIPES[activeModalIdx];
+    const saved = isSavedPrompt(r.prompt);
+    document.getElementById('modal-bm').textContent = saved ? '저장됨 ✓' : '저장';
+  }
+  function openModal(idx) {
+    activeModalIdx = idx;
+    const r = RECIPES[idx];
+    const mm = document.getElementById('modal-media');
+    if (r.mp4) {
+      mm.innerHTML = `<video src="${r.mp4}" controls autoplay loop muted playsinline></video>`;
+    } else {
+      mm.innerHTML = `<div class="vf ${r.anim || ''}" style="aspect-ratio:16/9;min-height:280px;">
+        <div class="vf-bg-bars"></div>
+        <div class="vf-scene"><div class="vf-subject"></div></div>
+        <div class="vf-reticle"></div>
+        <span class="vf-label">${r.en}</span>
+      </div>`;
+    }
+    document.getElementById('modal-cat').textContent = r.cat;
+    document.getElementById('modal-title').textContent = r.title;
+    document.getElementById('modal-en').textContent = r.en;
+    document.getElementById('modal-need').textContent = r.need;
+    document.getElementById('modal-feature').textContent = r.feature;
+    document.getElementById('modal-prompt').textContent = r.prompt;
+    document.getElementById('modal-tip').textContent = '💡 ' + r.tip;
+    updateModalBm();
+    modalBd.classList.add('open');
+    modalBd.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modalBd.classList.remove('open');
+    modalBd.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    activeModalIdx = -1;
+  }
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modalBd.addEventListener('click', e => { if (e.target === modalBd) closeModal(); });
+  document.getElementById('modal-copy').addEventListener('click', () => {
+    if (activeModalIdx >= 0) copyText(RECIPES[activeModalIdx].prompt, '프롬프트 복사 완료!');
+  });
+  document.getElementById('modal-bm').addEventListener('click', () => {
+    if (activeModalIdx >= 0) {
+      const r = RECIPES[activeModalIdx];
+      toggleSave(r.title, r.prompt);
+    }
+  });
+
+  // ===== Saved Drawer =====
+  const drawerBd = document.getElementById('drawer-backdrop');
+  function openDrawer() {
+    renderDrawer();
+    drawerBd.classList.add('open');
+    drawerBd.setAttribute('aria-hidden', 'false');
+  }
+  function closeDrawer() {
+    drawerBd.classList.remove('open');
+    drawerBd.setAttribute('aria-hidden', 'true');
+  }
+  function renderDrawer() {
+    const list = document.getElementById('drawer-list');
+    if (!savedItems.length) {
+      list.innerHTML = `<div class="empty-state" style="padding:28px 16px;">저장한 레시피가 아직 없어요.<br>카드 오른쪽 위 북마크나 빌더에서 담아 보세요.</div>`;
+      return;
+    }
+    list.innerHTML = savedItems.map((it, idx) => `
+      <div class="saved-item">
+        <strong style="font-size:13px;">${it.title}</strong>
+        <div class="saved-item-prompt">${it.prompt}</div>
+        <div class="saved-item-actions">
+          <button class="mini-btn" data-sc="${idx}">복사</button>
+          <button class="mini-btn danger" data-sd="${idx}">삭제</button>
+        </div>
+      </div>
+    `).join('');
+    list.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => copyText(savedItems[Number(b.dataset.sc)].prompt)));
+    list.querySelectorAll('[data-sd]').forEach(b => b.addEventListener('click', () => {
+      savedItems.splice(Number(b.dataset.sd), 1);
+      persistSaved(); renderDrawer(); renderRecipes();
+    }));
+  }
+  document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+  drawerBd.addEventListener('click', e => { if (e.target === drawerBd) closeDrawer(); });
+
+  // ===== Methods =====
+  const mCats = ['전체', ...new Set(METHODS.map(m => m.cat))];
+  const mFilterEl = document.getElementById('method-filters');
+  mCats.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (cat === '전체' ? ' active' : '');
+    b.textContent = cat;
+    b.addEventListener('click', () => {
+      methodCat = cat;
+      mFilterEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
       renderMethods();
     });
+    mFilterEl.appendChild(b);
   });
-  renderMethods();
-
-  // ===== Tab 3: Models =====
-  const modelGrid = document.getElementById('model-grid');
-  let modelFilter = 'all';
-  function renderModels() {
-    const items = modelFilter === 'all' ? MODELS : MODELS.filter(m => m.tags.includes(modelFilter));
-    modelGrid.innerHTML = items.map(m => {
-      const b = m.ended ? 'b-rose' : (m.status === '오픈소스' ? 'b-green' : 'b-cyan');
-      return `<article class="model-card ${m.ended ? 'ended' : ''}">
-        <div class="model-head"><div><div class="model-name">${m.name}</div><div class="model-maker">${m.maker}</div></div><span class="badge ${b}">${m.status}</span></div>
-        <div class="spec-grid">
-          <div class="spec-box"><div class="spec-k">최대 길이</div><div class="spec-v">${m.len}</div></div>
-          <div class="spec-box"><div class="spec-k">해상도</div><div class="spec-v">${m.res}</div></div>
-          <div class="spec-box"><div class="spec-k">오디오</div><div class="spec-v">${m.audio}</div></div>
-          <div class="spec-box"><div class="spec-k">입력</div><div class="spec-v">${m.input}</div></div>
+  function renderMethods() {
+    const grid = document.getElementById('method-grid');
+    const items = METHODS.filter(m => methodCat === '전체' || m.cat === methodCat);
+    grid.innerHTML = items.map(m => `
+      <div class="method-card">
+        <div class="method-top">
+          <span class="method-code">${m.cat}</span>
+          <span class="method-diff">${m.short || ''}</span>
         </div>
-        <p class="model-note">${m.note}</p>
-      </article>`;
-    }).join('');
+        <h3 class="method-title">${m.title}</h3>
+        <p class="method-desc">${m.what || ''}</p>
+        <div class="method-row">
+          ${m.best ? `<div><strong>추천 용도</strong> · ${m.best}</div>` : ''}
+          ${m.tools ? `<div><strong>지원 툴</strong> · ${m.tools}</div>` : ''}
+          ${m.caution ? `<div style="color:#fda4af;"><strong>주의</strong> · ${m.caution}</div>` : ''}
+        </div>
+      </div>
+    `).join('');
   }
-  document.getElementById('model-filters').querySelectorAll('.chip').forEach(ch => {
-    ch.addEventListener('click', () => {
-      modelFilter = ch.dataset.mfilter;
-      document.querySelectorAll('#model-filters .chip').forEach(x => x.classList.toggle('active', x === ch));
+
+  // ===== Models =====
+  const modelTagLabels = { audio: '오디오', '4k': '4K', open: '오픈소스', control: '제어' };
+  const modCats = ['전체', ...new Set(MODELS.flatMap(m => m.tags || []))];
+  const modFilterEl = document.getElementById('model-filters');
+  modCats.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (cat === '전체' ? ' active' : '');
+    b.textContent = modelTagLabels[cat] || cat;
+    b.addEventListener('click', () => {
+      modelCat = cat;
+      modFilterEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
       renderModels();
     });
+    modFilterEl.appendChild(b);
   });
-  renderModels();
-
-  // ===== Tab 4: Prompt Builder =====
-  const pbState = { camera:1, shot:0, light:0, style:0, audio:1 };
-  const pbSubject = document.getElementById('pb-subject');
-  const pbOutput = document.getElementById('pb-output');
-  function buildPrompt() {
-    const s = (pbSubject.value || '').trim() || 'A cinematic subject';
-    const a = PB_OPTS.audio[pbState.audio].val;
-    return `${s}. ${PB_OPTS.shot[pbState.shot].val}, ${PB_OPTS.camera[pbState.camera].val}. ${PB_OPTS.light[pbState.light].val}, ${PB_OPTS.style[pbState.style].val}.${a ? '\n' + a : ''}`;
-  }
-  function renderPB() {
-    ['camera','shot','light','style','audio'].forEach(g => {
-      const box = document.getElementById('pb-' + g);
-      box.innerHTML = PB_OPTS[g].map((o,i) => `<button class="opt-btn ${pbState[g]===i?'selected':''}" data-g="${g}" data-i="${i}">${o.label}</button>`).join('');
-      box.querySelectorAll('.opt-btn').forEach(btn => btn.addEventListener('click', () => { pbState[btn.dataset.g] = Number(btn.dataset.i); renderPB(); }));
-    });
-    pbOutput.textContent = buildPrompt();
-  }
-  pbSubject.addEventListener('input', () => { pbOutput.textContent = buildPrompt(); });
-  renderPB();
-  document.getElementById('pb-copy').addEventListener('click', () => copyText(buildPrompt()));
-
-  function getSaved() {
-    const arr = [];
-    for (let i=0; i<localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith('aivid_prompt_')) arr.push({ key:k, text:localStorage.getItem(k)||'' });
-    }
-    return arr.sort((a,b) => b.key.localeCompare(a.key));
-  }
-  function renderSaved() {
-    const list = getSaved();
-    document.getElementById('saved-count').textContent = `${list.length}개`;
-    const el = document.getElementById('saved-list');
-    if (!list.length) { el.innerHTML = `<div style="font-size:12.5px;color:var(--text-mute)">저장한 프롬프트가 없어요.</div>`; return; }
-    el.innerHTML = list.map(it => `<div class="saved-item"><div class="saved-text">${it.text.replace(/</g,'&lt;')}</div><button class="mini-btn" data-cp="${it.key}">복사</button><button class="mini-btn" data-dl="${it.key}" style="color:var(--rose)">삭제</button></div>`).join('');
-    el.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', () => copyText(localStorage.getItem(b.dataset.cp)||'')));
-    el.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => { localStorage.removeItem(b.dataset.dl); renderSaved(); showToast('삭제했어요'); }));
-  }
-  document.getElementById('pb-save').addEventListener('click', () => {
-    localStorage.setItem('aivid_prompt_' + Date.now(), buildPrompt());
-    renderSaved(); showToast('보관함에 저장했어요!');
-  });
-  renderSaved();
-
-  // ===== Tab 5: Workflows =====
-  const wfContainer = document.getElementById('wf-container');
-  function renderWorkflows() {
-    wfContainer.innerHTML = WORKFLOWS.map(wf => {
-      let done = 0;
-      const rows = wf.steps.map(st => {
-        const key = `aivid_chk_${wf.id}_${st.k}`;
-        const ok = localStorage.getItem(key) === '1';
-        if (ok) done++;
-        return `<div class="check-row ${ok?'done':''}" data-key="${key}" role="checkbox" aria-checked="${ok}" tabindex="0"><div class="check-box">${ok?'✓':''}</div><div class="check-label">${st.t}<span class="check-desc">${st.d}</span></div></div>`;
-      }).join('');
-      const pct = Math.round((done / wf.steps.length) * 100);
-      return `<article class="wf-card"><div class="wf-head"><div><span class="badge b-amber">${wf.tag}</span><h3>${wf.title}</h3></div><div class="wf-prog">${done}/${wf.steps.length} (${pct}%)</div></div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>${rows}</article>`;
+  function renderModels() {
+    const tb = document.getElementById('model-tbody');
+    const items = MODELS.filter(m => modelCat === '전체' || (m.tags || []).includes(modelCat));
+    tb.innerHTML = items.map(m => {
+      const cls = /종료|주의/.test(m.status || '') ? 'warn' : (/오픈|로컬/.test(m.status || '') ? 'ok' : (/현역/.test(m.status || '') ? 'amber' : ''));
+      return `<tr>
+        <td><div class="m-name">${m.name}</div><div class="m-maker">${m.maker || ''}</div></td>
+        <td><span class="m-badge ${cls}">${m.status || ''}</span></td>
+        <td><div style="font-weight:600;color:var(--text);">${m.len || '-'}</div><div class="m-maker">${m.res || ''}</div></td>
+        <td><div style="font-weight:500;">${m.audio || '-'}</div><div class="m-maker">${m.input || ''}</div></td>
+        <td style="color:var(--text-sub);max-width:340px;">${m.note || ''}</td>
+      </tr>`;
     }).join('');
-    wfContainer.querySelectorAll('.check-row').forEach(row => {
-      const t = () => {
-        const k = row.dataset.key;
-        localStorage.setItem(k, localStorage.getItem(k)==='1'?'0':'1');
-        renderWorkflows();
-      };
-      row.addEventListener('click', t);
-      row.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); t(); } });
+  }
+
+  // ===== Prompt Builder =====
+  const pbSel = { camera: '', shot: '', light: '', style: '', audio: '' };
+  function mountPb(id, key) {
+    const wrap = document.getElementById(id);
+    const list = PB_OPTS[key] || [];
+    list.forEach((opt, idx) => {
+      const label = typeof opt === 'string' ? opt : (opt.label || opt.k || opt.name);
+      const val = typeof opt === 'string' ? opt : (opt.val || opt.v || opt.prompt || label);
+      const b = document.createElement('button');
+      b.className = 'pb-chip' + (idx === 0 ? ' active' : '');
+      b.textContent = label;
+      if (idx === 0) pbSel[key] = val;
+      b.addEventListener('click', () => {
+        pbSel[key] = pbSel[key] === val ? '' : val;
+        wrap.querySelectorAll('.pb-chip').forEach(c => c.classList.toggle('active', c === b && pbSel[key] === val));
+        updatePb();
+      });
+      wrap.appendChild(b);
     });
   }
+  function updatePb() {
+    const subj = (document.getElementById('pb-subject').value || '').trim();
+    const parts = [pbSel.shot, pbSel.camera, subj, pbSel.light, pbSel.style, pbSel.audio].filter(Boolean);
+    document.getElementById('pb-output').textContent = parts.join(', ') + '.';
+  }
+  mountPb('pb-camera', 'camera');
+  mountPb('pb-shot', 'shot');
+  mountPb('pb-light', 'light');
+  mountPb('pb-style', 'style');
+  mountPb('pb-audio', 'audio');
+  document.getElementById('pb-subject').addEventListener('input', updatePb);
+  document.getElementById('pb-copy').addEventListener('click', () => copyText(document.getElementById('pb-output').textContent));
+  document.getElementById('pb-save').addEventListener('click', () => toggleSave('커스텀 프롬프트', document.getElementById('pb-output').textContent));
+  updatePb();
+
+  // ===== Workflows =====
+  function renderWorkflows() {
+    const wrap = document.getElementById('wf-grid');
+    wrap.innerHTML = WORKFLOWS.map(wf => `
+      <div class="wf-card">
+        <h3 class="wf-title">${wf.title}</h3>
+        <p class="wf-sub">${wf.tag || ''}</p>
+        ${wf.steps.map(st => {
+          const done = !!wfDone[st.k];
+          return `<div class="wf-step ${done ? 'done' : ''}" data-k="${st.k}">
+            <div class="wf-check">${done ? '✓' : ''}</div>
+            <div>
+              <div class="wf-step-t">${st.t}</div>
+              <div class="wf-step-d">${st.d || ''}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    `).join('');
+    wrap.querySelectorAll('.wf-step').forEach(el => {
+      el.addEventListener('click', () => {
+        const k = el.dataset.k;
+        wfDone[k] = !wfDone[k];
+        try { localStorage.setItem(LS_WF, JSON.stringify(wfDone)); } catch(e) {}
+        renderWorkflows();
+      });
+    });
+  }
+
+  // Initial render
+  renderRecipes();
+  renderMethods();
+  renderModels();
   renderWorkflows();
 })();
 </script>
