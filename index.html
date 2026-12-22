@@ -3891,7 +3891,7 @@ button, input, select { font-family: inherit; }
   // ===== Stats =====
   document.getElementById('stat-recipes').textContent = RECIPES.length;
   document.getElementById('stat-real').textContent = RECIPES.filter(r => r.mp4).length;
-  document.getElementById('stat-models').textContent = MODELS.length;
+  document.getElementById('stat-models').textContent = MODELS.filter(m => !m.ended).length;
   document.getElementById('stat-methods').textContent = METHODS.length;
   persistSaved();
 
