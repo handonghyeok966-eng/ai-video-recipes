@@ -1317,7 +1317,7 @@ button, input, select { font-family: inherit; }
     <div class="hero-stats">
       <div class="stat-item"><span class="stat-num amber" id="stat-recipes">14</span><span class="stat-lbl">연출 레시피</span></div>
       <div class="stat-div"></div>
-      <div class="stat-item"><span class="stat-num">4</span><span class="stat-lbl">AI 실사 클립</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-real">6</span><span class="stat-lbl">AI 실사 클립</span></div>
       <div class="stat-div"></div>
       <div class="stat-item"><span class="stat-num" id="stat-models">6</span><span class="stat-lbl">2026 모델</span></div>
       <div class="stat-div"></div>
@@ -1520,14 +1520,14 @@ button, input, select { font-family: inherit; }
       tip: '오프닝·엔딩 인서트 컷으로 최고예요. 첫 문장에 "aerial drone"과 "backward and upward"를 꼭 넣으세요.'
     },
     {
-      cat: '공간', title: '패닝 (좌↔우 훑기)', en: 'PAN LEFT / RIGHT', anim: 'anim-pan',
+      cat: '공간', title: '패닝 (좌↔우 훑기)', en: 'PAN LEFT / RIGHT', mp4: 'pan.mp4',
       need: '"가로로 넓은 공간, 테이블 위 제품 라인업, 풍경을 차분히 훑을 때"',
       feature: 'Runway Camera Control(Horizontal), Kling Camera Move(Pan Left/Right)',
       prompt: 'Smooth slow horizontal pan from left to right across [scene], steady tripod, natural lighting.',
       tip: '속도가 빠르면 배경이 뭉개집니다. 반드시 "slow, steady"를 붙여 주세요.'
     },
     {
-      cat: '감정', title: '틸트 업 / 다운', en: 'TILT UP / DOWN', anim: 'anim-tilt',
+      cat: '감정', title: '틸트 업 / 다운', en: 'TILT UP / DOWN', mp4: 'tilt.mp4',
       need: '"발끝→얼굴, 건물 바닥→옥상처럼 시선을 위아래로 끌어올릴 때"',
       feature: 'Runway Camera Control(Vertical), Kling Camera Move(Tilt Up/Down)',
       prompt: 'Slow cinematic tilt up from [bottom detail] to reveal [top subject], dramatic low-angle framing.',
@@ -1790,6 +1790,7 @@ button, input, select { font-family: inherit; }
 
   // ===== Stats =====
   document.getElementById('stat-recipes').textContent = RECIPES.length;
+  document.getElementById('stat-real').textContent = RECIPES.filter(r => r.mp4).length;
   document.getElementById('stat-models').textContent = MODELS.length;
   document.getElementById('stat-methods').textContent = METHODS.length;
   persistSaved();
