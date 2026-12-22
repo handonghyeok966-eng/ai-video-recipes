@@ -1071,7 +1071,327 @@ button, input, select { font-family: inherit; }
   font-weight: 600;
 }
 
-.pb-sticky { position: sticky; top: 80px; }
+.pb-sticky { position: sticky; top: 76px; }
+@media (min-width: 901px) {
+  .pb-sticky {
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.18) transparent;
+  }
+  .pb-sticky::-webkit-scrollbar { width: 6px; }
+  .pb-sticky::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 99px; }
+}
+
+/* ===== Prompt Builder — Live Preview ===== */
+.pb-preview-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px;
+}
+.pb-preview-head .modal-box-lbl { margin-bottom: 0; }
+.pb-preview-live {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 600; letter-spacing: .06em;
+  color: var(--amber-bright);
+  padding: 2px 7px; border-radius: 99px;
+  border: 1px solid rgba(245,158,11,.35);
+  background: rgba(245,158,11,.08);
+  white-space: nowrap;
+}
+.pb-preview-live::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--amber-bright);
+  box-shadow: 0 0 8px rgba(245,158,11,.9);
+  animation: pbPulse 1.8s ease-in-out infinite;
+}
+@keyframes pbPulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+
+.pb-preview-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #05060a;
+  margin-bottom: 14px;
+  box-shadow: 0 16px 34px rgba(0,0,0,.42);
+}
+.pb-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 40%, #131722 0%, #05060a 75%);
+}
+.pb-backdrop {
+  position: absolute; inset: -8%;
+  background-size: cover; background-position: center;
+  filter: blur(26px) brightness(.42) saturate(1.25);
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.pb-frame {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  background: #05060a;
+  transition: width .35s cubic-bezier(.2,.7,.2,1), left .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+.pb-media {
+  position: absolute; inset: 0;
+  transform-origin: 50% 55%;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+  will-change: transform;
+}
+.pb-video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter .45s ease, opacity .25s ease;
+  background: #05060a;
+}
+.pb-video.is-loading { opacity: .55; }
+
+/* Shot framing */
+.pb-stage[data-shot="closeup"] .pb-media { transform: scale(1.24); }
+.pb-stage[data-shot="medium"] .pb-media { transform: scale(1.08); }
+.pb-stage[data-shot="wide"] .pb-media { transform: scale(1); }
+.pb-stage[data-shot="low"] .pb-media {
+  transform-origin: 50% 100%;
+  transform: perspective(720px) rotateX(7deg) scale(1.14) translateY(1%);
+}
+.pb-stage[data-shot="vertical"] .pb-media { transform: scale(1.04); }
+
+/* Lighting: filter + tint */
+.pb-stage[data-light="golden"] .pb-media { filter: sepia(.26) saturate(1.3) brightness(1.08) contrast(1.03); }
+.pb-stage[data-light="neon"] .pb-media { filter: saturate(1.5) contrast(1.18) brightness(.86) hue-rotate(12deg); }
+.pb-stage[data-light="studio"] .pb-media { filter: brightness(1.14) saturate(1.05) contrast(1.02); }
+.pb-stage[data-light="lowkey"] .pb-media { filter: brightness(.74) contrast(1.34) saturate(.82); }
+
+.pb-tint { position: absolute; inset: 0; pointer-events: none; }
+.pb-stage[data-light="golden"] .pb-tint {
+  background:
+    radial-gradient(90% 80% at 86% 8%, rgba(255,176,72,.36) 0%, rgba(255,140,46,.10) 42%, transparent 72%),
+    linear-gradient(180deg, rgba(255,186,96,.07) 0%, rgba(94,42,10,.16) 100%);
+  mix-blend-mode: screen;
+}
+.pb-stage[data-light="neon"] .pb-tint {
+  background:
+    linear-gradient(118deg, rgba(34,211,238,.24) 0%, transparent 38%, transparent 62%, rgba(244,63,94,.22) 100%),
+    radial-gradient(70% 60% at 50% 100%, rgba(56,189,248,.16), transparent 70%);
+  mix-blend-mode: screen;
+}
+.pb-stage[data-light="studio"] .pb-tint {
+  background:
+    radial-gradient(75% 65% at 50% 0%, rgba(255,255,255,.18), transparent 68%),
+    linear-gradient(180deg, rgba(255,255,255,.04), transparent 60%);
+  mix-blend-mode: screen;
+}
+.pb-stage[data-light="lowkey"] .pb-tint {
+  background:
+    radial-gradient(80% 70% at 22% 12%, rgba(148,163,184,.18), transparent 58%),
+    linear-gradient(180deg, rgba(2,4,10,.30), rgba(2,4,10,.42));
+}
+
+/* Style: filter + overlay */
+.pb-stage[data-style="film"] .pb-video { filter: sepia(.16) saturate(.94) contrast(1.08) brightness(.98); }
+.pb-stage[data-style="ad"] .pb-video { filter: saturate(1.16) contrast(1.12) brightness(1.04); }
+.pb-stage[data-style="doc"] .pb-video { filter: saturate(.76) contrast(1.02) brightness(.99) sepia(.06); }
+.pb-stage[data-style="anime"] .pb-video { filter: saturate(1.8) contrast(1.24) brightness(1.06) hue-rotate(-4deg); }
+
+.pb-stylefx { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.pb-stage[data-style="film"] .pb-stylefx {
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  animation: pbGrain .42s steps(3) infinite;
+}
+@keyframes pbGrain {
+  0% { background-position: 0 0; }
+  33% { background-position: -42px 28px; }
+  66% { background-position: 31px -37px; }
+  100% { background-position: 0 0; }
+}
+.pb-stage[data-style="ad"] .pb-stylefx {
+  opacity: 1;
+  background:
+    linear-gradient(112deg, transparent 28%, rgba(255,255,255,.16) 43%, rgba(255,255,255,.02) 55%, transparent 68%),
+    radial-gradient(70% 46% at 50% 0%, rgba(255,255,255,.14), transparent 70%);
+  mix-blend-mode: screen;
+}
+.pb-stage[data-style="doc"] .pb-stylefx {
+  opacity: 1;
+  background:
+    radial-gradient(120% 105% at 50% 42%, transparent 52%, rgba(6,10,16,.5) 100%),
+    linear-gradient(180deg, rgba(180,196,214,.05), rgba(20,26,34,.10));
+}
+.pb-stage[data-style="anime"] .pb-stylefx {
+  opacity: 1;
+  background:
+    linear-gradient(135deg, rgba(255,60,140,.14) 0%, transparent 42%, transparent 58%, rgba(56,189,248,.16) 100%),
+    radial-gradient(90% 80% at 50% 30%, transparent 55%, rgba(8,10,22,.32) 100%);
+  mix-blend-mode: overlay;
+}
+
+.pb-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(118% 96% at 50% 46%, transparent 52%, rgba(0,0,0,.46) 100%);
+  transition: opacity .4s ease;
+}
+.pb-stage[data-light="studio"] .pb-vignette { opacity: .35; }
+.pb-stage[data-light="lowkey"] .pb-vignette {
+  opacity: 1;
+  background: radial-gradient(105% 88% at 50% 44%, transparent 30%, rgba(0,0,0,.8) 100%);
+}
+.pb-stage[data-light="neon"] .pb-vignette { background: radial-gradient(110% 92% at 50% 46%, transparent 46%, rgba(2,4,12,.62) 100%); }
+
+.pb-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4,5,8,.5) 0%, transparent 20%, transparent 72%, rgba(4,5,8,.72) 100%);
+}
+
+/* Framing guides */
+.pb-guides { position: absolute; inset: 0; pointer-events: none; }
+.pb-guides .pb-grid {
+  position: absolute;
+  background: rgba(255,255,255,.32);
+  opacity: 0;
+  transition: opacity .3s;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.3);
+}
+.pb-guides .v1, .pb-guides .v2 { top: 0; bottom: 0; width: 1px; }
+.pb-guides .h1, .pb-guides .h2 { left: 0; right: 0; height: 1px; }
+.pb-guides .v1 { left: 33.333%; } .pb-guides .v2 { left: 66.666%; }
+.pb-guides .h1 { top: 33.333%; } .pb-guides .h2 { top: 66.666%; }
+.pb-stage[data-shot="medium"] .pb-guides .pb-grid,
+.pb-stage[data-shot="vertical"] .pb-guides .pb-grid { opacity: 1; }
+
+.pb-focus {
+  position: absolute; left: 50%; top: 50%; width: 52%; height: 66%;
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity .3s;
+}
+.pb-focus i {
+  position: absolute; width: 18px; height: 18px;
+  border: 2px solid var(--amber-bright);
+  filter: drop-shadow(0 0 6px rgba(245,158,11,.55));
+}
+.pb-focus i:nth-child(1) { left: 0; top: 0; border-right: none; border-bottom: none; border-top-left-radius: 5px; }
+.pb-focus i:nth-child(2) { right: 0; top: 0; border-left: none; border-bottom: none; border-top-right-radius: 5px; }
+.pb-focus i:nth-child(3) { left: 0; bottom: 0; border-right: none; border-top: none; border-bottom-left-radius: 5px; }
+.pb-focus i:nth-child(4) { right: 0; bottom: 0; border-left: none; border-top: none; border-bottom-right-radius: 5px; }
+.pb-stage[data-shot="closeup"] .pb-focus { opacity: 1; }
+.pb-stage[data-shot="vertical"] .pb-focus { width: 76%; height: 70%; }
+
+.pb-low { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.pb-low i {
+  position: absolute; left: 8%; right: 8%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251,191,36,.75), transparent);
+}
+.pb-low i:nth-child(1) { top: 72%; }
+.pb-low i:nth-child(2) { top: 80%; opacity: .5; }
+.pb-low i:nth-child(3) { top: 88%; opacity: .25; }
+.pb-low::before {
+  content: 'LOW ANGLE ↑';
+  position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .16em;
+  color: rgba(251,191,36,.9);
+}
+.pb-stage[data-shot="low"] .pb-low { opacity: 1; }
+
+.pb-bars { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.pb-bars i { position: absolute; left: 0; right: 0; height: 10%; background: #04050a; }
+.pb-bars i:first-child { top: 0; }
+.pb-bars i:last-child { bottom: 0; }
+.pb-stage[data-shot="wide"] .pb-bars { opacity: .95; }
+
+/* 9:16 vertical mask */
+.pb-stage[data-shot="vertical"] .pb-backdrop { opacity: .9; }
+.pb-stage[data-shot="vertical"] .pb-frame {
+  left: 50%; right: auto;
+  width: 31.3%; height: 100%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1.5px rgba(245,158,11,.72), 0 14px 34px rgba(0,0,0,.6);
+}
+
+.pb-flag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; font-weight: 600; line-height: 1.3;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(6,8,12,.62);
+  border: 1px solid rgba(255,255,255,.14);
+  color: #e9edf5;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pb-flag-amber {
+  color: var(--amber-bright);
+  border-color: rgba(245,158,11,.45);
+  background: rgba(40,26,4,.62);
+}
+.pb-flag-ratio { margin-left: auto; }
+.pb-badges-top {
+  position: absolute; left: 8px; right: 8px; top: 8px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
+  z-index: 3; pointer-events: none;
+}
+.pb-badges-bot {
+  position: absolute; left: 8px; right: 8px; bottom: 8px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 6px;
+  z-index: 3; pointer-events: none;
+}
+.pb-stage[data-shot="vertical"] .pb-flag-shot { display: none; }
+.pb-stage[data-shot="vertical"] .pb-badges-bot {
+  flex-direction: column; align-items: flex-start; gap: 4px;
+}
+.pb-stage[data-shot="vertical"] .pb-flag { font-size: 9px; padding: 3px 5px; }
+
+.pb-meta {
+  padding: 10px 12px 11px;
+  background: linear-gradient(180deg, #0b0d12, #08090c);
+  border-top: 1px solid var(--line);
+}
+.pb-summary {
+  margin: 0 0 8px;
+  font-size: 12.5px; line-height: 1.55;
+  color: #e6eaf2;
+  word-break: keep-all;
+}
+.pb-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.pb-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid var(--line);
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+.pb-tag em { font-style: normal; color: var(--text-mute); font-size: 9.5px; }
+.pb-tag.is-on { color: #fde68a; border-color: rgba(245,158,11,.3); background: rgba(245,158,11,.08); }
+.pb-tag.is-on em { color: rgba(251,191,36,.72); }
+.pb-note {
+  margin: 0;
+  font-size: 10.5px; line-height: 1.45;
+  color: var(--text-mute);
+  display: flex; gap: 5px; align-items: flex-start;
+}
+.pb-note::before { content: 'ⓘ'; color: var(--text-sub); line-height: 1.45; }
+
+@media (max-width: 900px) {
+  .pb-layout { grid-template-columns: 1fr; }
+  .pb-sticky { position: static; max-height: none; overflow: visible; }
+  .pb-sticky.pb-preview-panel { order: -1; }
+  .pb-flag { font-size: 9.5px; padding: 3px 6px; }
+}
+
 .pb-output {
   background: #07080b;
   border: 1px solid var(--line-strong);
@@ -1815,7 +2135,45 @@ button, input, select { font-family: inherit; }
         <div class="pb-group"><span class="pb-label">스타일 · 렌즈 (Style)</span><div class="pb-chips" id="pb-style"></div></div>
         <div class="pb-group"><span class="pb-label">사운드 · 분위기 (Audio / Mood)</span><div class="pb-chips" id="pb-audio"></div></div>
       </div>
-      <div class="panel pb-sticky">
+      <div class="panel pb-sticky pb-preview-panel">
+        <div class="pb-preview-head">
+          <span class="modal-box-lbl" style="margin-bottom:0;">LIVE PREVIEW · 예상 미리보기</span>
+          <span class="pb-preview-live">LIVE</span>
+        </div>
+        <div class="pb-preview-card">
+          <div class="pb-stage" id="pb-stage" data-shot="" data-light="" data-style="">
+            <div class="pb-backdrop" id="pb-backdrop"></div>
+            <div class="pb-frame">
+              <div class="pb-media" id="pb-media">
+                <video id="pb-video" class="pb-video" muted loop playsinline autoplay preload="metadata"></video>
+              </div>
+              <div class="pb-tint"></div>
+              <div class="pb-stylefx"></div>
+              <div class="pb-vignette"></div>
+              <div class="pb-scrim"></div>
+              <div class="pb-bars" aria-hidden="true"><i></i><i></i></div>
+              <div class="pb-guides" aria-hidden="true">
+                <span class="pb-grid v1"></span><span class="pb-grid v2"></span>
+                <span class="pb-grid h1"></span><span class="pb-grid h2"></span>
+                <div class="pb-focus"><i></i><i></i><i></i><i></i></div>
+                <div class="pb-low"><i></i><i></i><i></i></div>
+              </div>
+              <div class="pb-badges-top">
+                <span class="pb-flag pb-flag-shot" id="pb-flag-shot">구도 자유</span>
+                <span class="pb-flag pb-flag-ratio" id="pb-flag-ratio">16:9 가로</span>
+              </div>
+              <div class="pb-badges-bot">
+                <span class="pb-flag pb-flag-clip" id="pb-flag-clip">🎞 샘플 클립</span>
+                <span class="pb-flag pb-flag-audio" id="pb-flag-audio">🔇 사운드 없음</span>
+              </div>
+            </div>
+          </div>
+          <div class="pb-meta">
+            <p class="pb-summary" id="pb-summary"></p>
+            <div class="pb-tags" id="pb-tags"></div>
+            <p class="pb-note">참고용 예상 미리보기 · 기법 샘플 클립 + 톤·비율 시뮬레이션 (실제 AI 생성 영상 아님)</p>
+          </div>
+        </div>
         <div class="modal-box-lbl" style="margin-bottom:8px;">GENERATED PROMPT · 모델별 변환</div>
         <div class="model-tabs" id="pb-model-tabs" style="margin-bottom:8px;"></div>
         <div class="pb-output" id="pb-output"></div>
@@ -3918,6 +4276,151 @@ button, input, select { font-family: inherit; }
       ratio: /9:16/.test(pbSel.shot || '') ? '9:16' : ''
     };
   }
+  // ----- Live Preview -----
+  const PB_PREVIEW = {
+    staticCam: 'static locked-off camera',
+    camClips: {
+      'smooth slow dolly in push-in shot': 'dolly_in.mp4',
+      'smooth slow dolly out pullback shot': 'dolly_out.mp4',
+      'smooth 180-degree orbital tracking shot': 'orbit.mp4',
+      'cinematic aerial drone pullback shot': 'drone_pullback.mp4',
+      'subtle natural handheld camera movement': 'handheld.mp4'
+    },
+    shotMeta: {
+      'extreme close-up, shallow depth of field': { key: 'closeup', label: '클로즈업', short: 'ECU' },
+      'medium shot, rule of thirds composition': { key: 'medium', label: '미디엄 샷', short: 'MS' },
+      'wide establishing shot': { key: 'wide', label: '와이드 샷', short: 'WS' },
+      'dramatic low-angle shot': { key: 'low', label: '로우 앵글', short: 'LOW' },
+      'vertical 9:16 framing for shorts': { key: 'vertical', label: '9:16 세로', short: '9:16' }
+    },
+    shotClips: {
+      closeup: 'macro_probe.mp4',
+      medium: 'whip_pan.mp4',
+      wide: 'silhouette.mp4',
+      low: 'low_angle.mp4',
+      vertical: 'low_angle.mp4'
+    },
+    lightKeys: {
+      'warm golden hour sunlight streaming through windows': 'golden',
+      'moody cyan and amber neon night reflections': 'neon',
+      'crisp softbox commercial studio lighting': 'studio',
+      'dramatic low-key lighting with soft haze': 'lowkey'
+    },
+    styleKeys: {
+      'shot on 35mm film, fine grain, natural texture, 24fps': 'film',
+      'ultra-clean commercial cinematography, crisp reflections': 'ad',
+      'realistic documentary aesthetic, candid motion': 'doc',
+      'stylized 2D cel animation, vibrant color grading': 'anime'
+    }
+  };
+  let pbPreviewClip = '';
+  function pbOptLabel(key, val) {
+    const hit = (PB_OPTS[key] || []).find(o => (typeof o === 'string' ? o : o.val) === val);
+    if (!hit) return '';
+    const lbl = typeof hit === 'string' ? hit : hit.label;
+    return lbl.replace(/\s*\(.*\)$/, '');
+  }
+  function pbClipTitle(clip) {
+    const r = RECIPES.find(x => x.mp4 === clip);
+    return r ? r.title.replace(/\s*\(.*\)$/, '') : clip.replace(/\.mp4$/i, '');
+  }
+  function pbPickClip() {
+    const shot = PB_PREVIEW.shotMeta[pbSel.shot] || null;
+    const shotKey = shot ? shot.key : '';
+    const cam = pbSel.camera;
+    if (PB_PREVIEW.camClips[cam]) return PB_PREVIEW.camClips[cam];
+    if (cam === PB_PREVIEW.staticCam) {
+      if (shotKey === 'low' || shotKey === 'vertical') return 'low_angle.mp4';
+      if (shotKey === 'wide') return 'silhouette.mp4';
+      return 'pan.mp4';
+    }
+    if (shotKey && PB_PREVIEW.shotClips[shotKey]) return PB_PREVIEW.shotClips[shotKey];
+    return 'dolly_in.mp4';
+  }
+  function updatePbPreview() {
+    const stage = document.getElementById('pb-stage');
+    const video = document.getElementById('pb-video');
+    if (!stage || !video) return;
+    const shotMeta = PB_PREVIEW.shotMeta[pbSel.shot] || null;
+    const shotKey = shotMeta ? shotMeta.key : '';
+    const lightKey = PB_PREVIEW.lightKeys[pbSel.light] || '';
+    const styleKey = PB_PREVIEW.styleKeys[pbSel.style] || '';
+    stage.dataset.shot = shotKey;
+    stage.dataset.light = lightKey;
+    stage.dataset.style = styleKey;
+
+    // Clip: only touch src when the clip actually changes (no flicker on same clip)
+    const clip = pbPickClip();
+    const clipId = clip.replace(/\.mp4$/i, '');
+    if (clip !== pbPreviewClip) {
+      pbPreviewClip = clip;
+      video.poster = `posters/${clipId}.jpg`;
+      video.classList.add('is-loading');
+      video.addEventListener('loadeddata', () => video.classList.remove('is-loading'), { once: true });
+      video.src = clip;
+      const backdrop = document.getElementById('pb-backdrop');
+      if (backdrop) backdrop.style.backgroundImage = `url("posters/${clipId}.jpg")`;
+    }
+    video.muted = true;
+    const playP = video.play();
+    if (playP && playP.catch) playP.catch(() => {});
+
+    // On-frame flags
+    const shotFlag = document.getElementById('pb-flag-shot');
+    const ratioFlag = document.getElementById('pb-flag-ratio');
+    const clipFlag = document.getElementById('pb-flag-clip');
+    const audioFlag = document.getElementById('pb-flag-audio');
+    if (shotFlag) shotFlag.textContent = shotMeta ? `${shotMeta.short} · ${shotMeta.label}` : '구도 자유';
+    if (ratioFlag) {
+      ratioFlag.textContent = shotKey === 'vertical' ? '9:16 세로' : '16:9 가로';
+      ratioFlag.classList.toggle('pb-flag-amber', shotKey === 'vertical');
+    }
+    if (clipFlag) clipFlag.textContent = `🎞 샘플: ${pbClipTitle(clip)}`;
+    const audioLabel = pbOptLabel('audio', pbSel.audio) || '없음';
+    const hasAudio = audioLabel !== '없음';
+    if (audioFlag) audioFlag.textContent = hasAudio ? `🔊 ${audioLabel}` : '🔇 사운드 없음';
+
+    // Summary
+    const subj = (document.getElementById('pb-subject').value || '').trim();
+    const subjShort = subj.length > 44 ? subj.slice(0, 44).replace(/\s+\S*$/, '') + '…' : subj;
+    const camLabel = pbOptLabel('camera', pbSel.camera);
+    const lightLabel = pbOptLabel('light', pbSel.light);
+    const styleLabel = pbOptLabel('style', pbSel.style);
+    const parts = [
+      '카메라 ' + (camLabel || '자유'),
+      '구도 ' + (shotMeta ? shotMeta.label : '자유'),
+      (lightLabel ? lightLabel + ' 조명' : '기본 조명'),
+      (styleLabel || '기본 스타일'),
+      (hasAudio ? audioLabel : '사운드 없음')
+    ];
+    const prefix = pbMode === 'i2v' ? 'I2V 첫 프레임 고정 · ' : '';
+    const sumEl = document.getElementById('pb-summary');
+    if (sumEl) sumEl.textContent = `${prefix}${subjShort ? '“' + subjShort + '” 장면' : '피사체 미입력'} — ${parts.join(' · ')}`;
+
+    // Small badges
+    const tagsEl = document.getElementById('pb-tags');
+    if (tagsEl) {
+      const tags = [
+        ['모드', pbMode === 'i2v' ? 'I2V' : 'T2V', pbMode === 'i2v'],
+        ['카메라', camLabel || '자유', !!camLabel],
+        ['구도', shotMeta ? shotMeta.label : '자유', !!shotMeta],
+        ['조명', lightLabel || '기본', !!lightLabel],
+        ['스타일', styleLabel || '기본', !!styleLabel],
+        ['사운드', hasAudio ? audioLabel : '없음', hasAudio],
+        ['비율', shotKey === 'vertical' ? '9:16' : '16:9', shotKey === 'vertical']
+      ];
+      tagsEl.innerHTML = '';
+      tags.forEach(([k, v, on]) => {
+        const s = document.createElement('span');
+        s.className = 'pb-tag' + (on ? ' is-on' : '');
+        const em = document.createElement('em');
+        em.textContent = k;
+        s.appendChild(em);
+        s.appendChild(document.createTextNode(v));
+        tagsEl.appendChild(s);
+      });
+    }
+  }
   function updatePb() {
     const out = pbModel === 'base' ? pbBaseText() : convertPrompt(pbModel, pbCtx());
     document.getElementById('pb-output').textContent = out;
@@ -3925,6 +4428,7 @@ button, input, select { font-family: inherit; }
     document.getElementById('pb-model-tip').innerHTML = `<b>${mt.label}</b><span>${mt.tip}</span>`;
     document.querySelectorAll('#pb-model-tabs .model-tab').forEach(b => b.classList.toggle('active', b.dataset.model === pbModel));
     applyAffiliateCta(document.getElementById('pb-cta'), pbModel === 'base' ? 'runway' : pbModel);
+    updatePbPreview();
   }
   mountPb('pb-camera', 'camera');
   mountPb('pb-shot', 'shot');
