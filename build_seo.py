@@ -6,7 +6,7 @@ SHOTLAB SEO static generator.
 Reads RECIPES / RECIPE_META / MODELS from index.html (single source of truth),
 mirrors the JavaScript model-prompt converters in Python, and generates:
 
-  recipes/{id}.html            100 individual SEO landing pages
+  recipes/{id}.html            120 individual SEO landing pages
   recipes/index.html           directory of all techniques
   guides/models-2026.html      2026 AI video model comparison guide
   assets/seo.css               shared deep-dark cinematic stylesheet
@@ -723,7 +723,7 @@ def footer_html(kind):
     if kind == "guide":
         links = [
             ("../index.html", "레시피 라이브러리"),
-            ("../recipes/index.html", "전체 기법 100선"),
+            ("../recipes/index.html", "전체 기법 120선"),
             ("../sitemap.xml", "사이트맵"),
         ]
     elif kind == "recipes_index":
@@ -735,7 +735,7 @@ def footer_html(kind):
     else:
         links = [
             ("../index.html", "레시피 라이브러리"),
-            ("index.html", "전체 기법 100선"),
+            ("index.html", "전체 기법 120선"),
             ("../guides/models-2026.html", "모델 비교 가이드"),
             ("../sitemap.xml", "사이트맵"),
         ]
