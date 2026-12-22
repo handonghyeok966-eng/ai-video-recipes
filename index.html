@@ -2480,7 +2480,7 @@ button, input, select { font-family: inherit; }
       <button class="nl-chip" data-nl="쇼츠 1초 후킹">쇼츠 1초 후킹</button>
     </div>
     <div class="result-meta">
-      <span id="recipe-count-label">30개 표시 중</span>
+      <span id="recipe-count-label">40개 표시 중</span>
       <span id="recipe-match-note">카드 클릭 → 모델별 프롬프트 변환 · 복사</span>
     </div>
     <div class="recipe-grid" id="recipe-grid"></div>
@@ -3013,6 +3013,76 @@ button, input, select { font-family: inherit; }
       feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (underwater sunbeams)',
       prompt: 'Serene underwater cinematography drifting slowly upward beneath crystalline turquoise ocean waves as golden sunbeams shimmer and rising silver bubbles dance through clear water.',
       tip: '위쪽으로 천천히 올라가는 무빙("drifting upward")과 결합하면 해방감이 확 살아요.'
+    },
+    {
+      cat: '감정', title: '아크 샷 (인물 반원 회전)', en: 'ARC SHOT / SEMICIRCLE', mp4: 'arc_shot.mp4',
+      need: '"인물을 중심으로 카메라가 반원을 그리며 돌아 감정과 공간을 입체적으로 보여줄 때"',
+      feature: 'Kling Camera Move(Orbit/Arc), Runway Camera Control(Pan/Orbit), Veo 3.1 프롬프트',
+      prompt: 'Smooth 90-degree arc shot slowly circling around a young filmmaker standing in a moody rain-slicked neon alley at night, shallow depth of field, cinematic reflections shifting in the background, 35mm film look, subtle ambient rain.',
+      tip: '"arc shot"과 "circling around [subject]"를 함께 적고 90~180도처럼 회전 각도를 숫자로 지정하면 궤도가 명확해져요.'
+    },
+    {
+      cat: '공간', title: '페데스탈 업 (수직 상승 공개)', en: 'PEDESTAL UP', mp4: 'pedestal_up.mp4',
+      need: '"바닥의 계단·디테일에서 수직으로 솟아올라 웅장한 건물과 전경을 공개할 때"',
+      feature: 'Kling Camera Move(Move Up), Runway Camera Control(Vertical), Veo 3.1 프롬프트',
+      prompt: 'Vertical pedestal up camera movement rising straight upward from glistening wet stone steps to reveal an illuminated traditional Korean palace pavilion at blue hour, crisp architectural detail, serene ambient night tone.',
+      tip: '크레인 업과 달리 카메라가 수평을 유지한 채 수직으로만 올라가요. "rising straight upward"를 꼭 적으세요.'
+    },
+    {
+      cat: '인물', title: '스플릿 디옵터 (이중 초점)', en: 'SPLIT DIOPTER', mp4: 'split_diopter.mp4',
+      need: '"가까운 소품과 먼 배경의 인물을 동시에 선명하게 담아 긴장감을 줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (split diopter deep focus)',
+      prompt: 'Split diopter cinematography shot: an antique brass pocket watch in the extreme foreground left is tack-sharp while a detective standing across a dimly lit rainy room in the background right is also completely in sharp focus, film noir lighting, subtle rain ambience.',
+      tip: '전경과 배경이 한 화면에서 둘 다 선명한 게 핵심이에요. "split diopter"와 "both in sharp focus"를 함께 쓰세요.'
+    },
+    {
+      cat: '공간', title: 'POV 1인칭 시점', en: 'POV FIRST-PERSON', mp4: 'pov_first_person.mp4',
+      need: '"시청자가 직접 문을 열고 들어가는 듯한 몰입형 1인칭 체험을 만들 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (first-person POV walking)',
+      prompt: 'Immersive first-person POV shot: viewer\'s hands push open a heavy wooden cafe door into a warm sunlit specialty coffee bar, subtle natural walking bob, rich espresso aroma steam drifting across sunlit counter, natural cafe ambience.',
+      tip: '카메라를 눈높이에 두고 "natural walking bob"을 넣으면 손·발이 보이며 걸어가는 1인칭 느낌이 살아나요.'
+    },
+    {
+      cat: '전환', title: '줌아웃 반전 리빌', en: 'ZOOM-OUT REVEAL', mp4: 'zoom_out_reveal.mp4',
+      need: '"작은 소품에서 시작해 순식간에 넓은 공간·도시 전경을 반전처럼 공개할 때"',
+      feature: 'Runway Camera Control(Zoom -), Kling Camera Move(Zoom Out), Veo 3.1 End Frame 고정',
+      prompt: 'Dramatic fast zoom out reveal starting tight on a glowing candle reflection inside a tiny glass cup, smoothly pulling far back to reveal an expansive minimalist rooftop terrace overlooking a sprawling glittering city skyline at dusk, soft city hum.',
+      tip: '시작 장면(촛불 컵)과 끝 장면(도시 스카이라인)을 End Frame으로 같이 넣으면 리빌이 훨씬 정확해져요.'
+    },
+    {
+      cat: '전환', title: '스피드 램프 (고속→초슬로우)', en: 'SPEED RAMP', mp4: 'speed_ramp.mp4',
+      need: '"질주하던 동작이 공중에서 갑자기 초슬로우로 바뀌며 결정적 순간을 강조할 때"',
+      feature: 'Veo 3.1 / Seedance 2.5 (타임라인 0-2s 고속 → 2-4s 슬로우), Runway Gen-4.5',
+      prompt: 'Dynamic speed ramp action shot: a skateboarder races toward a concrete stair rail at full speed, then snaps dramatically into ultra slow motion mid-air over the rail with sparks of golden sunset dust particles, crisp whoosh into deep bass tone.',
+      tip: 'Seedance 타임라인에서는 "0-2s: full speed → 2-4s: ultra slow motion"처럼 시간 구간을 나눠 적으면 램프가 정확해요.'
+    },
+    {
+      cat: '공간', title: '패럴랙스 입체 이동', en: 'PARALLAX LAYER MOVE', mp4: 'parallax_2d.mp4',
+      need: '"가까운 나뭇가지·오브제가 빠르게 지나가고 먼 배경은 천천히 움직이는 입체 깊이감을 줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (foreground parallax, lateral truck)',
+      prompt: 'Smooth lateral dolly truck shot creating dramatic foreground parallax depth: dark pine branches glide rapidly across the immediate foreground while a glowing red camper van sits peacefully beside a misty alpine lake in the distance, serene nature ambience.',
+      tip: '전경(나뭇가지·기둥)과 배경(호수·산)의 거리 차이를 크게 두고 "foreground parallax"를 적으면 깊이감이 확 살아나요.'
+    },
+    {
+      cat: '제품', title: '플랫레이 스톱모션 (제품·요리)', en: 'TOP-DOWN FLAT LAY', mp4: 'top_down_flatlay.mp4',
+      need: '"음식·제품을 수직 위에서 대칭으로 배열하고 소스가 부어지는 과정을 깔끔하게 담을 때"',
+      feature: 'Veo 3.1 / Seedance 2.5 / Kling 3.0 (overhead flat lay top-down)',
+      prompt: 'Crisp overhead top-down flatlay commercial shot on matte charcoal slate: fresh sliced avocado, poached egg, chili flakes, and artisan sourdough toast arranged symmetrically as olive oil delicately drizzles in slow arcs, soft studio lighting, subtle kitchen foley.',
+      tip: '수평이 틀어지지 않게 "overhead top-down flat lay"를 첫 문장에 넣고, 소스는 "drizzles in slow arcs"처럼 느리게 표현하세요.'
+    },
+    {
+      cat: '감정', title: '하이 앵글 (고독·취약함)', en: 'HIGH ANGLE / VULNERABLE', mp4: 'high_angle_vulnerable.mp4',
+      need: '"인물을 작고 왜소하게 내려다보며 고독·취약함·위압감을 전할 때"',
+      feature: 'Runway Camera Control(Vertical), Kling Camera Move(Tilt Down), Veo 3.1 프롬프트',
+      prompt: 'Static high-angle shot looking sharply downward from a balcony at a lone traveler in a yellow coat standing centered in an empty echoing brutalist concrete subway plaza under cool fluorescent light, dramatic long shadow, distant train rumble.',
+      tip: '로우 앵글 영웅샷의 반대예요. 인물을 화면 중앙에 작게 두고 "looking sharply downward"로 시선을 내리세요.'
+    },
+    {
+      cat: '공간', title: '프레임 인 프레임 (몰입·관찰)', en: 'FRAME WITHIN FRAME', mp4: 'frame_within_frame.mp4',
+      need: '"어두운 문틀·아치 너머로 밝은 공간을 들여다보며 관찰하는 듯한 몰입감을 줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (framed through doorway)',
+      prompt: 'Cinematic frame-within-frame static composition looking slowly forward through a dark arched doorway into a brightly sunlit courtyard where sheer white linen curtains billow gently in the breeze, strong warm-cool contrast, soft wind sound.',
+      tip: '어두운 전경 프레임(문틀·아치)과 밝은 배경의 명암 대비를 만들고 "frame within frame"을 명시하세요.'
     }
   ];
 
@@ -3564,6 +3634,146 @@ button, input, select { font-family: inherit; }
     "start": "deep beneath crystalline turquoise ocean waves",
     "reveal": "golden sunbeams and rising silver bubbles dancing through clear water",
     "hailuo": "Tilt up",
+    "lockedOff": false
+  },
+  "arc_shot": {
+    "light": ["네온"],
+    "lens": ["표준"],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a smooth 90-degree arc shot circling around the subject",
+    "audio": "night rain ambience, distant neon hum, soft wet footsteps",
+    "bgm": "tense moody synth pulse",
+    "sfx": "subtle rain drizzle and distant city echo",
+    "start": "a front view of the filmmaker standing in the rain-slicked neon alley",
+    "reveal": "a side angle of the filmmaker with neon reflections sliding across the wet street",
+    "hailuo": "Orbit",
+    "lockedOff": false
+  },
+  "pedestal_up": {
+    "light": ["로우키"],
+    "lens": ["광각"],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a vertical pedestal up rising straight upward",
+    "audio": "quiet night air, distant wind, soft water dripping from wet stone",
+    "bgm": "serene traditional ambient drone",
+    "sfx": "subtle low air whoosh as the camera rises",
+    "start": "glistening wet stone steps leading up to the pavilion",
+    "reveal": "an illuminated traditional Korean palace pavilion at blue hour",
+    "hailuo": "Crane up",
+    "lockedOff": false
+  },
+  "split_diopter": {
+    "light": ["로우키"],
+    "lens": ["망원"],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a slow subtle push-in holding both foreground and background in sharp focus",
+    "audio": "dim rainy room tone, ticking pocket watch, distant rain against the window",
+    "bgm": "slow suspenseful noir strings",
+    "sfx": "soft pocket watch ticking and rain patter",
+    "start": "an antique brass pocket watch sharp in the left foreground with the detective out of focus behind",
+    "reveal": "both the pocket watch and the detective in the background in equally sharp focus",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "pov_first_person": {
+    "light": ["자연광"],
+    "lens": ["광각"],
+    "mood": "감성",
+    "ratio": "9:16",
+    "move": "an immersive first-person POV walk pushing through a wooden door",
+    "audio": "warm cafe ambience, gentle door creak, low chatter and espresso machine hiss",
+    "bgm": "cozy acoustic guitar loop",
+    "sfx": "wooden door creak and soft footsteps",
+    "start": "a first-person view of hands reaching for a heavy wooden cafe door",
+    "reveal": "a warm sunlit specialty coffee bar with steam drifting over the counter",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "zoom_out_reveal": {
+    "light": ["네온"],
+    "lens": ["광각"],
+    "mood": "코믹/역동",
+    "ratio": "9:16",
+    "move": "a fast dramatic zoom out reveal pulling far back from the candle to the city skyline",
+    "audio": "soft rooftop wind, distant evening city hum, glass clink",
+    "bgm": "punchy cinematic riser and drop",
+    "sfx": "fast zoom whoosh and glass shimmer",
+    "start": "an extreme close-up of a glowing candle reflection inside a tiny glass cup",
+    "reveal": "an expansive minimalist rooftop terrace overlooking a glittering city skyline at dusk",
+    "hailuo": "Pull out",
+    "lockedOff": false
+  },
+  "speed_ramp": {
+    "light": ["골든아워"],
+    "lens": ["표준"],
+    "mood": "코믹/역동",
+    "ratio": "9:16",
+    "move": "a fast tracking shot that snaps into ultra slow motion mid-air",
+    "audio": "wheel roll on concrete, wind rush, sudden deep bass slowdown tone",
+    "bgm": "driving energetic beat with a sudden bass drop",
+    "sfx": "skateboard roll whoosh and deep bass hit",
+    "start": "a skateboarder speeding toward a concrete stair rail at golden hour",
+    "reveal": "ultra slow motion mid-air over the rail with golden dust particles suspended",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "parallax_2d": {
+    "light": ["안개"],
+    "lens": ["망원"],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a smooth lateral dolly truck move with foreground parallax",
+    "audio": "serene alpine lake ambience, light wind through pine needles, distant birds",
+    "bgm": "calm airy ambient pad",
+    "sfx": "soft pine branch rustle and gentle wind",
+    "start": "dark pine branches in the immediate foreground framing a misty alpine lake",
+    "reveal": "a glowing red camper van beside the lake as foreground branches glide past",
+    "hailuo": "Pan left",
+    "lockedOff": false
+  },
+  "top_down_flatlay": {
+    "light": ["자연광"],
+    "lens": ["매크로"],
+    "mood": "고급",
+    "ratio": "9:16",
+    "move": "a locked-off overhead top-down flat lay with a slow delicate drizzle",
+    "audio": "quiet kitchen room tone, soft olive oil pour, light ceramic clink",
+    "bgm": "clean minimal lifestyle groove",
+    "sfx": "soft oil drizzle and subtle spice sprinkle",
+    "start": "a symmetric top-down flat lay of avocado toast on matte charcoal slate",
+    "reveal": "olive oil drizzling in slow arcs over the poached egg and chili flakes",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "high_angle_vulnerable": {
+    "light": ["로우키"],
+    "lens": ["광각"],
+    "mood": "쓸쓸",
+    "ratio": "16:9",
+    "move": "a static high-angle look sharply downward at the lone figure",
+    "audio": "empty concrete plaza echo, distant train rumble, faint fluorescent hum",
+    "bgm": "lonely melancholic ambient drone",
+    "sfx": "distant train rumble and hollow footstep echo",
+    "start": "a high-angle view looking down at a lone traveler in a yellow coat in an empty plaza",
+    "reveal": "the small centered figure casting a dramatic long shadow under cool fluorescent light",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "frame_within_frame": {
+    "light": ["골든아워"],
+    "lens": ["표준"],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a slow gentle push forward through the arched doorway",
+    "audio": "soft courtyard breeze, sheer curtains fluttering, distant birds",
+    "bgm": "warm gentle piano and strings",
+    "sfx": "soft wind and linen curtain flutter",
+    "start": "a dark arched doorway framing a brightly sunlit courtyard beyond",
+    "reveal": "sheer white linen curtains billowing gently in the sunlit courtyard",
+    "hailuo": "Push in",
     "lockedOff": false
   }
 };
