@@ -3421,6 +3421,290 @@ button:focus:not(:focus-visible) { outline: none; }
   }
 }
 
+/* ===== v21: Deno-style Video Prompt Builder (Apple iOS Liquid Glass Dark Pro) ===== */
+.v21-builder { position: relative; }
+.v21-screen { animation: v21ScreenIn 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.v21-screen[hidden] { display: none !important; }
+@keyframes v21ScreenIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.988); }
+  to { opacity: 1; transform: none; }
+}
+.v21-eyebrow {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px;
+  border-radius: 999px; border: 0.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(118, 118, 128, 0.22); color: #64d2ff;
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.v21-hero-title {
+  margin: 14px 0 0; font-size: clamp(24px, 2.7vw, 34px); line-height: 1.14;
+  letter-spacing: -0.03em; font-weight: 700; word-break: keep-all;
+}
+.v21-hero-copy { margin: 12px 0 0; max-width: 840px; font-size: 14.5px; line-height: 1.7; color: var(--text-sub); }
+.v21-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.v21-choice-card {
+  position: relative; display: grid; gap: 12px; text-align: left; color: var(--text);
+  padding: 14px 14px 18px; border-radius: 24px; background: var(--surface);
+  border: 0.5px solid var(--line); box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.45s var(--spring), border-color 0.2s ease, background 0.2s ease;
+}
+.v21-choice-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.2); background: #202022; }
+.v21-choice-card:active { transform: scale(0.992); }
+.v21-thumb {
+  position: relative; height: 176px; border-radius: 18px; overflow: hidden;
+  background: #0b0b0c; border: 0.5px solid rgba(255, 255, 255, 0.1);
+}
+.v21-thumb img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.02); transition: transform 0.6s var(--spring);
+}
+.v21-choice-card:hover .v21-thumb img,
+.v21-option-card:hover .v21-thumb img { transform: scale(1.07); }
+.v21-thumb::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 32%, rgba(0, 0, 0, 0.74) 100%);
+}
+.v21-thumb-kicker, .v21-thumb-badge {
+  position: absolute; z-index: 2; border-radius: 999px; padding: 6px 11px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #fff;
+  background: rgba(0, 0, 0, 0.5); border: 0.5px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.v21-thumb-kicker { left: 12px; bottom: 12px; text-transform: uppercase; }
+.v21-thumb-badge { top: 12px; right: 12px; color: #409cff; }
+.v21-choice-top, .v21-option-top { display: flex; gap: 6px; flex-wrap: wrap; }
+.v21-mini-badge {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px;
+  border-radius: 999px; border: 0.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(118, 118, 128, 0.2); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: rgba(235, 235, 245, 0.82);
+}
+.v21-choice-card h3 { margin: 0; font-size: 20px; line-height: 1.22; letter-spacing: -0.02em; word-break: keep-all; }
+.v21-choice-copy { margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text-sub); word-break: keep-all; }
+.v21-choice-points { display: grid; gap: 6px; }
+.v21-point {
+  border-radius: 12px; border: 0.5px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.035); padding: 9px 11px;
+  font-size: 12.5px; line-height: 1.45; color: rgba(235, 235, 245, 0.8);
+}
+
+/* T2V step / result headers */
+.v21-step-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.v21-step-left { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.v21-back {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px;
+  border-radius: 999px; border: 0.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(118, 118, 128, 0.22); color: #fff; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s ease, transform 0.3s var(--spring);
+}
+.v21-back:hover { background: rgba(118, 118, 128, 0.36); }
+.v21-back:active { transform: scale(0.96); }
+.v21-section-title {
+  margin: 2px 0 0; font-size: clamp(22px, 2.4vw, 31px); line-height: 1.16;
+  letter-spacing: -0.025em; font-weight: 700; word-break: keep-all;
+}
+.v21-step-copy { margin: 0; max-width: 800px; font-size: 14px; line-height: 1.65; color: var(--text-sub); word-break: keep-all; }
+.v21-step-badge {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 14px; white-space: nowrap;
+  border-radius: 999px; background: var(--amber-soft); border: 0.5px solid rgba(10, 132, 255, 0.4);
+  color: #409cff; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em;
+}
+.v21-progress { height: 4px; border-radius: 999px; background: rgba(118, 118, 128, 0.24); overflow: hidden; margin: 16px 0 18px; }
+.v21-progress-bar {
+  height: 100%; width: 0; border-radius: 999px;
+  background: linear-gradient(90deg, #0a84ff, #64d2ff);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Step layout: selection rail + card grid */
+.v21-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 16px; align-items: start; }
+.v21-rail {
+  position: sticky; top: 76px; display: grid; gap: 10px;
+  background: var(--surface); border: 0.5px solid var(--line); border-radius: 20px;
+  padding: 14px 12px; max-height: calc(100vh - 104px); overflow: auto; scrollbar-width: none;
+}
+.v21-rail::-webkit-scrollbar { display: none; }
+.v21-rail-head { display: flex; flex-direction: column; gap: 3px; padding: 2px 4px; }
+.v21-rail-head span { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: #409cff; text-transform: uppercase; }
+.v21-rail-head strong { font-size: 14px; letter-spacing: -0.01em; color: #fff; }
+.v21-rail-toggle { display: none; }
+.v21-rail-list { display: grid; gap: 6px; }
+.v21-rail-item {
+  border-radius: 14px; border: 0.5px solid rgba(255, 255, 255, 0.07);
+  background: rgba(118, 118, 128, 0.14); padding: 9px 10px; min-width: 0;
+}
+.v21-rail-item strong { display: block; margin-bottom: 3px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: rgba(235, 235, 245, 0.5); text-transform: uppercase; }
+.v21-rail-item span { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #fff; overflow-wrap: anywhere; }
+.v21-rail-empty { padding: 8px 6px; font-size: 12px; color: var(--text-mute); line-height: 1.5; }
+
+.v21-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.v21-option-card {
+  position: relative; display: grid; gap: 10px; align-content: start; text-align: left;
+  padding: 11px 11px 14px; border-radius: 20px; border: 0.5px solid var(--line);
+  background: var(--surface); color: var(--text); cursor: pointer; overflow: hidden;
+  transition: transform 0.45s var(--spring), border-color 0.2s ease, background 0.2s ease, box-shadow 0.3s ease;
+}
+.v21-option-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.2); background: #232325; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42); }
+.v21-option-card:active { transform: scale(0.985); }
+.v21-option-card .v21-thumb { height: 116px; border-radius: 14px; }
+.v21-option-card.is-direct {
+  border: 1px dashed rgba(10, 132, 255, 0.55);
+  background: linear-gradient(180deg, rgba(10, 132, 255, 0.16), rgba(28, 28, 30, 0.92));
+}
+.v21-option-card.is-direct .v21-thumb::after { background: linear-gradient(180deg, rgba(10, 132, 255, 0.10) 20%, rgba(0, 0, 0, 0.78) 100%); }
+.v21-option-card.is-direct .v21-thumb-badge { color: #64d2ff; }
+.v21-option-card.is-direct .v21-mini-badge:first-child { color: #409cff; border-color: rgba(10, 132, 255, 0.4); background: rgba(10, 132, 255, 0.14); }
+.v21-option-card h3 { margin: 0; font-size: 15.5px; line-height: 1.24; letter-spacing: -0.015em; word-break: keep-all; }
+.v21-option-desc { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-sub); word-break: keep-all; }
+.v21-option-card .v21-mini-badge { min-height: 22px; padding: 0 8px; font-size: 10px; }
+
+/* T2V result screen */
+.v21-result-layout { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 14px; margin-top: 16px; align-items: start; }
+.v21-result-main { display: grid; gap: 12px; min-width: 0; }
+.v21-summary-card, .v21-result-box, .v21-quick-panel {
+  background: var(--surface); border: 0.5px solid var(--line); border-radius: 22px; padding: 18px;
+}
+.v21-summary-card { display: grid; gap: 12px; }
+.v21-result-box { display: grid; gap: 11px; }
+.v21-summary-card h3, .v21-result-box h3, .v21-quick-panel h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.v21-summary-list { display: grid; gap: 8px; }
+.v21-summary-item { border-radius: 14px; border: 0.5px solid rgba(255, 255, 255, 0.07); background: rgba(118, 118, 128, 0.14); padding: 10px 12px; min-width: 0; }
+.v21-summary-item strong { display: block; margin-bottom: 3px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #409cff; }
+.v21-summary-item span { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.v21-summary-detail { margin: 5px 0 0; font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--text-sub); white-space: pre-wrap; overflow-wrap: anywhere; }
+.v21-model-copy { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-sub); word-break: keep-all; }
+.v21-helper { margin: 0; font-size: 12px; line-height: 1.55; color: var(--text-mute); word-break: keep-all; }
+.v21-note-box {
+  width: 100%; min-height: 104px; padding: 12px 14px; border-radius: 14px;
+  border: 0.5px solid rgba(255, 255, 255, 0.12); background: rgba(0, 0, 0, 0.55);
+  color: #fff; font-size: 14px; line-height: 1.6; resize: vertical; font-family: inherit;
+}
+.v21-note-box::placeholder { color: rgba(235, 235, 245, 0.34); }
+.v21-note-box:focus { outline: none; border-color: rgba(10, 132, 255, 0.7); box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.18); }
+.v21-action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.v21-action-row .btn-primary { flex: 1 1 190px; }
+.v21-action-row .btn-secondary { flex: 0 0 auto; }
+.v21-copy-state { min-height: 18px; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: #30d158; }
+.v21-preview-details { border-radius: 14px; border: 0.5px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.v21-preview-details summary { list-style: none; cursor: pointer; padding: 12px 14px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.v21-preview-details summary::-webkit-details-marker { display: none; }
+.v21-preview-details summary::after { content: '펼쳐보기'; font-size: 11.5px; font-weight: 500; color: var(--text-mute); }
+.v21-preview-details[open] summary::after { content: '접기'; }
+.v21-preview-inner { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 0.5px solid rgba(255, 255, 255, 0.07); }
+.v21-system-box {
+  border-radius: 12px; border: 0.5px solid rgba(255, 255, 255, 0.09); background: #000;
+  padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.65;
+  color: rgba(235, 235, 245, 0.85); max-height: 320px; overflow: auto;
+}
+
+/* Bonus quick-prompt panel (legacy pb-* bridge) */
+.v21-quick-panel { display: grid; gap: 10px; }
+.v21-quick-head { display: grid; gap: 4px; }
+.v21-quick-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: #64d2ff; text-transform: uppercase; }
+.v21-quick-panel .model-tabs { margin-bottom: 0; }
+.v21-quick-panel .pb-output {
+  font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.65;
+  padding: 14px; min-height: 92px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.v21-pb-adv { border-radius: 14px; border: 0.5px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.v21-pb-adv summary { list-style: none; cursor: pointer; padding: 11px 14px; font-size: 12.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.v21-pb-adv summary::-webkit-details-marker { display: none; }
+.v21-pb-adv summary::after { content: '펼쳐보기'; font-size: 11.5px; font-weight: 500; color: var(--text-mute); }
+.v21-pb-adv[open] summary::after { content: '접기'; }
+.v21-pb-adv-inner { padding: 12px 14px 14px; border-top: 0.5px solid rgba(255, 255, 255, 0.07); display: grid; gap: 12px; }
+
+/* I2V flow */
+.v21-i2v-flow { margin-top: 16px; max-width: 860px; }
+.v21-i2v-steps .v21-summary-item { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; gap: 10px; }
+.v21-i2v-steps .v21-summary-item strong { margin: 0; }
+.v21-i2v-copy-block { display: grid; gap: 10px; }
+.v21-comfort-note {
+  border-radius: 14px; border: 0.5px solid rgba(100, 210, 255, 0.22);
+  background: rgba(100, 210, 255, 0.09); padding: 11px 13px;
+  font-size: 12.5px; font-weight: 600; line-height: 1.5; color: #d7f1ff; word-break: keep-all;
+}
+
+/* Direct input modal */
+.v21-modal-backdrop {
+  position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(0, 0, 0, 0.68);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.v21-modal-backdrop.open { display: flex; }
+.v21-modal {
+  width: min(560px, 100%); max-height: 90vh; overflow: auto; border-radius: 24px;
+  border: 0.5px solid rgba(255, 255, 255, 0.14); background: #1c1c1e;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); padding: 20px; display: grid; gap: 12px;
+  animation: v21ModalIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes v21ModalIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+.v21-modal h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.v21-modal textarea {
+  width: 100%; min-height: 130px; border-radius: 14px; border: 0.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.55); color: #fff; padding: 12px 14px; font-size: 14px; line-height: 1.6;
+  resize: vertical; font-family: inherit;
+}
+.v21-modal textarea:focus { outline: none; border-color: rgba(10, 132, 255, 0.7); box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.18); }
+.v21-modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.v21-modal-actions .btn-primary { flex: 1 1 150px; }
+.v21-modal-actions .btn-secondary { flex: 0 0 auto; }
+
+.pb-actions { flex-wrap: wrap; }
+
+@media (max-width: 980px) {
+  .v21-layout { grid-template-columns: minmax(0, 1fr); }
+  .v21-rail { position: static; max-height: none; padding: 10px 12px; gap: 8px; }
+  .v21-rail-head { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; }
+  .v21-rail-toggle {
+    display: inline-flex; align-items: center; height: 26px; padding: 0 10px;
+    border-radius: 999px; border: 0.5px solid rgba(255, 255, 255, 0.14);
+    background: rgba(118, 118, 128, 0.22); color: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .v21-rail-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .v21-rail-list::-webkit-scrollbar { display: none; }
+  .v21-rail-list.is-collapsed { display: none; }
+  .v21-rail-item {
+    flex: 0 0 auto; max-width: 230px; padding: 6px 10px; border-radius: 999px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .v21-rail-item strong { margin: 0; white-space: nowrap; }
+  .v21-rail-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+  .v21-result-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .v21-choice-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .v21-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .v21-thumb { height: 140px; }
+  .v21-choice-card { padding: 12px 12px 16px; border-radius: 20px; }
+  .v21-choice-card h3 { font-size: 18px; }
+  .v21-option-card { padding: 9px 9px 12px; border-radius: 16px; gap: 8px; }
+  .v21-option-card .v21-thumb { height: 92px; border-radius: 11px; }
+  .v21-option-card h3 { font-size: 14px; }
+  .v21-option-desc { font-size: 11.5px; line-height: 1.45; }
+  .v21-summary-card, .v21-result-box, .v21-quick-panel { padding: 14px; border-radius: 18px; }
+  .v21-step-head { gap: 10px; }
+  .v21-section-title { font-size: 22px; }
+  .v21-step-copy { font-size: 13px; }
+}
+@media (max-width: 520px) {
+  .v21-hero-title { font-size: 25px; }
+  .v21-hero-copy { font-size: 13.5px; }
+  .v21-choice-points { gap: 5px; }
+  .v21-point { font-size: 12px; padding: 8px 10px; }
+  .v21-thumb { height: 128px; }
+  .v21-option-card .v21-thumb { height: 84px; }
+  .v21-option-card h3 { font-size: 13.5px; }
+  .v21-option-desc { font-size: 11px; }
+  .v21-cards { gap: 8px; }
+  .v21-step-badge { height: 28px; font-size: 10px; padding: 0 11px; }
+  .v21-note-box { min-height: 92px; font-size: 13px; }
+  .v21-system-box { font-size: 11px; padding: 12px; }
+  .v21-summary-item span { font-size: 13px; }
+  .v21-i2v-steps .v21-summary-item { grid-template-columns: 54px minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
@@ -3608,126 +3892,224 @@ button:focus:not(:focus-visible) { outline: none; }
     <p class="purpose-foot">모델 링크는 각 서비스 공식 사이트로 연결됩니다 · 제휴(어필리에이트) 승인 시 제휴 링크로 전환됩니다.</p>
   </section>
 
-  <!-- PROMPT BUILDER -->
+  <!-- PROMPT BUILDER v21 — Deno-style step wizard + LLM consult prompt -->
   <section class="section" id="sec-prompt">
-    <div class="sec-head">
-      <div>
-        <h2 class="sec-title">프롬프트 빌더</h2>
-        <p class="sec-sub">요소만 클릭해서 조합하면 바로 복사할 수 있는 영문 시네마틱 프롬프트가 완성됩니다.</p>
-      </div>
-    </div>
-    <div class="formula-bar">
-      <div class="formula-card">
-        <span class="formula-tag">T2V FORMULA · 텍스트 → 영상</span>
-        <div class="formula-eq">[샷 사이즈] + [앵글] + [무빙·방향·속도] + [피사체·액션] + [렌즈·조명]</div>
-        <div class="formula-note">아무것도 없는 상태에서 배경·조명·구도를 다 그릴 때 (Runway Academy 공식 기준)</div>
-      </div>
-      <div class="formula-card">
-        <span class="formula-tag i2v">I2V FORMULA · 이미지 → 영상</span>
-        <div class="formula-eq">[카메라 무빙·방향·속도] + [피사체 액션] + [타이밍/끝 프레임]</div>
-        <div class="formula-note">첫 이미지가 이미 있으면 외형·배경 설명을 빼고 <strong>오직 움직임만</strong> 적어야 안 깨져요</div>
-      </div>
-    </div>
-    <div class="pb-layout">
-      <div class="panel">
-        <div class="modal-box-lbl">프롬프트 빌더 모드 (Runway 공식 기준)</div>
-        <div class="mode-toggle" id="pb-mode-toggle" style="margin-bottom:14px;">
-          <button class="mode-btn active" data-pbmode="t2v">T2V 전체</button>
-          <button class="mode-btn" data-pbmode="i2v">I2V 모션만</button>
+    <div class="v21-builder" id="v21-builder">
+
+      <!-- ① 시작 화면 (VIDEO FLOW) -->
+      <div class="v21-screen" id="v21-chooser">
+        <span class="v21-eyebrow">VIDEO FLOW</span>
+        <h2 class="v21-hero-title">이번 영상, 어떻게 시작할까요?</h2>
+        <p class="v21-hero-copy">
+          영상은 크게 두 갈래로 생각하면 쉬워요. 프롬프트로 장면을 처음부터 설계할지, 기준 이미지와 함께 LLM에게 정리시킬지 먼저 고르면 다음 질문이 훨씬 쉬워집니다.
+        </p>
+
+        <div class="v21-choice-grid">
+          <button class="v21-choice-card" type="button" data-v21-start="t2v">
+            <div class="v21-thumb">
+              <img src="posters/candlelight_intimate.jpg" alt="" width="640" height="360" loading="eager" decoding="async">
+              <span class="v21-thumb-kicker">T2V</span>
+              <span class="v21-thumb-badge">scene</span>
+            </div>
+            <div class="v21-choice-top">
+              <span class="v21-mini-badge">T2V</span>
+              <span class="v21-mini-badge">여기서 설계</span>
+            </div>
+            <div>
+              <h3>프롬프트로 영상 만들기</h3>
+              <p class="v21-choice-copy">장면 느낌, 컷 수, 카메라, 움직임을 한 단계씩 고르고 마지막에 LLM 상담 지시문을 복사하는 흐름입니다.</p>
+            </div>
+            <div class="v21-choice-points">
+              <div class="v21-point">초보자도 질문 따라가면 전체 장면 흐름이 잡혀요.</div>
+              <div class="v21-point">카드를 누르면 바로 다음 단계로 넘어가고, 필요할 때만 직접 입력을 열어둘게요.</div>
+              <div class="v21-point">마지막에는 하나의 상담 지시문만 복사하면, LLM이 사용할 모델부터 물어봐요.</div>
+            </div>
+          </button>
+
+          <button class="v21-choice-card" type="button" data-v21-start="i2v">
+            <div class="v21-thumb">
+              <img src="posters/frame_within_frame.jpg" alt="" width="640" height="360" loading="eager" decoding="async">
+              <span class="v21-thumb-kicker">I2V</span>
+              <span class="v21-thumb-badge">image</span>
+            </div>
+            <div class="v21-choice-top">
+              <span class="v21-mini-badge">I2V</span>
+              <span class="v21-mini-badge">LLM으로 넘기기</span>
+            </div>
+            <div>
+              <h3>이미지와 프롬프트로 영상 만들기</h3>
+              <p class="v21-choice-copy">기준 이미지를 함께 넘기고, 상담 지시문을 복사해서 LLM이 장면을 구조화하도록 맡기는 흐름입니다.</p>
+            </div>
+            <div class="v21-choice-points">
+              <div class="v21-point">이미지 안의 정보는 LLM이 먼저 읽게 두는 방식이에요.</div>
+              <div class="v21-point">사용자는 유지할 것과 바꾸고 싶은 것만 짧게 적으면 됩니다.</div>
+              <div class="v21-point">마지막에는 하나의 상담 지시문을 복사하고, LLM이 사용할 모델부터 확인하게 하면 돼요.</div>
+            </div>
+          </button>
         </div>
-        <div class="pb-group">
-          <label class="pb-label" for="pb-subject">피사체 · 장면 설명 (Subject)</label>
-          <input id="pb-subject" class="pb-input" type="text" placeholder="예: A minimalist matte black perfume bottle on wet stone" value="A steaming ceramic latte cup on a wooden cafe table">
-        </div>
-        <div class="pb-group"><span class="pb-label">카메라 무빙 (Camera Move)</span><div class="pb-chips" id="pb-camera"></div></div>
-        <div class="pb-group"><span class="pb-label">샷 사이즈 (Shot Size)</span><div class="pb-chips" id="pb-shot"></div></div>
-        <div class="pb-group"><span class="pb-label">조명 (Lighting)</span><div class="pb-chips" id="pb-light"></div></div>
-        <div class="pb-group"><span class="pb-label">스타일 · 렌즈 (Style)</span><div class="pb-chips" id="pb-style"></div></div>
-        <div class="pb-group"><span class="pb-label">사운드 · 분위기 (Audio / Mood)</span><div class="pb-chips" id="pb-audio"></div></div>
       </div>
-      <div class="pb-right-col">
-      <div class="panel pb-preview-panel">
-        <div class="pb-preview-head">
-          <span class="modal-box-lbl" style="margin-bottom:0;">LIVE PREVIEW · 예상 미리보기</span>
-          <span class="pb-preview-tools">
-            <button class="pb-replay" id="pb-replay" type="button" title="현재 모션을 처음부터 다시 재생">↻ 다시 재생</button>
-            <span class="pb-preview-live">LIVE</span>
-          </span>
+
+      <!-- ② T2V 단계별 카드 위저드 -->
+      <div class="v21-screen" id="v21-step" hidden>
+        <div class="v21-step-head">
+          <div class="v21-step-left">
+            <button class="v21-back" id="v21-back" type="button">← 이전 단계</button>
+            <span class="v21-eyebrow">TEXT TO VIDEO</span>
+            <h2 class="v21-section-title" id="v21-step-title"></h2>
+            <p class="v21-step-copy" id="v21-step-copy"></p>
+          </div>
+          <span class="v21-step-badge" id="v21-step-badge"></span>
         </div>
-        <div class="pb-preview-card">
-          <div class="pb-stage" id="pb-stage" data-cam="" data-shot="" data-light="" data-style="" data-audio="none" data-mode="t2v">
-            <div class="pb-backdrop" id="pb-backdrop"></div>
-            <div class="pb-side-mask" aria-hidden="true"></div>
-            <div class="pb-frame">
-              <div class="pb-shot-layer" id="pb-shot-layer">
-                <div class="pb-motion-layer" id="pb-motion-layer">
-                  <div class="pb-media" id="pb-media">
-                    <video id="pb-video" class="pb-video" muted loop playsinline preload="metadata"></video>
-                  </div>
+        <div class="v21-progress" aria-hidden="true"><div class="v21-progress-bar" id="v21-progress-bar"></div></div>
+        <div class="v21-layout">
+          <aside class="v21-rail" id="v21-rail" aria-label="선택 기록">
+            <div class="v21-rail-head">
+              <span>SELECTION</span>
+              <strong>지금까지 고른 내용</strong>
+              <button class="v21-rail-toggle" id="v21-rail-toggle" type="button" aria-expanded="true">접기</button>
+            </div>
+            <div class="v21-rail-list" id="v21-rail-list"></div>
+          </aside>
+          <div class="v21-cards" id="v21-cards"></div>
+        </div>
+      </div>
+
+      <!-- ③ T2V 최종 결과 -->
+      <div class="v21-screen" id="v21-result" hidden>
+        <div class="v21-step-head">
+          <div class="v21-step-left">
+            <button class="v21-back" id="v21-result-back" type="button">← 이전 단계</button>
+            <span class="v21-eyebrow">RESULT</span>
+            <h2 class="v21-section-title">이제 복사하면 돼요</h2>
+            <p class="v21-step-copy">정리된 내용은 안에서 묶어둘게요. 여기서는 더 넣고 싶은 것만 짧게 적고, 상담 지시문을 복사하면 됩니다. 사용할 모델은 LLM이 먼저 물어보게 할게요.</p>
+          </div>
+          <span class="v21-step-badge">FINAL STEP</span>
+        </div>
+
+        <div class="v21-result-layout">
+          <div class="v21-summary-card">
+            <h3>지금까지 정리된 내용</h3>
+            <div id="v21-summary" class="v21-summary-list"></div>
+          </div>
+
+          <div class="v21-result-main">
+            <div class="v21-result-box">
+              <h3>더 적고 싶은 것</h3>
+              <p class="v21-model-copy">예: 마지막 컷은 인물이 카메라를 바라보게, 속도는 조금 천천히, 색은 따뜻하게</p>
+              <textarea id="v21-extra-note" class="v21-note-box" aria-label="Text to Video 추가 메모" placeholder="떠오르는 것들을 편하게 적어주세요. 컷 전환, 카메라 속도, 표정, 움직임, 조명, 배경, 소리 같은 것도 괜찮아요."></textarea>
+              <div class="v21-action-row">
+                <button id="v21-copy-llm" class="btn-primary" type="button">LLM 상담 지시문 복사</button>
+                <button id="v21-reset" class="btn-secondary" type="button">처음부터 다시 고르기</button>
+              </div>
+              <div id="v21-copy-state" class="v21-copy-state" aria-live="polite"></div>
+              <details class="v21-preview-details">
+                <summary>상담 지시문 미리보기</summary>
+                <div class="v21-preview-inner">
+                  <p class="v21-model-copy" id="v21-model-guide-copy">이 지시문은 LLM이 먼저 사용할 영상 모델을 묻고, 필요하면 공식 프롬프트 가이드를 찾아 참고한 뒤 최종 프롬프트를 만들도록 안내합니다.</p>
+                  <p class="v21-helper">복사하면 LLM이 먼저 사용할 영상 모델을 묻고, 선택 내용을 요약하고, 부족한 부분을 되묻고, 답변 뒤 공식 가이드를 참고해 최종 영상 프롬프트까지 이어가도록 안내합니다.</p>
+                  <div id="v21-prompt-preview" class="v21-system-box"></div>
                 </div>
+              </details>
+            </div>
+
+            <!-- 보너스: SHOTLAB 기존 6개 모델 즉시 복붙 프롬프트 -->
+            <div class="v21-quick-panel" id="v21-quick-panel">
+              <div class="v21-quick-head">
+                <span class="v21-quick-eyebrow">BONUS · INSTANT PROMPT</span>
+                <h3>6개 모델 즉시 복붙 프롬프트</h3>
+                <p class="v21-model-copy">상담 없이 바로 만들 때 쓰는 영문 프롬프트예요. 모델 탭을 누르면 각 모델 문법으로 즉시 변환됩니다.</p>
               </div>
-              <div class="pb-tint" aria-hidden="true"></div>
-              <div class="pb-look" aria-hidden="true"></div>
-              <div class="pb-stylefx" aria-hidden="true"></div>
-              <div class="pb-sheen" aria-hidden="true"></div>
-              <div class="pb-vignette" aria-hidden="true"></div>
-              <div class="pb-dof" aria-hidden="true"></div>
-              <div class="pb-scrim" aria-hidden="true"></div>
-              <div class="pb-bars" aria-hidden="true"><i></i><i></i></div>
-              <div class="pb-guides" aria-hidden="true">
-                <span class="pb-grid v1"></span><span class="pb-grid v2"></span>
-                <span class="pb-grid h1"></span><span class="pb-grid h2"></span>
-                <div class="pb-focus"><i></i><i></i><i></i><i></i></div>
-                <div class="pb-low"><i></i><i></i><i></i></div>
+              <div class="model-tabs" id="pb-model-tabs"></div>
+              <div class="pb-output" id="pb-output"></div>
+              <div class="model-tip" id="pb-model-tip"></div>
+              <div class="pb-actions">
+                <button class="btn-primary" id="pb-copy" type="button">프롬프트 복사</button>
+                <button class="btn-secondary" id="pb-save" type="button">저장함에 담기</button>
               </div>
-              <div class="pb-vert-safe" aria-hidden="true">
-                <span class="pb-vs-top"></span><span class="pb-vs-bot"></span>
-                <i class="pb-vs-box"></i>
-                <em class="pb-vs-lbl">SHORTS · REELS SAFE ZONE 9:16</em>
-              </div>
-              <div class="pb-rec" aria-hidden="true"><b></b><span>REC 00:04:17:08</span></div>
-              <div class="pb-i2v" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-                <em>FIRST FRAME LOCKED</em>
-              </div>
-              <div class="pb-cam-hud" id="pb-cam-hud" aria-hidden="true">● LOCKED</div>
-              <div class="pb-badges-top">
-                <span class="pb-flag pb-flag-shot" id="pb-flag-shot">구도 자유</span>
-                <span class="pb-flag pb-flag-ratio" id="pb-flag-ratio">16:9 가로</span>
-              </div>
-              <div class="pb-badges-bot">
-                <span class="pb-flag pb-flag-clip" id="pb-flag-clip">🎞 샘플 클립</span>
-                <span class="pb-flag pb-flag-audio" id="pb-flag-audio">🔇 사운드 없음</span>
-              </div>
-              <div class="pb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <a class="cta-affiliate cta-affiliate-sm" id="pb-cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false">
+                <span class="cta-affiliate-main">
+                  <span class="cta-affiliate-label">이 기법 바로 만들기</span>
+                  <span class="cta-affiliate-tool" id="pb-cta-tool">Runway Gen-4.5 · Runway</span>
+                  <span class="cta-affiliate-arrow">→</span>
+                </span>
+                <span class="cta-affiliate-sub" id="pb-cta-sub">공식 사이트로 이동 · 새 창에서 열림</span>
+              </a>
+              <details class="v21-pb-adv">
+                <summary>옵션 미세조정 (기존 칩 빌더)</summary>
+                <div class="v21-pb-adv-inner">
+                  <div class="pb-group">
+                    <label class="pb-label" for="pb-subject">피사체 · 장면 설명 (Subject)</label>
+                    <input id="pb-subject" class="pb-input" type="text" placeholder="예: A minimalist matte black perfume bottle on wet stone" value="A steaming ceramic latte cup on a wooden cafe table">
+                  </div>
+                  <div class="pb-group"><span class="pb-label">카메라 무빙 (Camera Move)</span><div class="pb-chips" id="pb-camera"></div></div>
+                  <div class="pb-group"><span class="pb-label">샷 사이즈 (Shot Size)</span><div class="pb-chips" id="pb-shot"></div></div>
+                  <div class="pb-group"><span class="pb-label">조명 (Lighting)</span><div class="pb-chips" id="pb-light"></div></div>
+                  <div class="pb-group"><span class="pb-label">스타일 · 렌즈 (Style)</span><div class="pb-chips" id="pb-style"></div></div>
+                  <div class="pb-group"><span class="pb-label">사운드 · 분위기 (Audio / Mood)</span><div class="pb-chips" id="pb-audio"></div></div>
+                </div>
+              </details>
             </div>
           </div>
-          <div class="pb-meta">
-            <p class="pb-summary" id="pb-summary"></p>
-            <div class="pb-tags" id="pb-tags"></div>
-            <p class="pb-note">참고용 예상 미리보기 · 기법 샘플 클립 + 톤·비율 시뮬레이션 (실제 AI 생성 영상 아님)</p>
+        </div>
+      </div>
+
+      <!-- ④ I2V 플로우 -->
+      <div class="v21-screen" id="v21-i2v" hidden>
+        <div class="v21-step-head">
+          <div class="v21-step-left">
+            <button class="v21-back" id="v21-i2v-back" type="button">← 이전 단계</button>
+            <span class="v21-eyebrow">IMAGE TO VIDEO</span>
+            <h2 class="v21-section-title">이미지는 이미 많은 걸 말하고 있어요</h2>
+            <p class="v21-step-copy">여기서는 장면을 고르거나 메모를 적지 않습니다. 이미지와 지시문만 LLM에 넘기면, LLM이 먼저 보고 필요한 것만 물어보게 됩니다.</p>
+          </div>
+          <span class="v21-step-badge">STEP 1~4</span>
+        </div>
+
+        <div class="v21-i2v-flow">
+          <div class="v21-summary-card">
+            <h3>이 순서대로 하면 됩니다</h3>
+            <p class="v21-model-copy">이미지는 LLM이 먼저 읽습니다. 사용자는 아래 순서만 따라가면 됩니다.</p>
+            <div class="v21-summary-list v21-i2v-steps">
+              <div class="v21-summary-item"><strong>Step 1</strong><span>ChatGPT나 Gemini를 엽니다.</span></div>
+              <div class="v21-summary-item"><strong>Step 2</strong><span>기준 이미지를 첨부합니다.</span></div>
+              <div class="v21-summary-item"><strong>Step 3</strong><span>지시문을 복사해 같은 채팅에 붙여넣습니다.</span></div>
+              <div class="v21-summary-item"><strong>Step 4</strong><span>LLM 질문에 답하고 최종 프롬프트를 받습니다.</span></div>
+            </div>
+
+            <div class="v21-i2v-copy-block">
+              <div class="v21-action-row">
+                <button id="v21-copy-i2v" class="btn-primary" type="button">이미지와 함께 쓸 상담 지시문 복사</button>
+                <button id="v21-i2v-reset" class="btn-secondary" type="button">다시 고르기</button>
+              </div>
+              <div id="v21-i2v-copy-state" class="v21-copy-state" aria-live="polite"></div>
+              <p class="v21-model-copy" id="v21-i2v-guide-copy">복사한 뒤 이미지와 함께 붙여넣으면 됩니다. LLM이 먼저 이미지를 읽고, 사용자가 설명하지 않아도 되는 부분은 알아서 정리하도록 안내해둘게요.</p>
+              <div class="v21-comfort-note">원하는 변화는 LLM 채팅에서 답하면 됩니다.</div>
+              <details class="v21-preview-details">
+                <summary>상담 지시문 미리보기</summary>
+                <div class="v21-preview-inner">
+                  <p class="v21-helper">복사하면 LLM이 이미지를 먼저 읽고, 사용자가 설명하지 않아도 되는 부분은 직접 정리하고, 꼭 필요한 질문만 하도록 안내합니다.</p>
+                  <div id="v21-i2v-preview" class="v21-system-box"></div>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       </div>
-      <div class="panel pb-prompt-panel">
-        <div class="modal-box-lbl" style="margin-bottom:8px;">GENERATED PROMPT · 모델별 변환</div>
-        <div class="model-tabs" id="pb-model-tabs" style="margin-bottom:8px;"></div>
-        <div class="pb-output" id="pb-output"></div>
-        <div class="model-tip" id="pb-model-tip" style="margin:-2px 0 10px;"></div>
-        <div class="pb-actions">
-          <button class="btn-primary" id="pb-copy">프롬프트 복사</button>
-          <button class="btn-secondary" id="pb-save">저장함에 담기</button>
+
+      <!-- 직접 적기 모달 -->
+      <div class="v21-modal-backdrop" id="v21-direct-modal" aria-hidden="true">
+        <div class="v21-modal" role="dialog" aria-modal="true" aria-labelledby="v21-direct-title">
+          <h3 id="v21-direct-title">직접 적고 다음으로 넘어갈게요</h3>
+          <p id="v21-direct-helper" class="v21-helper">지금 단계에서 떠오르는 장면이나 방향을 편하게 적어주세요. 아직 선명하지 않다면 가볍게 한 줄만 적어도 충분해요.</p>
+          <textarea id="v21-direct-field" aria-label="단계별 직접 입력"></textarea>
+          <p id="v21-direct-validation" class="v21-copy-state"></p>
+          <div class="v21-modal-actions">
+            <button id="v21-direct-save" class="btn-primary" type="button">입력 완료</button>
+            <button id="v21-direct-cancel" class="btn-secondary" type="button">취소</button>
+          </div>
         </div>
-        <a class="cta-affiliate cta-affiliate-sm" id="pb-cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false" style="margin-top:8px;">
-          <span class="cta-affiliate-main">
-            <span class="cta-affiliate-label">이 기법 바로 만들기</span>
-            <span class="cta-affiliate-tool" id="pb-cta-tool">Runway Gen-4.5 · Runway</span>
-            <span class="cta-affiliate-arrow">→</span>
-          </span>
-          <span class="cta-affiliate-sub" id="pb-cta-sub">공식 사이트로 이동 · 새 창에서 열림</span>
-        </a>
       </div>
-      </div>
+
     </div>
   </section>
 
@@ -3830,6 +4212,7 @@ button:focus:not(:focus-visible) { outline: none; }
       <div class="pb-actions" style="margin-top:auto;">
         <button class="btn-primary" id="modal-copy">프롬프트 복사</button>
         <button class="btn-secondary" id="modal-bm">저장</button>
+        <button class="btn-secondary" id="modal-builder">빌더로 보내기</button>
       </div>
     </div>
   </div>
@@ -3873,7 +4256,7 @@ button:focus:not(:focus-visible) { outline: none; }
       </a>
       <div class="cs-modal-btns">
         <button class="btn-primary" id="cs-modal-copy">프롬프트 복사</button>
-        <button class="btn-secondary" id="cs-modal-builder">빌더에 불러오기</button>
+        <button class="btn-secondary" id="cs-modal-builder">빌더로 보내기</button>
       </div>
     </div>
   </div>
@@ -8904,7 +9287,8 @@ button:focus:not(:focus-visible) { outline: none; }
     copyText(document.getElementById('pb-output').textContent, `${lbl} 복사 완료!`);
   });
   document.getElementById('pb-save').addEventListener('click', () => toggleSave('커스텀 프롬프트', pbBaseText(), ''));
-  document.getElementById('pb-replay').addEventListener('click', () => {
+  const pbReplayBtn = document.getElementById('pb-replay');
+  if (pbReplayBtn) pbReplayBtn.addEventListener('click', () => {
     pbRestartAnim();
     const video = document.getElementById('pb-video');
     if (!video) return;
@@ -9218,6 +9602,7 @@ button:focus:not(:focus-visible) { outline: none; }
     updatePb();
     closeCsModal();
     switchTab('prompt');
+    if (typeof v21LoadShot === 'function') v21LoadShot(sh);
     showToast(`${sh.slash} 프롬프트를 빌더에 불러왔어요`);
   }
   const csRefBd = document.getElementById('cs-ref-backdrop');
@@ -9264,6 +9649,849 @@ button:focus:not(:focus-visible) { outline: none; }
   document.getElementById('cs-ref-copy').addEventListener('click', () => {
     copyText(document.getElementById('cs-ref-prompt').textContent, '같은 피사체 유지 프롬프트 복사 완료!');
   });
+
+  // ===== v21: Deno-style Video Prompt Builder (단계별 카드 위저드 + LLM 상담 지시문) =====
+      const V21_STEPS = [
+      {
+        key: "subject",
+        label: "영상 종류",
+        title: "어떤 영상으로 갈까요?",
+        copy: "영상은 종류만 먼저 정해도 뒤 질문이 많이 쉬워져요. 너무 넓게 생각하지 말고 가장 가까운 방향 하나만 골라주세요.",
+        directPlaceholder: "예: 어두운 공연장에서 보컬이 한 걸음 앞으로 나오며 조명이 켜지는 감성적인 시작 컷",
+        detailPrompt: "이 방향으로 간다면 어떤 장면인지 한 줄만 더 적어주세요.",
+        detailPlaceholder: "예: 세련된 여성 한 명이 창가에 기대어 있고, 저녁빛이 얼굴에 부드럽게 들어오는 장면",
+        options: [
+          { key: "person", title: "인물 중심 장면", desc: "인물의 표정, 동작, 분위기가 중심인 영상", brief: "person-centered scene, expressive human subject" },
+          { key: "product", title: "제품 / 광고 컷", desc: "제품 소개, 광고, 상세 컷에 가까운 영상", brief: "product commercial shot, product-focused scene" },
+          { key: "landscape", title: "풍경 / 감성 컷", desc: "자연, 도시, 빛, 계절감이 중심인 영상", brief: "landscape or atmospheric scenic shot" },
+          { key: "explainer", title: "설명 / 튜토리얼 컷", desc: "정보 전달이나 화면 설명에 잘 맞는 영상", brief: "explainer style video, tutorial-friendly scene" },
+          { key: "music", title: "뮤직 / 가사 감성", desc: "뮤직비디오나 가사 감성 컷 같은 방향", brief: "music video mood, lyrical visual scene" },
+          { key: "illustration", title: "캐릭터 / 일러스트", desc: "그림이나 캐릭터 기반의 영상", brief: "illustrated or character-based animated scene" }
+        ]
+      },
+      {
+        key: "focus",
+        label: "집중 포인트",
+        title: "무엇이 먼저 보여야 할까요?",
+        copy: "짧은 영상일수록 첫인상이 중요해요. 이 영상에서 가장 먼저 잡히면 좋은 포인트를 하나 정해둘게요.",
+        directPlaceholder: "예: 얼굴 표정이 가장 먼저 보였으면 좋겠고, 그다음에 창가 빛과 손동작이 자연스럽게 따라오게",
+        detailPrompt: "무엇이 먼저 읽혀야 하는지, 왜 그게 중요한지 짧게 적어주세요.",
+        detailPlaceholder: "예: 눈빛과 표정이 제일 먼저 보이고, 그다음에 손끝 움직임과 창문 빛이 따라오면 좋겠어요",
+        options: [
+          { key: "face", title: "표정 / 얼굴", desc: "인물 표정이나 시선이 먼저 보이게", brief: "facial expression and eye contact should read first" },
+          { key: "body", title: "몸동작 / 포즈", desc: "몸의 움직임이나 자세가 먼저 읽히게", brief: "body movement and pose should lead the shot" },
+          { key: "product", title: "대상 / 화면 디테일", desc: "제품, 화면, 오브젝트의 형태나 질감이 먼저 보이게", brief: "object, screen, product, or subject detail should be the first visual anchor" },
+          { key: "mood", title: "빛 / 분위기", desc: "장면의 무드와 빛이 먼저 잡히게", brief: "lighting and atmosphere should establish the scene first" },
+          { key: "info", title: "정보 전달 / 설명성", desc: "무엇을 보여주는 장면인지 바로 읽히게", brief: "clarity and explainability should come first" },
+          { key: "ending", title: "전환 / 마무리 포인트", desc: "마지막 비트나 전환이 기억나게", brief: "transition or ending beat should feel especially clear" }
+        ]
+      },
+      {
+        key: "structure",
+        label: "컷 구성",
+        title: "몇 컷 정도로 갈까요?",
+        copy: "초보자라면 한 컷으로도 충분히 좋게 만들 수 있어요. 그래도 장면 전환이 필요하면 여기서 먼저 정해둘게요.",
+        directPlaceholder: "예: 첫 컷은 책상 위 제품, 두 번째 컷은 손으로 집는 장면, 마지막은 로고 없이 정리된 클로즈업",
+        detailPrompt: "컷이 어떻게 이어지면 좋을지 한 줄로 적어주세요.",
+        detailPlaceholder: "예: 첫 컷은 얼굴 클로즈업, 두 번째 컷은 몸을 돌리는 장면, 마지막은 카메라를 바라보는 마무리",
+        options: [
+          { key: "single", title: "한 컷만", desc: "짧고 선명한 한 장면으로 끝내기", brief: "single-shot video, one continuous scene" },
+          { key: "two-cut", title: "두 컷 연결", desc: "짧은 전환이 있는 2단 흐름", brief: "two connected shots with a clean transition" },
+          { key: "three-cut", title: "세 컷 흐름", desc: "시작-중간-마무리 느낌으로 진행", brief: "three-shot progression with start, middle, and ending" },
+          { key: "multishot", title: "짧은 멀티샷", desc: "짧게 여러 컷이 이어지는 구조", brief: "short multishot progression with coherent transitions" },
+          { key: "hook-loop", title: "짧은 훅 + 마무리", desc: "처음 1초가 강하고 끝이 또렷한 구조", brief: "hook-first short clip with a clear ending beat" },
+          { key: "intro-outro", title: "인트로 + 아웃트로", desc: "시작 컷과 끝 컷의 대비가 있는 흐름", brief: "intro-to-outro progression with clear opening and closing shots" }
+        ]
+      },
+      {
+        key: "camera",
+        label: "카메라",
+        title: "카메라는 어떻게 움직일까요?",
+        copy: "장면이 평범해 보여도 카메라만 잘 잡으면 훨씬 그럴듯해집니다. 너무 복잡하지 않게 한 가지 움직임만 먼저 고르는 게 좋아요.",
+        directPlaceholder: "예: 시작은 고정이고 중간부터 천천히 다가가고, 마지막엔 아주 살짝 오른쪽으로 이동",
+        detailPrompt: "카메라가 어디서 시작해서 어떻게 끝나면 좋을지 짧게 적어주세요.",
+        detailPlaceholder: "예: 허리샷에서 시작해서 얼굴 쪽으로 천천히 가까워지고, 마지막엔 살짝 오른쪽으로 흐르면 좋겠어요",
+        options: [
+          { key: "static", title: "고정", desc: "카메라를 거의 움직이지 않기", brief: "static camera, steady framing" },
+          { key: "push-in", title: "천천히 다가가기", desc: "카메라가 점점 가까워지는 느낌", brief: "slow camera push in toward the subject" },
+          { key: "pull-out", title: "천천히 멀어지기", desc: "카메라가 조금씩 멀어지며 더 보여주는 느낌", brief: "slow camera pull out revealing more of the scene" },
+          { key: "pan", title: "좌우 이동", desc: "가볍게 옆으로 흐르는 카메라", brief: "smooth lateral pan movement" },
+          { key: "follow", title: "인물 / 대상 따라가기", desc: "피사체를 따라가며 보는 느낌", brief: "tracking follow shot that stays with the subject" },
+          { key: "handheld", title: "핸드헬드 느낌", desc: "손으로 찍은 듯한 자연스러운 흔들림", brief: "subtle handheld camera feel" },
+          { key: "orbit", title: "주변을 감싸듯", desc: "대상을 중심으로 도는 느낌", brief: "gentle orbiting camera around the subject" },
+          { key: "tilt-reveal", title: "위아래로 드러내기", desc: "아래에서 위로, 혹은 위에서 아래로 보여주기", brief: "tilt reveal that travels up or down the scene" }
+        ]
+      },
+      {
+        key: "motion",
+        label: "움직임",
+        title: "무엇이 주로 움직일까요?",
+        copy: "영상에서는 무엇이 움직이는지가 굉장히 중요해요. 사람, 대상, 배경, 빛 중에서 중심이 되는 움직임을 먼저 잡아둘게요.",
+        directPlaceholder: "예: 인물은 거의 정지, 머리카락과 옷자락만 바람에 살짝 움직이고 뒤 조명만 천천히 흔들리게",
+        detailPrompt: "무엇이 얼마나 움직여야 하는지 한 줄로 적어주세요.",
+        detailPlaceholder: "예: 인물은 거의 멈춰 있고, 머리카락과 셔츠 끝만 바람에 아주 살짝 움직이면 좋겠어요",
+        options: [
+          { key: "person-action", title: "인물 동작 중심", desc: "표정, 포즈, 걸음, 손동작이 중심", brief: "subject motion is driven by the person's action and body language" },
+          { key: "product-motion", title: "대상 움직임 중심", desc: "제품, 화면, 오브젝트의 등장이나 디테일 변화를 중심으로", brief: "object, screen, or product motion, reveal, rotation, or detail emphasis" },
+          { key: "env-motion", title: "배경 요소 중심", desc: "바람, 빛, 입자, 물결 같은 움직임", brief: "environmental motion like wind, particles, water, or lighting changes" },
+          { key: "camera-only", title: "카메라만 은은하게", desc: "장면은 거의 그대로 두고 카메라만", brief: "minimal scene motion, mostly camera-driven movement" },
+          { key: "expression-only", title: "표정 / 시선만 살짝", desc: "큰 동작 없이 얼굴과 시선 변화 중심", brief: "very subtle facial expression and eye-line changes" },
+          { key: "high-energy", title: "동작 크게 / 빠르게", desc: "움직임이 분명히 느껴지는 편", brief: "clear energetic motion with stronger movement" },
+          { key: "subject-and-env", title: "대상 + 배경 둘 다", desc: "주요 대상의 움직임과 주변 변화가 같이 보이기", brief: "both subject motion and environmental motion are visible together" }
+        ]
+      },
+      {
+        key: "tempo",
+        label: "속도감",
+        title: "전체 속도감은 어떻게 갈까요?",
+        copy: "같은 장면이어도 속도감이 달라지면 완전히 다른 영상처럼 느껴져요. 전체적으로 어떤 박자로 흘렀으면 좋을지만 골라주세요.",
+        directPlaceholder: "예: 시작은 천천히, 중간부터 조금 더 빨라지고, 마지막은 다시 여운 있게 느려지게",
+        detailPrompt: "속도감이 어떻게 느껴지면 좋을지 한 줄만 적어주세요.",
+        detailPlaceholder: "예: 전체적으로는 느리지만 감정이 올라오는 순간에만 아주 살짝 빨라졌으면 좋겠어요",
+        options: [
+          { key: "slow", title: "천천히 / 여운 있게", desc: "컷과 움직임이 느긋하게 이어지는 편", brief: "slow pacing with gentle timing and more lingering moments" },
+          { key: "natural", title: "자연스럽게", desc: "과하지 않은 기본 템포", brief: "natural pacing with balanced timing and readable motion" },
+          { key: "rhythmic", title: "리듬감 있게", desc: "짧은 박자감이 느껴지는 편", brief: "rhythmic pacing with a clearer beat and visual flow" },
+          { key: "fast", title: "빠르게 / 강하게", desc: "체감 속도가 더 빠른 편", brief: "faster pacing with sharper motion and quicker scene progression" },
+          { key: "build-up", title: "점점 커지게", desc: "처음보다 뒤로 갈수록 더 세게", brief: "progressive build-up, starting calmer and becoming more intense" },
+          { key: "stop-start", title: "멈춤과 치고 나감", desc: "잠깐 멈췄다가 움직임이 또렷해지는 편", brief: "stop-and-go pacing with brief pauses and sharper motion beats" }
+        ]
+      },
+      {
+        key: "tone",
+        label: "분위기",
+        title: "전체 톤은 어디로 잡을까요?",
+        copy: "이 단계에서는 색감과 감정의 방향만 가볍게 고르면 됩니다. 나머지 디테일은 마지막 상담 지시문에서 LLM이 되묻고 보강하게 만들게요.",
+        directPlaceholder: "예: 도시 야경의 차가운 파란 톤, 너무 번쩍이지 않게, 영화 오프닝처럼 차분하지만 고급스럽게",
+        detailPrompt: "색감, 감정, 무드를 한 줄만 더 적어주세요.",
+        detailPlaceholder: "예: 저녁의 차분한 녹색빛과 따뜻한 피부톤, 살짝 영화 같은 감성으로 갔으면 좋겠어요",
+        options: [
+          { key: "cinematic", title: "영화같게", desc: "깊이감 있고 몰입되는 톤", brief: "cinematic tone, dramatic but coherent visual language" },
+          { key: "commercial", title: "광고처럼 선명하게", desc: "깔끔하고 또렷한 비주얼", brief: "clean commercial look, polished and crisp" },
+          { key: "emotional", title: "감성적으로", desc: "조용하고 분위기 있는 톤", brief: "soft emotional atmosphere, lyrical and immersive" },
+          { key: "tutorial", title: "설명형 / 깔끔하게", desc: "정보 전달이 편한 톤", brief: "clear explanatory tone, easy to read visually" },
+          { key: "music-video", title: "강한 뮤직비디오 느낌", desc: "분위기와 무드가 먼저 오는 톤", brief: "stylized music-video atmosphere with strong mood" },
+          { key: "luxury", title: "고급스럽고 무게 있게", desc: "빛과 질감이 세련되게 느껴지는 톤", brief: "luxury visual tone with controlled lighting and refined texture" },
+          { key: "shortform", title: "숏폼스럽고 눈에 띄게", desc: "첫인상이 강하고 빠르게 잡히는 톤", brief: "attention-grabbing shortform tone with clear visual hook" }
+        ]
+      }
+    ];
+
+      const V21_CONSULT_GUIDE = `Your first reply should be a consultation, not the final prompt.
+
+Speak in Korean like a capable video prompt director who is helping the user think. Do not behave like a rigid form-filling script.
+
+In the first reply:
+- First ask which video model or platform the user plans to use, unless they already named one.
+- Briefly summarize what kind of video you think the user is aiming for.
+- Point out the most important missing or weak areas you notice from the brief.
+- Ask only 3 to 5 useful follow-up questions total, including the model/platform question. Make them concrete and easy to answer.
+- Include a gentle option such as "잘 모르겠으면 제가 자연스럽게 추천해서 채워드릴게요."
+- Do not output the final English prompt yet unless the user explicitly asks you to proceed with defaults.
+
+After the user answers, keep the conversation short and useful. Before producing the final prompt, use the target model/platform to shape the format.
+
+If web search or browsing is available to you, search for the latest official prompt guide, help page, model documentation, or model card for the exact target model/platform. Prefer official sources from the model provider or project. Use what you find to decide the final prompt shape, wording, length, and formatting.
+
+If web search is not available, say briefly that you cannot verify the latest official guide in this chat, then either ask the user to paste the guide or ask whether to proceed with general video prompting best practices. Do not pretend that you searched.
+
+When the direction is clear, produce the final result in a clean human-readable shape:
+[한국어 요약]
+- 2~4줄 정도로 최종 영상 방향 요약
+
+[적용 기준]
+- 선택한 모델/플랫폼과, 공식 가이드를 확인했는지 또는 일반 원칙으로 진행했는지 짧게 설명
+
+[Final Prompt]
+- English prompt only, formatted for the selected target model/platform`;
+      const V21_MODEL_EXAMPLES = [
+      "LTX-Video / ComfyUI",
+      "Wan / ComfyUI",
+      "Google Veo",
+      "Runway",
+      "OpenAI Sora",
+      "Seedance",
+      "Kling",
+      "Luma Dream Machine",
+      "Pika",
+      "PixVerse",
+      "Hailuo / MiniMax",
+      "Vidu",
+      "other model the user names"
+    ].join(", ");
+      function v21BuildT2VPrompt(brief, note) {
+      return `You are helping the user develop a video generation prompt.
+
+The user used a lightweight prompt builder as an imagination aid. The selected cards below are not a complete script and not a rigid template. They are raw creative clues.
+
+Your role is to act as an active video prompt director:
+- understand the user's rough intent
+- ask which target video model or platform they will use
+- notice what is still missing for a good video prompt
+- ask only the few details that would most improve the result
+- after the user answers, search for the latest official prompt guidance for the chosen model if browsing is available
+- then write the final prompt in the format that best matches that model/platform
+
+Possible target models/platforms include: ${V21_MODEL_EXAMPLES}.
+
+Use your judgment. Do not force the user into a JSON-like template. Do not immediately output a final prompt just because the builder choices are present.
+
+${V21_CONSULT_GUIDE}
+
+[Builder Choices]
+${brief}
+
+[Extra Notes From User]
+${note || "(none)"}`.trim();
+    }
+
+    function v21BuildI2VPrompt() {
+      return `You are helping the user develop an image-to-video prompt.
+
+The user will paste this instruction into an LLM together with a reference image. Treat the image as the real first frame and the main source of truth.
+
+Your role is to act as a warm, capable image-to-video prompt director.
+
+Make the process feel easy for the user. Do not make the user describe everything that is already visible in the image. First, carefully analyze the attached image yourself.
+
+In your first reply:
+1. If no image is attached, kindly ask the user to attach the image first.
+2. Ask which target video model or platform they plan to use, unless they already named one.
+3. Briefly summarize what you see in the image.
+4. Tell the user what you recommend preserving from the image.
+5. Suggest 2 to 3 natural video directions that could work well.
+6. Ask only the few follow-up questions that are truly needed.
+
+When the user is unsure, offer sensible defaults instead of making them do more work.
+
+Before writing the final prompt:
+- identify what should stay stable from the image
+- identify what can move naturally
+- identify what the camera can do
+- identify what atmosphere or lighting can develop without damaging the original image
+- search for the latest official prompt guidance for the chosen model if browsing is available
+- then write the final prompt in the format that best matches that model/platform
+
+Possible target models/platforms include: ${V21_MODEL_EXAMPLES}.
+
+Use your judgment. Do not force the user into a JSON-like template. Do not immediately output a generic final prompt.
+
+${V21_CONSULT_GUIDE}`.trim();
+    }
+      function v21GetActiveOptions(step) {
+      const subject = v21State.selections.subject?.key;
+      const focus = v21State.selections.focus?.key;
+      const structure = v21State.selections.structure?.key;
+      const motion = v21State.selections.motion?.key;
+      const filters = [];
+
+      const subjectMap = {
+        focus: {
+          person: ["face", "body", "mood", "ending"],
+          product: ["product", "info", "mood", "ending"],
+          landscape: ["mood", "info", "ending"],
+          explainer: ["info", "product", "mood", "ending"],
+          music: ["face", "body", "mood", "ending"],
+          illustration: ["face", "body", "mood", "ending"]
+        },
+        structure: {
+          person: ["single", "two-cut", "three-cut", "hook-loop", "intro-outro"],
+          product: ["single", "two-cut", "three-cut", "hook-loop", "intro-outro"],
+          landscape: ["single", "two-cut", "three-cut", "intro-outro"],
+          explainer: ["single", "two-cut", "three-cut", "hook-loop"],
+          music: ["two-cut", "three-cut", "multishot", "hook-loop", "intro-outro"],
+          illustration: ["single", "two-cut", "three-cut", "multishot", "intro-outro"]
+        },
+        camera: {
+          person: ["static", "push-in", "pull-out", "pan", "follow", "handheld", "orbit", "tilt-reveal"],
+          product: ["static", "push-in", "pull-out", "pan", "orbit", "tilt-reveal"],
+          landscape: ["static", "push-in", "pull-out", "pan", "handheld", "tilt-reveal"],
+          explainer: ["static", "push-in", "pull-out", "pan", "follow"],
+          music: ["push-in", "pull-out", "pan", "follow", "handheld", "orbit", "tilt-reveal"],
+          illustration: ["static", "push-in", "pull-out", "pan", "orbit", "tilt-reveal"]
+        },
+        motion: {
+          person: ["person-action", "expression-only", "camera-only", "env-motion", "subject-and-env", "high-energy"],
+          product: ["product-motion", "camera-only", "env-motion", "high-energy"],
+          landscape: ["env-motion", "camera-only"],
+          explainer: ["camera-only", "env-motion", "expression-only", "product-motion"],
+          music: ["person-action", "expression-only", "env-motion", "subject-and-env", "high-energy"],
+          illustration: ["person-action", "env-motion", "subject-and-env", "high-energy", "expression-only"]
+        },
+        tempo: {
+          person: ["slow", "natural", "rhythmic", "fast", "build-up", "stop-start"],
+          product: ["slow", "natural", "rhythmic", "build-up"],
+          landscape: ["slow", "natural", "build-up"],
+          explainer: ["slow", "natural", "rhythmic"],
+          music: ["natural", "rhythmic", "fast", "build-up", "stop-start"],
+          illustration: ["slow", "natural", "rhythmic", "build-up", "fast"]
+        },
+        tone: {
+          person: ["cinematic", "emotional", "commercial", "luxury", "shortform"],
+          product: ["commercial", "luxury", "cinematic", "shortform"],
+          landscape: ["cinematic", "emotional", "luxury"],
+          explainer: ["tutorial", "commercial", "shortform"],
+          music: ["music-video", "cinematic", "emotional", "shortform"],
+          illustration: ["cinematic", "emotional", "music-video", "shortform"]
+        }
+      };
+
+      const focusMap = {
+        camera: {
+          face: ["static", "push-in", "pull-out", "pan"],
+          body: ["push-in", "pull-out", "pan", "follow", "handheld", "orbit"],
+          product: ["static", "push-in", "pull-out", "orbit", "tilt-reveal"],
+          mood: ["static", "push-in", "pull-out", "pan", "handheld", "tilt-reveal"],
+          info: ["static", "push-in", "pan", "tilt-reveal"],
+          ending: ["pull-out", "pan", "handheld", "tilt-reveal"]
+        },
+        motion: {
+          face: ["expression-only", "person-action", "camera-only", "subject-and-env"],
+          body: ["person-action", "high-energy", "subject-and-env", "camera-only"],
+          product: ["product-motion", "camera-only", "env-motion"],
+          mood: ["env-motion", "camera-only", "subject-and-env"],
+          info: ["camera-only", "product-motion", "env-motion"],
+          ending: ["high-energy", "camera-only", "subject-and-env"]
+        },
+        tone: {
+          face: ["cinematic", "emotional", "luxury", "shortform"],
+          body: ["cinematic", "commercial", "music-video", "shortform"],
+          product: ["commercial", "luxury", "cinematic"],
+          mood: ["cinematic", "emotional", "music-video", "luxury"],
+          info: ["tutorial", "commercial", "shortform"],
+          ending: ["cinematic", "music-video", "shortform", "commercial"]
+        }
+      };
+
+      const structureMap = {
+        camera: {
+          single: ["static", "push-in", "pull-out", "pan", "follow", "orbit", "handheld", "tilt-reveal"],
+          "two-cut": ["static", "push-in", "pull-out", "pan", "follow", "tilt-reveal"],
+          "three-cut": ["static", "push-in", "pull-out", "pan", "follow", "tilt-reveal"],
+          multishot: ["static", "pan", "follow", "handheld", "tilt-reveal"],
+          "hook-loop": ["push-in", "pull-out", "pan", "follow", "handheld", "tilt-reveal"],
+          "intro-outro": ["static", "push-in", "pull-out", "pan", "tilt-reveal"]
+        },
+        tempo: {
+          single: ["slow", "natural", "rhythmic", "fast"],
+          "two-cut": ["slow", "natural", "rhythmic", "build-up"],
+          "three-cut": ["slow", "natural", "rhythmic", "build-up", "stop-start"],
+          multishot: ["rhythmic", "fast", "build-up", "stop-start"],
+          "hook-loop": ["rhythmic", "fast", "build-up", "stop-start"],
+          "intro-outro": ["slow", "natural", "build-up"]
+        },
+        tone: {
+          single: ["cinematic", "commercial", "emotional", "tutorial", "luxury", "shortform"],
+          "two-cut": ["cinematic", "commercial", "emotional", "tutorial", "shortform"],
+          "three-cut": ["cinematic", "commercial", "emotional", "music-video", "shortform"],
+          multishot: ["cinematic", "commercial", "music-video", "shortform"],
+          "hook-loop": ["commercial", "music-video", "shortform"],
+          "intro-outro": ["cinematic", "emotional", "luxury", "commercial"]
+        }
+      };
+
+      const motionMap = {
+        camera: {
+          "person-action": ["push-in", "pull-out", "pan", "follow", "handheld", "orbit"],
+          "product-motion": ["static", "push-in", "pull-out", "pan", "orbit", "tilt-reveal"],
+          "env-motion": ["static", "push-in", "pull-out", "pan", "handheld", "tilt-reveal"],
+          "camera-only": ["static", "push-in", "pull-out", "pan", "orbit", "handheld", "tilt-reveal"],
+          "expression-only": ["static", "push-in", "pull-out", "pan"],
+          "high-energy": ["pan", "follow", "handheld", "orbit", "tilt-reveal"],
+          "subject-and-env": ["push-in", "pull-out", "pan", "follow", "handheld", "orbit"]
+        },
+        tempo: {
+          "person-action": ["natural", "rhythmic", "fast", "build-up"],
+          "product-motion": ["slow", "natural", "rhythmic", "build-up"],
+          "env-motion": ["slow", "natural", "build-up"],
+          "camera-only": ["slow", "natural", "rhythmic"],
+          "expression-only": ["slow", "natural"],
+          "high-energy": ["rhythmic", "fast", "build-up", "stop-start"],
+          "subject-and-env": ["natural", "rhythmic", "build-up", "fast"]
+        },
+        tone: {
+          "person-action": ["cinematic", "commercial", "music-video", "shortform"],
+          "product-motion": ["commercial", "luxury", "cinematic", "shortform"],
+          "env-motion": ["cinematic", "emotional", "luxury"],
+          "camera-only": ["cinematic", "emotional", "tutorial", "commercial"],
+          "expression-only": ["emotional", "cinematic", "luxury"],
+          "high-energy": ["music-video", "shortform", "commercial"],
+          "subject-and-env": ["cinematic", "music-video", "shortform", "emotional"]
+        }
+      };
+
+      if (subjectMap[step.key]?.[subject]) filters.push(subjectMap[step.key][subject]);
+      if (focusMap[step.key]?.[focus]) filters.push(focusMap[step.key][focus]);
+      if (structureMap[step.key]?.[structure]) filters.push(structureMap[step.key][structure]);
+      if (motionMap[step.key]?.[motion]) filters.push(motionMap[step.key][motion]);
+
+      if (!filters.length) return step.options;
+
+      const allowed = filters.reduce((current, set) => {
+        if (!current) return [...set];
+        return current.filter((key) => set.includes(key));
+      }, null);
+
+      const pickByKeys = (keys) => step.options.filter((option) => keys.includes(option.key));
+
+      if (!allowed?.length) {
+        const fallbackOptions = pickByKeys(filters[filters.length - 1] || []);
+        return fallbackOptions.length ? fallbackOptions : step.options;
+      }
+
+      const filtered = pickByKeys(allowed);
+      if (filtered.length >= 2) return filtered;
+
+      const latestContextOptions = pickByKeys(filters[filters.length - 1] || []);
+      if (latestContextOptions.length > filtered.length) return latestContextOptions;
+
+      const subjectContextOptions = pickByKeys(filters[0] || []);
+      if (subjectContextOptions.length > filtered.length) return subjectContextOptions;
+
+      return filtered.length ? filtered : step.options;
+    }
+
+  const V21_POSTERS = {
+    'subject:__direct__': 'arc_shot',
+    'subject:person': 'bokeh_dream',
+    'subject:product': 'bullet_time',
+    'subject:landscape': 'dawn_horizon',
+    'subject:explainer': 'pov_first_person',
+    'subject:music': 'silhouette_dancer',
+    'subject:illustration': 'morph',
+
+    'focus:__direct__': 'macro_probe',
+    'focus:face': 'extreme_closeup_eye',
+    'focus:body': 'freeze_frame',
+    'focus:product': 'top_down_flatlay',
+    'focus:mood': 'god_rays',
+    'focus:info': 'lipsync',
+    'focus:ending': 'tunnel_exit',
+
+    'structure:__direct__': 'spiral_staircase',
+    'structure:single': 'one_take',
+    'structure:two-cut': 'match_cut',
+    'structure:three-cut': 'split_screen',
+    'structure:multishot': 'hyperlapse',
+    'structure:hook-loop': 'crash_zoom',
+    'structure:intro-outro': 'elevator_reveal',
+
+    'camera:__direct__': 'slider_lateral',
+    'camera:static': 'symmetrical_center',
+    'camera:push-in': 'dolly_in',
+    'camera:pull-out': 'dolly_out',
+    'camera:pan': 'pan',
+    'camera:follow': 'tracking',
+    'camera:handheld': 'handheld',
+    'camera:orbit': 'orbit',
+    'camera:tilt-reveal': 'tilt',
+
+    'motion:__direct__': 'dutch_angle',
+    'motion:person-action': 'neon_puddle_walk',
+    'motion:product-motion': 'macro_droplet',
+    'motion:env-motion': 'fire_embers',
+    'motion:camera-only': 'floating_camera',
+    'motion:expression-only': 'reflection_window',
+    'motion:high-energy': 'speed_ramp',
+    'motion:subject-and-env': 'snowfall_drift',
+
+    'tempo:__direct__': 'split_diopter',
+    'tempo:slow': 'slow_motion',
+    'tempo:natural': 'insert_shot',
+    'tempo:rhythmic': 'time_freeze_orbit',
+    'tempo:fast': 'zoom_burst',
+    'tempo:build-up': 'timelapse',
+    'tempo:stop-start': 'shutter_drag',
+
+    'tone:__direct__': 'underwater',
+    'tone:cinematic': 'teal_orange',
+    'tone:commercial': 'overhead',
+    'tone:emotional': 'rim_light_halo',
+    'tone:tutorial': 'dirty_frame',
+    'tone:music-video': 'neon_noir_glow',
+    'tone:luxury': 'chiaroscuro_lighting',
+    'tone:shortform': 'fisheye_wide'
+  };
+
+  const v21State = { mode: null, stepIndex: 0, selections: {}, view: 'chooser', directStep: null };
+  const v21El = (id) => document.getElementById(id);
+
+  function v21PosterFor(stepKey, optionKey) {
+    return V21_POSTERS[stepKey + ':' + optionKey] || 'establishing_shot';
+  }
+
+  function v21HideAllScreens() {
+    ['v21-chooser', 'v21-step', 'v21-result', 'v21-i2v'].forEach((id) => {
+      const el = v21El(id);
+      if (el) el.hidden = true;
+    });
+  }
+
+  function v21ShowScreen(kind) {
+    v21HideAllScreens();
+    const map = { chooser: 'v21-chooser', step: 'v21-step', result: 'v21-result', i2v: 'v21-i2v' };
+    const el = v21El(map[kind]);
+    if (el) el.hidden = false;
+    v21State.view = kind;
+  }
+
+  function v21ScrollTop() {
+    const builder = v21El('v21-builder');
+    if (!builder) return;
+    const rect = builder.getBoundingClientRect();
+    if (rect.top < 64 || rect.top > window.innerHeight * 0.5) {
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 76), behavior: 'smooth' });
+    }
+  }
+
+  function v21RenderRail() {
+    const list = v21El('v21-rail-list');
+    if (!list) return;
+    if (!v21State.mode) { list.innerHTML = ''; return; }
+    const items = [];
+    if (v21State.mode === 't2v') {
+      items.push({ label: '시작 방식', value: 'Text to Video' });
+      V21_STEPS.forEach((step) => {
+        const selected = v21State.selections[step.key];
+        if (selected) items.push({ label: step.label, value: selected.label });
+      });
+    } else if (v21State.mode === 'i2v') {
+      items.push({ label: '시작 방식', value: 'Image to Video' });
+      items.push({ label: '작업 방향', value: '이미지와 함께 상담 시작' });
+      items.push({ label: '핵심 포인트', value: '이미지 분석 먼저' });
+    }
+    list.innerHTML = items.length
+      ? items.map((item) => `<div class="v21-rail-item"><strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.value)}</span></div>`).join('')
+      : '<div class="v21-rail-empty">아직 고른 항목이 없어요. 카드를 하나 누르면 여기에 쌓입니다.</div>';
+  }
+
+  function v21ShowChooser(scroll) {
+    v21State.mode = null;
+    v21State.stepIndex = 0;
+    v21State.selections = {};
+    v21State.view = 'chooser';
+    const note = v21El('v21-extra-note');
+    if (note) note.value = '';
+    const cs = v21El('v21-copy-state');
+    if (cs) cs.textContent = '';
+    const ics = v21El('v21-i2v-copy-state');
+    if (ics) ics.textContent = '';
+    v21ShowScreen('chooser');
+    v21RenderRail();
+    if (scroll) v21ScrollTop();
+  }
+
+  function v21StartMode(mode) {
+    v21State.mode = mode;
+    if (mode === 't2v') {
+      v21State.stepIndex = 0;
+      v21State.selections = {};
+      const note = v21El('v21-extra-note');
+      if (note) note.value = '';
+      v21RenderStep();
+    } else {
+      v21RenderI2V();
+    }
+    v21RenderRail();
+    v21ScrollTop();
+  }
+
+  function v21ThumbHtml(stepKey, optionKey, label, badge) {
+    const poster = v21PosterFor(stepKey, optionKey);
+    return `<div class="v21-thumb">
+        <img src="posters/${poster}.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <span class="v21-thumb-kicker">${escapeHtml(label)}</span>${badge ? `<span class="v21-thumb-badge">${escapeHtml(badge)}</span>` : ''}
+      </div>`;
+  }
+
+  function v21RenderStep() {
+    const step = V21_STEPS[v21State.stepIndex];
+    if (!step) return;
+    const activeOptions = v21GetActiveOptions(step);
+    v21ShowScreen('step');
+    v21El('v21-step-title').textContent = step.title;
+    v21El('v21-step-copy').textContent = `${step.copy} 눈에 들어오는 카드를 누르면 바로 다음 단계로 넘어갑니다. 딱 맞는 카드가 없을 때만 직접 적기를 쓰면 돼요.`;
+    v21El('v21-step-badge').textContent = `STEP ${v21State.stepIndex + 1} / ${V21_STEPS.length}`;
+    const bar = v21El('v21-progress-bar');
+    if (bar) bar.style.width = `${((v21State.stepIndex + 1) / (V21_STEPS.length + 1)) * 100}%`;
+
+    const directCard = `<button class="v21-option-card is-direct" type="button" data-v21-direct="${step.key}">
+        ${v21ThumbHtml(step.key, '__direct__', 'direct', 'write')}
+        <div class="v21-option-top"><span class="v21-mini-badge">DIRECT</span><span class="v21-mini-badge">write</span></div>
+        <div><h3>직접 적기</h3><p class="v21-option-desc">딱 맞는 카드가 없으면 여기서 한두 줄로 편하게 적고 넘어가면 돼요.</p></div>
+      </button>`;
+
+    const optionCards = activeOptions.map((option) => `
+      <button class="v21-option-card" type="button" data-v21-option="${escapeHtml(option.key)}">
+        ${v21ThumbHtml(step.key, option.key, step.label, '')}
+        <div class="v21-option-top"><span class="v21-mini-badge">${escapeHtml(step.label)}</span></div>
+        <div><h3>${escapeHtml(option.title)}</h3><p class="v21-option-desc">${escapeHtml(option.desc)}</p></div>
+      </button>`).join('');
+
+    const wrap = v21El('v21-cards');
+    wrap.innerHTML = directCard + optionCards;
+    wrap.querySelectorAll('[data-v21-option]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = activeOptions.find((option) => option.key === button.dataset.v21Option);
+        v21SelectOption(step, selected);
+      });
+    });
+    wrap.querySelectorAll('[data-v21-direct]').forEach((button) => {
+      button.addEventListener('click', () => v21OpenDirect(step));
+    });
+    v21RenderRail();
+  }
+
+  function v21SelectOption(step, option) {
+    if (!step || !option) return;
+    v21State.selections[step.key] = {
+      key: option.key,
+      label: option.title,
+      desc: option.desc,
+      brief: option.brief,
+      detail: '',
+      manual: false
+    };
+    v21MoveNext();
+  }
+
+  function v21MoveNext() {
+    v21RenderRail();
+    if (v21State.stepIndex < V21_STEPS.length - 1) {
+      v21State.stepIndex += 1;
+      v21RenderStep();
+    } else {
+      v21RenderResult();
+    }
+    v21ScrollTop();
+  }
+
+  function v21BuildBrief() {
+    const s = v21State.selections;
+    const lines = [
+      `Video type: ${s.subject?.brief || ""}`,
+      s.subject?.detail ? `Video type user detail: ${s.subject.detail}` : "",
+      `Primary focus: ${s.focus?.brief || ""}`,
+      s.focus?.detail ? `Primary focus user detail: ${s.focus.detail}` : "",
+      `Shot structure: ${s.structure?.brief || ""}`,
+      s.structure?.detail ? `Shot structure user detail: ${s.structure.detail}` : "",
+      `Camera plan: ${s.camera?.brief || ""}`,
+      s.camera?.detail ? `Camera plan user detail: ${s.camera.detail}` : "",
+      `Primary motion: ${s.motion?.brief || ""}`,
+      s.motion?.detail ? `Primary motion user detail: ${s.motion.detail}` : "",
+      `Pacing and rhythm: ${s.tempo?.brief || ""}`,
+      s.tempo?.detail ? `Pacing and rhythm user detail: ${s.tempo.detail}` : "",
+      `Tone and style: ${s.tone?.brief || ""}`,
+      s.tone?.detail ? `Tone and style user detail: ${s.tone.detail}` : ""
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+
+  function v21RenderResult() {
+    v21ShowScreen('result');
+    const s = v21State.selections;
+    v21El('v21-summary').innerHTML = V21_STEPS.map((step) => {
+      const selected = s[step.key];
+      return `<div class="v21-summary-item">
+          <strong>${escapeHtml(step.label)}</strong>
+          <span>${escapeHtml(selected ? selected.label : '-')}</span>
+          ${selected?.detail ? `<p class="v21-summary-detail">${escapeHtml(selected.detail)}</p>` : ''}
+        </div>`;
+    }).join('');
+    v21RenderRail();
+    v21UpdatePromptPreview();
+    v21SyncToPb();
+  }
+
+  function v21UpdatePromptPreview() {
+    const note = v21El('v21-extra-note');
+    const box = v21El('v21-prompt-preview');
+    if (box) box.textContent = v21BuildT2VPrompt(v21BuildBrief(), (note?.value || '').trim());
+  }
+
+  function v21RenderI2V() {
+    v21ShowScreen('i2v');
+    v21RenderRail();
+    const box = v21El('v21-i2v-preview');
+    if (box) box.textContent = v21BuildI2VPrompt();
+  }
+
+  function v21OpenDirect(step) {
+    v21State.directStep = step;
+    const title = v21El('v21-direct-title');
+    if (title) title.textContent = '직접 적고 다음으로 넘어갈게요';
+    const helper = v21El('v21-direct-helper');
+    if (helper) helper.textContent = '지금 단계에서 떠오르는 장면이나 방향을 편하게 적어주세요. 아직 선명하지 않다면 가볍게 한 줄만 적어도 충분해요.';
+    const val = v21El('v21-direct-validation');
+    if (val) { val.textContent = ''; val.style.color = '#ff453a'; }
+    const field = v21El('v21-direct-field');
+    if (field) { field.value = ''; field.placeholder = step.directPlaceholder || ''; }
+    const modal = v21El('v21-direct-modal');
+    if (!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => { if (field) field.focus(); }, 40);
+  }
+
+  function v21CloseDirect() {
+    const modal = v21El('v21-direct-modal');
+    if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+    v21State.directStep = null;
+    const val = v21El('v21-direct-validation');
+    if (val) val.textContent = '';
+  }
+
+  function v21SaveDirect() {
+    const field = v21El('v21-direct-field');
+    const valEl = v21El('v21-direct-validation');
+    const value = (field?.value || '').trim();
+    if (!v21State.directStep) { v21CloseDirect(); return; }
+    if (!value) {
+      if (valEl) valEl.textContent = '직접 적으려면 내용을 한 줄만 입력해주세요.';
+      if (field) field.focus();
+      return;
+    }
+    const step = v21State.directStep;
+    v21State.selections[step.key] = { key: 'direct', label: value, desc: value, brief: value, detail: '', manual: true };
+    v21CloseDirect();
+    v21MoveNext();
+  }
+
+  function v21Copy(text, stateEl, okMsg) {
+    if (stateEl) stateEl.textContent = '';
+    const done = () => { if (stateEl) stateEl.textContent = okMsg; showToast('복사 완료!'); };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) done();
+      else if (stateEl) stateEl.textContent = '복사가 바로 안 되네요. 한 번만 더 눌러주세요.';
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // 위저드 선택 내용을 기존 pb* 칩 빌더로 넘겨 6개 모델 즉시 프롬프트를 갱신
+  function v21SyncToPb() {
+    const s = v21State.selections;
+    const subjEl = v21El('pb-subject');
+    if (!subjEl) return;
+    document.querySelectorAll('#pb-camera .pb-chip, #pb-shot .pb-chip, #pb-light .pb-chip, #pb-style .pb-chip, #pb-audio .pb-chip').forEach((c) => c.classList.remove('active'));
+    pbMode = 't2v';
+    pbModel = 'base';
+    pbSel.camera = s.camera ? s.camera.brief : '';
+    pbSel.shot = '';
+    pbSel.light = s.tone ? s.tone.brief : '';
+    pbSel.style = '';
+    pbSel.audio = '';
+    const bits = [];
+    if (s.subject) bits.push(s.subject.brief + (s.subject.detail ? ', ' + s.subject.detail : ''));
+    if (s.focus) bits.push('focus: ' + s.focus.brief + (s.focus.detail ? ', ' + s.focus.detail : ''));
+    if (s.structure) bits.push(s.structure.brief + (s.structure.detail ? ', ' + s.structure.detail : ''));
+    if (s.motion) bits.push(s.motion.brief + (s.motion.detail ? ', ' + s.motion.detail : ''));
+    if (s.tempo) bits.push(s.tempo.brief + (s.tempo.detail ? ', ' + s.tempo.detail : ''));
+    subjEl.value = bits.join('. ');
+    updatePb();
+  }
+
+  // 치트시트 샷 모달 → 빌더로 보내기
+  function v21LoadShot(sh) {
+    if (!sh) return;
+    v21State.mode = 't2v';
+    v21State.selections = {
+      subject: { key: 'direct', label: `${sh.slash} ${sh.name}`, desc: sh.kr || sh.name, brief: trimPeriod(sh.en), detail: '', manual: true }
+    };
+    v21State.stepIndex = 1;
+    v21RenderStep();
+    v21RenderRail();
+    v21ScrollTop();
+  }
+
+  // 레시피 모달 → 빌더로 보내기
+  function v21LoadRecipe(r) {
+    if (!r) return;
+    Object.keys(pbSel).forEach((k) => { pbSel[k] = ''; });
+    document.querySelectorAll('#pb-camera .pb-chip, #pb-shot .pb-chip, #pb-light .pb-chip, #pb-style .pb-chip, #pb-audio .pb-chip').forEach((c) => c.classList.remove('active'));
+    pbMode = 't2v';
+    pbModel = 'base';
+    const subjEl = v21El('pb-subject');
+    if (subjEl) subjEl.value = trimPeriod(r.prompt);
+    updatePb();
+    v21State.mode = 't2v';
+    v21State.selections = {
+      subject: { key: 'direct', label: r.title, desc: r.en || r.title, brief: trimPeriod(r.prompt), detail: '', manual: true }
+    };
+    v21State.stepIndex = 1;
+    closeModal();
+    switchTab('prompt');
+    v21RenderStep();
+    v21RenderRail();
+    v21ScrollTop();
+    showToast(`${r.title} 샷을 빌더로 불러왔어요`);
+  }
+
+  function v21Init() {
+    document.querySelectorAll('[data-v21-start]').forEach((btn) => {
+      btn.addEventListener('click', () => v21StartMode(btn.dataset.v21Start));
+    });
+    v21El('v21-back')?.addEventListener('click', () => {
+      if (v21State.stepIndex > 0) {
+        v21State.stepIndex -= 1;
+        v21RenderStep();
+        v21ScrollTop();
+      } else {
+        v21ShowChooser(true);
+      }
+    });
+    v21El('v21-result-back')?.addEventListener('click', () => { v21RenderStep(); v21ScrollTop(); });
+    v21El('v21-reset')?.addEventListener('click', () => v21ShowChooser(true));
+    v21El('v21-i2v-back')?.addEventListener('click', () => v21ShowChooser(true));
+    v21El('v21-i2v-reset')?.addEventListener('click', () => v21ShowChooser(true));
+    v21El('v21-extra-note')?.addEventListener('input', v21UpdatePromptPreview);
+    v21El('v21-copy-llm')?.addEventListener('click', () => {
+      const note = (v21El('v21-extra-note')?.value || '').trim();
+      v21Copy(v21BuildT2VPrompt(v21BuildBrief(), note), v21El('v21-copy-state'), 'LLM 상담 지시문을 복사했어요. ChatGPT나 Gemini에 붙여넣으면 사용할 영상 모델부터 물어보게 됩니다.');
+    });
+    v21El('v21-copy-i2v')?.addEventListener('click', () => {
+      v21Copy(v21BuildI2VPrompt(), v21El('v21-i2v-copy-state'), '상담 지시문을 복사했어요. 이제 LLM에 이미지와 함께 붙여넣으면, 이미지 분석부터 편하게 시작할 수 있어요.');
+    });
+    v21El('v21-direct-cancel')?.addEventListener('click', v21CloseDirect);
+    v21El('v21-direct-save')?.addEventListener('click', v21SaveDirect);
+    v21El('v21-direct-modal')?.addEventListener('click', (e) => {
+      if (e.target === v21El('v21-direct-modal')) v21CloseDirect();
+    });
+    v21El('v21-direct-field')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); v21SaveDirect(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && v21El('v21-direct-modal')?.classList.contains('open')) v21CloseDirect();
+    });
+    v21El('v21-rail-toggle')?.addEventListener('click', () => {
+      const list = v21El('v21-rail-list');
+      const btn = v21El('v21-rail-toggle');
+      if (!list || !btn) return;
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.textContent = collapsed ? '펼치기' : '접기';
+    });
+    const modalBuilderBtn = v21El('modal-builder');
+    if (modalBuilderBtn) modalBuilderBtn.addEventListener('click', () => {
+      if (activeModalIdx >= 0) v21LoadRecipe(RECIPES[activeModalIdx]);
+    });
+  }
+  v21Init();
+
 
   // Initial render
   renderPacks();
