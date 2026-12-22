@@ -2410,18 +2410,30 @@ button, input, select { font-family: inherit; }
 .cs-series-pill { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--text-sub); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .15s; }
 .cs-pill-emoji { font-size: 15px; line-height: 1; }
 .cs-pill-count { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; color: var(--text-mute); }
+.cs-pill-vid { display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700; letter-spacing: .01em; color: var(--amber-bright); background: var(--amber-soft); border: 1px solid rgba(245,158,11,.28); border-radius: 4px; padding: 1px 4px; line-height: 1.2; opacity: .9; }
+.cs-pill-vid::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--amber-bright); }
 .cs-series-pill:hover { border-color: var(--line-strong); color: var(--text); transform: translateY(-1px); }
 .cs-series-pill.active { background: linear-gradient(135deg, #f59e0b, #f97316); border-color: transparent; color: #08090c; font-weight: 800; box-shadow: 0 8px 22px rgba(245,158,11,.22); }
 .cs-series-pill.active .cs-pill-count { color: rgba(8,9,12,.62); }
+.cs-series-pill.active .cs-pill-vid { color: #08090c; background: rgba(8,9,12,.14); border-color: rgba(8,9,12,.22); }
+.cs-series-pill.active .cs-pill-vid::before { background: #08090c; }
 .cs-board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 9px; }
 .cs-board-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cs-board-en { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .08em; color: var(--text-mute); white-space: nowrap; }
 .cs-board-name { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cs-board-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--amber-bright); border: 1px solid rgba(245,158,11,.35); background: var(--amber-soft); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+.cs-board-vcount { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: var(--amber-bright); white-space: nowrap; }
+.cs-board-vcount::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--amber-bright); box-shadow: 0 0 6px rgba(245,158,11,.8); }
+.cs-board-vcount:empty { display: none; }
 .cs-board-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cs-copy-all { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--amber); background: var(--amber); color: #08090c; font-size: 12px; font-weight: 800; cursor: pointer; transition: filter .15s; white-space: nowrap; }
 .cs-copy-all:hover { filter: brightness(1.08); }
 .cs-copy-all svg { width: 13px; height: 13px; }
+.cs-filter-bar { display: inline-flex; align-items: center; gap: 3px; padding: 2px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--line); }
+.cs-filter-pill { display: inline-flex; align-items: center; gap: 3px; height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--text-sub); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all .14s; }
+.cs-filter-pill:hover { color: var(--text); }
+.cs-filter-pill.active { background: linear-gradient(135deg, #f59e0b, #f97316); border-color: transparent; color: #08090c; box-shadow: 0 4px 12px rgba(245,158,11,.22); }
+.cs-filter-pill .cs-fp-cnt { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; opacity: .72; }
 .cs-hint { font-size: 10.5px; color: var(--text-mute); white-space: nowrap; }
 .cs-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 1100px) { .cs-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -2430,7 +2442,10 @@ button, input, select { font-family: inherit; }
 .cs-tile:hover, .cs-tile:focus-visible { transform: translateY(-2px); border-color: rgba(245,158,11,.55); background: var(--surface-hover); box-shadow: 0 14px 30px rgba(0,0,0,.38); outline: none; }
 .cs-thumb { position: relative; aspect-ratio: 16/9; background: #06070a; overflow: hidden; }
 .cs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-.cs-tile:hover .cs-thumb img { transform: scale(1.035); }
+.cs-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #06070a; pointer-events: none; transition: transform .35s ease; }
+.cs-tile:hover .cs-thumb img, .cs-tile:hover .cs-thumb video { transform: scale(1.035); }
+.cs-vbadge { position: absolute; top: 6px; left: 30px; display: inline-flex; align-items: center; gap: 4px; padding: 1.5px 5px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 700; line-height: 1.35; letter-spacing: .04em; color: var(--amber-bright); background: rgba(8,9,12,.78); border: 1px solid rgba(245,158,11,.45); backdrop-filter: blur(6px); pointer-events: none; }
+.cs-vbadge::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 6px rgba(245,158,11,.85); }
 .cs-thumb-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.34) 0%, transparent 34%, transparent 72%, rgba(0,0,0,.28) 100%); pointer-events: none; }
 .cs-num { position: absolute; top: 6px; left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: .04em; color: #f8fafc; background: rgba(8,9,12,.72); border: 1px solid rgba(255,255,255,.16); border-radius: 5px; padding: 1.5px 5px; backdrop-filter: blur(6px); }
 .cs-copy-ico { position: absolute; top: 5px; right: 5px; width: 26px; height: 26px; border-radius: 7px; border: 1px solid rgba(255,255,255,.18); background: rgba(8,9,12,.72); color: #e2e8f0; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(6px); transition: all .14s; }
@@ -2450,7 +2465,14 @@ button, input, select { font-family: inherit; }
   .cs-board-bar { margin-bottom: 7px; }
   .cs-board-en { display: none; }
   .cs-hint { display: none; }
-  .cs-copy-all { height: 31px; font-size: 11px; padding: 0 10px; }
+  .cs-copy-all { height: 30px; font-size: 10.5px; padding: 0 9px; gap: 5px; }
+  .cs-board-bar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .cs-board-actions { justify-content: space-between; flex-wrap: wrap; gap: 5px 6px; }
+  .cs-filter-pill { height: 26px; padding: 0 8px; font-size: 10px; }
+  .cs-filter-pill .cs-fp-cnt { font-size: 8.5px; }
+  .cs-vbadge { top: 5px; left: 27px; font-size: 7px; padding: 1px 4px; gap: 3px; }
+  .cs-pill-vid { font-size: 8px; padding: 0 3px; }
+  .cs-board-vcount { font-size: 9.5px; }
   .cs-tile-body { flex-direction: column; align-items: flex-start; gap: 3px; padding: 5px 7px 6px; }
   .cs-slash { font-size: 9.5px; padding: 1px 4px; }
   .cs-kr { width: 100%; font-size: 10.5px; }
@@ -2479,8 +2501,10 @@ button, input, select { font-family: inherit; }
 .cs-modal-close { position: absolute; top: 10px; right: 10px; z-index: 5; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-strong); background: rgba(8,9,12,.8); color: var(--text); font-size: 17px; cursor: pointer; }
 .cs-modal-close:hover { border-color: var(--amber); color: var(--amber-bright); }
 .cs-modal-media { background: #050608; position: relative; display: flex; align-items: center; border-right: 1px solid var(--line); }
+.cs-modal-media-inner { width: 100%; min-width: 0; }
 .cs-modal-media img { width: 100%; height: 100%; object-fit: contain; display: block; max-height: 82vh; }
-@media (max-width: 820px) { .cs-modal-media { border-right: none; border-bottom: 1px solid var(--line); } .cs-modal-media img { max-height: 44vh; } }
+.cs-modal-media video { width: 100%; height: auto; max-height: 82vh; object-fit: contain; display: block; background: #000; }
+@media (max-width: 820px) { .cs-modal-media { border-right: none; border-bottom: 1px solid var(--line); } .cs-modal-media img { max-height: 44vh; } .cs-modal-media video { max-height: 44vh; } }
 .cs-modal-num { position: absolute; left: 10px; top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #fff; background: rgba(8,9,12,.75); border: 1px solid rgba(255,255,255,.16); border-radius: 6px; padding: 2px 7px; }
 .cs-modal-info { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .cs-modal-series { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .08em; color: var(--amber-bright); padding-right: 30px; }
@@ -2611,10 +2635,12 @@ button, input, select { font-family: inherit; }
       <div class="cs-board-meta">
         <span class="cs-board-en" id="cs-board-en"></span>
         <span class="cs-board-name" id="cs-board-name"></span>
-        <span class="cs-board-count">12 SHOTS · 16:9</span>
+        <span class="cs-board-vcount" id="cs-board-vcount"></span>
+        <span class="cs-board-count" id="cs-board-count">12 SHOTS · 16:9</span>
       </div>
       <div class="cs-board-actions">
         <span class="cs-hint">타일 클릭 → 모델별 변환 · 빌더로 이동</span>
+        <div class="cs-filter-bar" id="cs-filter-bar" role="group" aria-label="치트시트 필터"></div>
         <button class="cs-copy-all" id="cs-copy-all" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           전체 12컷 프롬프트 묶음 복사
@@ -2882,7 +2908,9 @@ button, input, select { font-family: inherit; }
   <div class="cs-modal" role="dialog" aria-modal="true" aria-labelledby="cs-modal-name">
     <button class="cs-modal-close" id="cs-modal-close" aria-label="닫기">×</button>
     <div class="cs-modal-media">
-      <img id="cs-modal-img" alt="">
+      <div class="cs-modal-media-inner" id="cs-modal-media-inner">
+        <img id="cs-modal-img" alt="">
+      </div>
       <span class="cs-modal-num" id="cs-modal-num">01 / 12</span>
     </div>
     <div class="cs-modal-info">
@@ -4084,6 +4112,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "jump",
+        "video": "series/rally/jump.mp4",
         "slash": "/Jump",
         "name": "공중 점프",
         "kr": "흙 언덕 공중 점프",
@@ -4180,6 +4209,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "fpv",
+        "video": "series/rally/fpv.mp4",
         "slash": "/FPV",
         "name": "FPV 추격",
         "kr": "바짝 뒤쫓는 FPV",
@@ -4244,6 +4274,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "drift_whippan",
+        "video": "series/rally/drift_whippan.mp4",
         "slash": "/DriftWhipPan",
         "name": "드리프트 휩팬",
         "kr": "드리프트 휩팬",
@@ -4297,6 +4328,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "pendulum_swing",
+        "video": "series/midcentury/pendulum_swing.mp4",
         "slash": "/PendulumSwing",
         "name": "진자 스윙",
         "kr": "아치를 휘두르는 스윙",
@@ -4313,6 +4345,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "orbit_360",
+        "video": "series/midcentury/orbit_360.mp4",
         "slash": "/360Orbit",
         "name": "360 오빗",
         "kr": "그녀 주위 한 바퀴",
@@ -4409,6 +4442,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "whip_pan",
+        "video": "series/midcentury/whip_pan.mp4",
         "slash": "/WhipPan",
         "name": "수평 휩팬",
         "kr": "시장 차양 휩팬",
@@ -4510,6 +4544,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "orbit_360",
+        "video": "series/luxury_ad/orbit_360.mp4",
         "slash": "/Orbit360",
         "name": "3/4 오빗",
         "kr": "골드 림라이트 회전",
@@ -4542,6 +4577,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "water_splash",
+        "video": "series/luxury_ad/water_splash.mp4",
         "slash": "/WaterSplash",
         "name": "워터 스플래시",
         "kr": "결정 물보라 슬로모션",
@@ -4622,6 +4658,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "mist_reveal",
+        "video": "series/luxury_ad/mist_reveal.mp4",
         "slash": "/MistReveal",
         "name": "미스트 리빌",
         "kr": "앰버 안개 속 등장",
@@ -4723,6 +4760,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "crash_zoom",
+        "video": "series/cyberpunk/crash_zoom.mp4",
         "slash": "/CrashZoom",
         "name": "크래시 줌",
         "kr": "바이저로 확 꽂는 급줌",
@@ -4739,6 +4777,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "bullet_time",
+        "video": "series/cyberpunk/bullet_time.mp4",
         "slash": "/BulletTime",
         "name": "불릿 타임",
         "kr": "빗방울 멈춘 공중 도약",
@@ -4835,6 +4874,7 @@ button, input, select { font-family: inherit; }
       },
       {
         "file": "snorricam",
+        "video": "series/cyberpunk/snorricam.mp4",
         "slash": "/Snorricam",
         "name": "스노리캠",
         "kr": "얼굴 고정 배경 폭주",
@@ -5346,6 +5386,12 @@ button, input, select { font-family: inherit; }
     curTab = tab;
     document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
+    // v16: cheat-sheet clips — re-observe when the tab becomes visible, pause when leaving.
+    if (tab === 'cheatsheet') {
+      if (typeof csObserveVideos === 'function') csObserveVideos();
+    } else {
+      document.querySelectorAll('#cs-board video').forEach(v => { try { v.pause(); } catch (e) {} });
+    }
     const activeBtn = document.querySelector(`.nav-tab[data-tab="${tab}"]`);
     if (activeBtn && navTabsEl && navTabsEl.scrollWidth > navTabsEl.clientWidth + 2) {
       activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -6569,6 +6615,10 @@ button, input, select { font-family: inherit; }
   let csShotIdx = -1;
   let csModel = 'base';
   let csRefOpen = false;
+  // v16: AI video clips in the cheat-sheet boards
+  let csVideoOnly = false;
+  let csVideoObserver = null;
+  let csModalMediaKey = '';
 
   function csSeries(id) { return SERIES.find(s => s.id === id) || SERIES[0]; }
   function csShotPrompt(series, shot, model) {
@@ -6605,11 +6655,64 @@ button, input, select { font-family: inherit; }
     });
     return lines.join('\n').trim();
   }
+  function csVideoCount(x) { return x.shots.filter(sh => sh.video).length; }
+  function csReleaseVideos() {
+    if (csVideoObserver) { csVideoObserver.disconnect(); csVideoObserver = null; }
+    const grid = document.getElementById('cs-board');
+    if (grid) grid.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+  }
+  // v16: same viewport auto-play pattern as the recipe grid (lazy data-src + IntersectionObserver),
+  // disconnect() + re-observe on series / filter switch. Works on desktop & mobile (no hover needed).
+  function csObserveVideos() {
+    if (csVideoObserver) { csVideoObserver.disconnect(); csVideoObserver = null; }
+    const grid = document.getElementById('cs-board');
+    if (!grid) return;
+    const vids = Array.from(grid.querySelectorAll('video.cs-video'));
+    if (!vids.length) return;
+    vids.forEach(v => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.loop = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+    });
+    const playCsVideo = (v) => {
+      v.muted = true;
+      v.playsInline = true;
+      if (v.dataset.src && !v.getAttribute('src')) {
+        v.src = v.dataset.src;
+        v.preload = 'metadata';
+      }
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    if ('IntersectionObserver' in window) {
+      csVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            playCsVideo(v);
+          } else {
+            try { v.pause(); } catch (e) {}
+          }
+        });
+      }, { rootMargin: '120px 0px', threshold: 0.15 });
+      vids.forEach(v => csVideoObserver.observe(v));
+    } else {
+      vids.forEach(playCsVideo);
+    }
+  }
   function renderCheatsheet() {
     const s = csSeries(csSeriesId);
+    const vcount = csVideoCount(s);
     const bar = document.getElementById('cs-series-bar');
     if (bar) {
-      bar.innerHTML = SERIES.map(x => `<button class="cs-series-pill${x.id === s.id ? ' active' : ''}" type="button" role="tab" aria-selected="${x.id === s.id}" data-cs-series="${x.id}"><span class="cs-pill-emoji">${x.emoji}</span>${escapeHtml(x.name)}<span class="cs-pill-count">12</span></button>`).join('');
+      bar.innerHTML = SERIES.map(x => {
+        const vc = csVideoCount(x);
+        return `<button class="cs-series-pill${x.id === s.id ? ' active' : ''}" type="button" role="tab" aria-selected="${x.id === s.id}" data-cs-series="${x.id}"><span class="cs-pill-emoji">${x.emoji}</span>${escapeHtml(x.name)}<span class="cs-pill-count">${x.shots.length}</span>${vc ? `<span class="cs-pill-vid" title="AI 영상 ${vc}컷">영상 ${vc}</span>` : ''}</button>`;
+      }).join('');
       bar.querySelectorAll('[data-cs-series]').forEach(b => b.addEventListener('click', () => {
         csSeriesId = b.dataset.csSeries;
         renderCheatsheet();
@@ -6619,14 +6722,37 @@ button, input, select { font-family: inherit; }
     if (en) en.textContent = s.en;
     const name = document.getElementById('cs-board-name');
     if (name) name.textContent = s.sub;
+    const vcEl = document.getElementById('cs-board-vcount');
+    if (vcEl) vcEl.textContent = vcount ? `영상 ${vcount}컷` : '';
+    const visible = s.shots.map((sh, i) => ({ sh, i })).filter(o => !csVideoOnly || o.sh.video);
+    const cntEl = document.getElementById('cs-board-count');
+    if (cntEl) cntEl.textContent = csVideoOnly ? `${visible.length} SHOTS · AI VIDEO` : `${s.shots.length} SHOTS · 16:9`;
+    // Filter pills: 전체 12컷 | 🎬 영상만 보기 (3)
+    const fb = document.getElementById('cs-filter-bar');
+    if (fb) {
+      fb.innerHTML = `<button class="cs-filter-pill${csVideoOnly ? '' : ' active'}" type="button" data-cs-filter="all" aria-pressed="${!csVideoOnly}">전체 ${s.shots.length}컷</button>\n        <button class="cs-filter-pill${csVideoOnly ? ' active' : ''}" type="button" data-cs-filter="video" aria-pressed="${csVideoOnly}"${vcount ? '' : ' disabled'}>🎬 영상만 보기 <span class="cs-fp-cnt">(${vcount})</span></button>`;
+      fb.querySelectorAll('[data-cs-filter]').forEach(b => b.addEventListener('click', () => {
+        const next = b.dataset.csFilter === 'video';
+        if (next === csVideoOnly) return;
+        csVideoOnly = next;
+        renderCheatsheet();
+      }));
+    }
     const grid = document.getElementById('cs-board');
     if (grid) {
-      grid.innerHTML = s.shots.map((sh, i) => `
-        <article class="cs-tile" data-cs-shot="${i}" tabindex="0" role="button" aria-label="${escapeHtml(sh.slash + ' ' + sh.name)} — ${escapeHtml(sh.kr)}">
+      csReleaseVideos();
+      grid.innerHTML = visible.map(({ sh, i }) => {
+        const poster = `series/${s.id}/${sh.file}.jpg`;
+        const media = sh.video
+          ? `<video class="cs-video" poster="${poster}" data-src="${sh.video}" muted loop playsinline webkit-playsinline autoplay preload="metadata"></video>`
+          : `<img src="${poster}" alt="${escapeHtml(sh.name)} (${escapeHtml(sh.slash)})" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" draggable="false">`;
+        return `
+        <article class="cs-tile${sh.video ? ' cs-tile-video' : ''}" data-cs-shot="${i}" tabindex="0" role="button" aria-label="${escapeHtml(sh.slash + ' ' + sh.name)} — ${escapeHtml(sh.kr)}">
           <div class="cs-thumb">
-            <img src="series/${s.id}/${sh.file}.jpg" alt="${escapeHtml(sh.name)} (${escapeHtml(sh.slash)})" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+            ${media}
             <div class="cs-thumb-shade"></div>
             <span class="cs-num">${String(i + 1).padStart(2, '0')}</span>
+            ${sh.video ? `<span class="cs-vbadge" title="AI 영상 클립">AI CLIP</span>` : ''}
             <button class="cs-copy-ico" type="button" data-cs-copy="${i}" title="프롬프트 복사" aria-label="${escapeHtml(sh.slash)} 프롬프트 복사">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
@@ -6635,7 +6761,8 @@ button, input, select { font-family: inherit; }
             <span class="cs-slash">${escapeHtml(sh.slash)}</span>
             <span class="cs-kr">${escapeHtml(sh.kr)}</span>
           </div>
-        </article>`).join('');
+        </article>`;
+      }).join('');
       grid.querySelectorAll('.cs-tile').forEach(tile => {
         const idx = Number(tile.dataset.csShot);
         tile.addEventListener('click', e => { if (!e.target.closest('[data-cs-copy]')) openCsModal(idx); });
@@ -6648,6 +6775,7 @@ button, input, select { font-family: inherit; }
         const sh = s.shots[Number(btn.dataset.csCopy)];
         copyText(trimPeriod(sh.en) + '.', `${sh.slash} 프롬프트 복사 완료`);
       }));
+      csObserveVideos();
     }
     const refs = document.getElementById('cs-refs');
     if (refs) {
@@ -6669,9 +6797,24 @@ button, input, select { font-family: inherit; }
     if (csShotIdx < 0) return;
     const s = csSeries(csSeriesId);
     const sh = s.shots[csShotIdx];
-    const img = document.getElementById('cs-modal-img');
-    img.src = `series/${s.id}/${sh.file}.jpg`;
-    img.alt = `${sh.slash} ${sh.name}`;
+    // v16: video tiles open with a large playing <video>; image tiles keep <img>.
+    const mm = document.getElementById('cs-modal-media-inner');
+    const mediaKey = `${s.id}/${sh.file}/${sh.video ? 'v' : 'i'}`;
+    if (mm && csModalMediaKey !== mediaKey) {
+      csModalMediaKey = mediaKey;
+      if (sh.video) {
+        mm.innerHTML = `<video src="${sh.video}" poster="series/${s.id}/${sh.file}.jpg" controls autoplay loop muted playsinline webkit-playsinline preload="metadata"></video>`;
+        const v = mm.querySelector('video');
+        if (v) {
+          v.muted = true;
+          v.playsInline = true;
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+      } else {
+        mm.innerHTML = `<img id="cs-modal-img" src="series/${s.id}/${sh.file}.jpg" alt="${escapeHtml(sh.slash + ' ' + sh.name)}" draggable="false">`;
+      }
+    }
     document.getElementById('cs-modal-num').textContent = `${String(csShotIdx + 1).padStart(2, '0')} / ${s.shots.length}`;
     document.getElementById('cs-modal-series').textContent = `${s.emoji} ${s.name} · ${s.en}`;
     document.getElementById('cs-modal-label').textContent = sh.slash;
@@ -6696,16 +6839,31 @@ button, input, select { font-family: inherit; }
   function openCsModal(idx) {
     csShotIdx = idx;
     csModel = 'base';
+    csModalMediaKey = '';
     renderCsModal();
     csModalBd.classList.add('open');
     csModalBd.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    const v = document.querySelector('#cs-modal-media-inner video');
+    if (v) {
+      v.muted = true;
+      v.playsInline = true;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    }
   }
   function closeCsModal() {
     if (!csModalBd) return;
     csModalBd.classList.remove('open');
     csModalBd.setAttribute('aria-hidden', 'true');
     csShotIdx = -1;
+    csModalMediaKey = '';
+    const mm = document.getElementById('cs-modal-media-inner');
+    if (mm) {
+      const v = mm.querySelector('video');
+      if (v) { try { v.pause(); } catch (e) {} }
+      mm.innerHTML = '<img id="cs-modal-img" alt="">';
+    }
     if (!csRefOpen) document.body.style.overflow = '';
   }
   function loadCsShotIntoBuilder() {
