@@ -339,6 +339,121 @@ button, input, select { font-family: inherit; }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ===== Shot Size Cheat Strip ===== */
+.cheat-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (max-width: 900px) { .cheat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .cheat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cheat-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 11px;
+  cursor: pointer;
+  transition: all 0.14s;
+  text-align: left;
+}
+.cheat-box:hover {
+  border-color: var(--amber);
+  background: var(--surface-hover);
+}
+.cheat-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-bright);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cheat-code span {
+  font-size: 9.5px;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+.cheat-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2px 0 1px;
+}
+.cheat-desc {
+  font-size: 11px;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Formula Bar */
+.formula-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 780px) { .formula-bar { grid-template-columns: 1fr; } }
+.formula-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.formula-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+}
+.formula-tag.i2v { color: var(--amber-bright); }
+.formula-eq {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--text);
+}
+.formula-note {
+  font-size: 11.5px;
+  color: var(--text-mute);
+}
+.mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--amber);
+  color: #08090c;
+}
+.modal-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
 /* ===== Sticky Filter Toolbar ===== */
 .toolbar {
   display: flex;
@@ -1329,6 +1444,19 @@ button, input, select { font-family: inherit; }
 <main class="main">
   <!-- RECIPES -->
   <section class="section active" id="sec-recipes">
+    <div class="formula-bar">
+      <div class="formula-card">
+        <span class="formula-tag">T2V FORMULA · 텍스트 → 영상</span>
+        <div class="formula-eq">[샷 사이즈] + [앵글] + [무빙·방향·속도] + [피사체·액션] + [렌즈·조명]</div>
+        <div class="formula-note">아무것도 없는 상태에서 배경·조명·구도를 다 그릴 때 (Runway Academy 공식 기준)</div>
+      </div>
+      <div class="formula-card">
+        <span class="formula-tag i2v">I2V FORMULA · 이미지 → 영상</span>
+        <div class="formula-eq">[카메라 무빙·방향·속도] + [피사체 액션] + [타이밍/끝 프레임]</div>
+        <div class="formula-note">첫 이미지가 이미 있으면 외형·배경 설명을 빼고 <strong>오직 움직임만</strong> 적어야 안 깨져요</div>
+      </div>
+    </div>
+    <div class="cheat-strip" id="shot-size-strip"></div>
     <div class="toolbar">
       <div class="toolbar-left">
         <div class="search-wrap">
@@ -1403,6 +1531,11 @@ button, input, select { font-family: inherit; }
     </div>
     <div class="pb-layout">
       <div class="panel">
+        <div class="modal-box-lbl">프롬프트 빌더 모드 (Runway 공식 기준)</div>
+        <div class="mode-toggle" id="pb-mode-toggle" style="margin-bottom:14px;">
+          <button class="mode-btn active" data-pbmode="t2v">T2V 전체</button>
+          <button class="mode-btn" data-pbmode="i2v">I2V 모션만</button>
+        </div>
         <div class="pb-group">
           <label class="pb-label" for="pb-subject">피사체 · 장면 설명 (Subject)</label>
           <input id="pb-subject" class="pb-input" type="text" placeholder="예: A minimalist matte black perfume bottle on wet stone" value="A steaming ceramic latte cup on a wooden cafe table">
@@ -1439,7 +1572,12 @@ button, input, select { font-family: inherit; }
 <footer class="footer">
   <div class="footer-inner">
     <span><strong style="color:var(--text);">SHOTLAB</strong> · AI 영상 연출 레시피 라이브러리 (2026.12)</span>
-    <span><a href="https://github.com/handonghyeok966-eng/ai-video-recipes" target="_blank" rel="noopener">GitHub 저장소</a></span>
+    <span style="display:flex;flex-wrap:wrap;gap:14px;">
+      <a href="https://academy.runwayml.com/guides/prompting-guide" target="_blank" rel="noopener">Runway Academy</a>
+      <a href="https://higgsfield.ai/enterprise-help-center/platform/prompting" target="_blank" rel="noopener">Higgsfield Guide</a>
+      <a href="https://www.studiobinder.com/camera-shots/camera-movements/" target="_blank" rel="noopener">StudioBinder</a>
+      <a href="https://github.com/handonghyeok966-eng/ai-video-recipes" target="_blank" rel="noopener">GitHub 저장소</a>
+    </span>
   </div>
 </footer>
 
@@ -1463,7 +1601,13 @@ button, input, select { font-family: inherit; }
         <div id="modal-feature"></div>
       </div>
       <div>
-        <div class="modal-box-lbl">바로 복붙 프롬프트</div>
+        <div class="modal-mode-row">
+          <span class="modal-box-lbl" style="margin:0;">바로 복붙 프롬프트</span>
+          <div class="mode-toggle" id="modal-mode-toggle">
+            <button class="mode-btn active" data-mmode="t2v">T2V</button>
+            <button class="mode-btn" data-mmode="i2v">I2V</button>
+          </div>
+        </div>
         <div class="modal-prompt" id="modal-prompt"></div>
       </div>
       <div class="modal-tip" id="modal-tip"></div>
@@ -1743,6 +1887,39 @@ button, input, select { font-family: inherit; }
   let methodCat = '전체';
   let modelCat = '전체';
   let activeModalIdx = -1;
+  let modalMode = 't2v';
+  let pbMode = 't2v';
+
+  // ===== Shot Size Cheat Sheet (Higgsfield / StudioBinder standard) =====
+  const SHOT_SIZES = [
+    { code:'ECU', name:'익스트림 클로즈업', desc:'눈·버튼·물방울 디테일', val:'extreme close-up shot' },
+    { code:'CU',  name:'클로즈업',         desc:'얼굴·제품 하나를 꽉 차게', val:'close-up shot' },
+    { code:'MCU', name:'미디엄 클로즈업',   desc:'머리~어깨 · 인터뷰/표정', val:'medium close-up shot' },
+    { code:'MS',  name:'미디엄 샷',         desc:'허리 위 · 제스처·대화', val:'medium shot' },
+    { code:'WS',  name:'와이드 샷',         desc:'전신 + 주변 공간 함께', val:'wide shot' },
+    { code:'EWS', name:'익스트림 와이드',   desc:'풍경·도시 스케일(오프닝)', val:'extreme wide establishing shot' }
+  ];
+  const ssWrap = document.getElementById('shot-size-strip');
+  if (ssWrap) {
+    ssWrap.innerHTML = SHOT_SIZES.map((s, i) => `
+      <button class="cheat-box" data-ss="${i}" title="클릭하면 영문 샷 키워드 복사">
+        <div class="cheat-code">${s.code}<span>복사</span></div>
+        <div class="cheat-name">${s.name}</div>
+        <div class="cheat-desc">${s.desc}</div>
+      </button>
+    `).join('');
+    ssWrap.querySelectorAll('.cheat-box').forEach(b => {
+      b.addEventListener('click', () => {
+        const s = SHOT_SIZES[Number(b.dataset.ss)];
+        copyText(s.val, `${s.code} (${s.val}) 복사됨`);
+      });
+    });
+  }
+
+  function toI2vPrompt(r) {
+    const firstPart = (r.prompt || '').split(',')[0].trim();
+    return `The camera performs a ${firstPart.replace(/\.$/, '').toLowerCase()} while keeping the subject appearance, lighting, and background consistent with the first frame.`;
+  }
 
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -1964,6 +2141,8 @@ button, input, select { font-family: inherit; }
     document.getElementById('modal-en').textContent = r.en;
     document.getElementById('modal-need').textContent = r.need;
     document.getElementById('modal-feature').textContent = r.feature;
+    modalMode = 't2v';
+    document.querySelectorAll('#modal-mode-toggle .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mmode === 't2v'));
     document.getElementById('modal-prompt').textContent = r.prompt;
     document.getElementById('modal-tip').textContent = '💡 ' + r.tip;
     updateModalBm();
@@ -1979,8 +2158,17 @@ button, input, select { font-family: inherit; }
   }
   document.getElementById('modal-close').addEventListener('click', closeModal);
   modalBd.addEventListener('click', e => { if (e.target === modalBd) closeModal(); });
+  document.querySelectorAll('#modal-mode-toggle .mode-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      if (activeModalIdx < 0) return;
+      modalMode = b.dataset.mmode;
+      document.querySelectorAll('#modal-mode-toggle .mode-btn').forEach(x => x.classList.toggle('active', x === b));
+      const r = RECIPES[activeModalIdx];
+      document.getElementById('modal-prompt').textContent = modalMode === 'i2v' ? toI2vPrompt(r) : r.prompt;
+    });
+  });
   document.getElementById('modal-copy').addEventListener('click', () => {
-    if (activeModalIdx >= 0) copyText(RECIPES[activeModalIdx].prompt, '프롬프트 복사 완료!');
+    if (activeModalIdx >= 0) copyText(document.getElementById('modal-prompt').textContent, `${modalMode.toUpperCase()} 프롬프트 복사 완료!`);
   });
   document.getElementById('modal-bm').addEventListener('click', () => {
     if (activeModalIdx >= 0) {
@@ -2110,10 +2298,24 @@ button, input, select { font-family: inherit; }
       wrap.appendChild(b);
     });
   }
+  document.querySelectorAll('#pb-mode-toggle .mode-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      pbMode = b.dataset.pbmode;
+      document.querySelectorAll('#pb-mode-toggle .mode-btn').forEach(x => x.classList.toggle('active', x === b));
+      updatePb();
+    });
+  });
   function updatePb() {
     const subj = (document.getElementById('pb-subject').value || '').trim();
-    const parts = [pbSel.shot, pbSel.camera, subj, pbSel.light, pbSel.style, pbSel.audio].filter(Boolean);
-    document.getElementById('pb-output').textContent = parts.join(', ') + '.';
+    if (pbMode === 'i2v') {
+      const move = [pbSel.camera, pbSel.shot].filter(Boolean).join(', ');
+      const aud = pbSel.audio ? ` ${pbSel.audio}.` : '';
+      document.getElementById('pb-output').textContent =
+        `The camera performs a ${move || 'smooth subtle movement'} while keeping the subject and lighting consistent with the first frame.${aud}`;
+    } else {
+      const parts = [pbSel.shot, pbSel.camera, subj, pbSel.light, pbSel.style, pbSel.audio].filter(Boolean);
+      document.getElementById('pb-output').textContent = parts.join(', ') + '.';
+    }
   }
   mountPb('pb-camera', 'camera');
   mountPb('pb-shot', 'shot');
