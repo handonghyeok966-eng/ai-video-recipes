@@ -479,6 +479,12 @@ button, input, select { font-family: inherit; }
   flex: 1;
   min-width: 240px;
 }
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .search-wrap {
   position: relative;
   flex: 1;
@@ -2278,6 +2284,116 @@ button, input, select { font-family: inherit; }
 .pr-recipe-chip em { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #c4b5fd; }
 .pr-recipe-chip:hover { background: rgba(168,85,247,.28); border-color: #a855f7; color: #fff; }
 .purpose-foot { margin: 10px 2px 0; font-size: 10.5px; color: var(--text-mute); }
+
+/* ===== v13: mobile 2-row navbar + recipe-first layout (≤768px) ===== */
+@media (max-width: 768px) {
+  .navbar { height: auto; }
+  .nav-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0 12px;
+    gap: 0;
+  }
+  .brand { order: 1; height: 48px; }
+  .nav-actions { order: 2; height: 48px; margin-left: auto; }
+  .nav-tabs {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 42px;
+    padding: 0 4px;
+    gap: 2px;
+    border-top: 1px solid var(--line);
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .nav-tabs.fade-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+  }
+  .nav-tabs.fade-left {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 26px), transparent);
+  }
+  .nav-tabs.fade-left.fade-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+  }
+  .nav-tab {
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 11px;
+    font-size: 13px;
+    scroll-snap-align: start;
+  }
+  .nav-tab.active::after { left: 10px; right: 10px; }
+
+  .main { padding: 10px 12px 48px; }
+
+  /* DP FILTER directly under the header, each group on one scrollable line */
+  .dp-bar { padding: 9px 11px; margin-bottom: 10px; border-radius: 12px; }
+  .dp-head { gap: 6px; }
+  .dp-head .dp-active { flex-basis: 100%; order: 4; min-width: 0; font-size: 11px; }
+  .dp-head .dp-active.is-empty { display: none; }
+  #dp-reset { margin-left: auto; }
+  .dp-groups { gap: 6px; margin-top: 8px; }
+  .dp-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 5px;
+    padding-bottom: 1px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dp-row::-webkit-scrollbar { display: none; }
+  .dp-key {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 42px;
+    padding-right: 4px;
+    background: var(--bg-elev);
+  }
+  .dp-chip { flex: 0 0 auto; height: 26px; padding: 0 9px; font-size: 11px; }
+
+  /* thin compact toolbar below the filter */
+  .toolbar { padding: 8px 10px; gap: 6px; margin-bottom: 8px; border-radius: 12px; }
+  .toolbar-left { flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; flex-basis: 100%; }
+  .search-wrap { max-width: none; min-width: 0; width: 100%; }
+  .search-input { height: 34px; font-size: 13px; }
+  #recipe-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 5px;
+    padding-bottom: 1px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #recipe-filters::-webkit-scrollbar { display: none; }
+  #recipe-filters .chip { flex: 0 0 auto; height: 28px; padding: 0 10px; font-size: 11.5px; }
+  .toolbar-actions { flex-wrap: nowrap; gap: 6px; }
+  .toolbar-actions .shorts-btn,
+  .toolbar-actions .chip-toggle { height: 28px; padding: 0 9px; font-size: 11px; }
+  .toolbar-actions .view-switch { margin-left: auto; }
+  .toolbar-actions .view-btn { height: 24px; padding: 0 7px; font-size: 10.5px; }
+
+  .nl-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 8px;
+    gap: 5px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nl-row::-webkit-scrollbar { display: none; }
+  .nl-row > span { flex: 0 0 auto; }
+  .nl-chip { flex: 0 0 auto; height: 25px; font-size: 11px; padding: 0 9px; }
+
+  .result-meta { margin-bottom: 8px; font-size: 11.5px; }
+  .recipe-grid { gap: 8px; }
+
+  .pack-strip { margin: 0; padding: 12px 11px 11px; }
+}
 </style>
 </head>
 <body>
@@ -2294,6 +2410,7 @@ button, input, select { font-family: inherit; }
 
     <nav class="nav-tabs" aria-label="메인 메뉴">
       <button class="nav-tab active" data-tab="recipes">레시피</button>
+      <button class="nav-tab" data-tab="packs">추천 팩</button>
       <button class="nav-tab" data-tab="methods">제작 방식</button>
       <button class="nav-tab" data-tab="models">목적별 추천</button>
       <button class="nav-tab" data-tab="prompt">프롬프트 빌더</button>
@@ -2314,53 +2431,17 @@ button, input, select { font-family: inherit; }
   </div>
 </header>
 
-<section class="hero">
-  <video class="hero-video" src="drone_pullback.mp4" autoplay loop muted playsinline preload="metadata"></video>
-  <div class="hero-scrim"></div>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="hero-eyebrow"><span class="live-dot"></span> AI VIDEO SHOT LIBRARY</div>
-      <h1>원하는 장면을 찾고, 바로 복붙하세요</h1>
-      <p>Veo 3.1 · Kling 3.0 · Runway Gen-4.5 · Seedance 2.5 기준 카메라 무빙 프리뷰, 툴 기능 위치, 실패 방지 팁을 한눈에 정리한 실전 레시피 보드.</p>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-item"><span class="stat-num amber" id="stat-recipes">14</span><span class="stat-lbl">연출 레시피</span></div>
-      <div class="stat-div"></div>
-      <div class="stat-item"><span class="stat-num" id="stat-real">6</span><span class="stat-lbl">AI 실사 클립</span></div>
-      <div class="stat-div"></div>
-      <div class="stat-item"><span class="stat-num" id="stat-models">6</span><span class="stat-lbl">2026 모델</span></div>
-      <div class="stat-div"></div>
-      <div class="stat-item"><span class="stat-num" id="stat-methods">11</span><span class="stat-lbl">제작 방식</span></div>
-    </div>
-  </div>
-</section>
-
 <main class="main">
-  <!-- RECIPES -->
+  <!-- RECIPES (main tab: DP FILTER → compact clip wall right under the header) -->
   <section class="section active" id="sec-recipes">
-    <div class="formula-bar">
-      <div class="formula-card">
-        <span class="formula-tag">T2V FORMULA · 텍스트 → 영상</span>
-        <div class="formula-eq">[샷 사이즈] + [앵글] + [무빙·방향·속도] + [피사체·액션] + [렌즈·조명]</div>
-        <div class="formula-note">아무것도 없는 상태에서 배경·조명·구도를 다 그릴 때 (Runway Academy 공식 기준)</div>
+    <div class="dp-bar" id="dp-bar">
+      <div class="dp-head">
+        <span class="dp-title">DP FILTER</span>
+        <span class="dp-active" id="dp-active">조명 · 렌즈 · 무드 · 화면비로 연출 톤을 좁혀 보세요</span>
+        <button class="mini-btn" id="dp-reset">필터 초기화</button>
+        <button class="mini-btn" id="dp-toggle">접기 ▴</button>
       </div>
-      <div class="formula-card">
-        <span class="formula-tag i2v">I2V FORMULA · 이미지 → 영상</span>
-        <div class="formula-eq">[카메라 무빙·방향·속도] + [피사체 액션] + [타이밍/끝 프레임]</div>
-        <div class="formula-note">첫 이미지가 이미 있으면 외형·배경 설명을 빼고 <strong>오직 움직임만</strong> 적어야 안 깨져요</div>
-      </div>
-    </div>
-    <div class="cheat-strip" id="shot-size-strip"></div>
-    <div class="pack-strip" id="pack-strip">
-      <div class="pack-head">
-        <div>
-          <span class="pack-eyebrow">NICHE PROMPT PACKS</span>
-          <h2 class="pack-heading">상황별 니치 프롬프트 팩</h2>
-          <p class="pack-sub">5개 기법을 한 묶음으로 — 덱으로 바로 열거나 내 샷 리스트에 통째로 담아 보세요.</p>
-        </div>
-        <span class="pack-note">외부 AI 툴 링크는 공식 사이트로 연결 · 제휴 전환 시 고지</span>
-      </div>
-      <div class="pack-grid" id="pack-grid"></div>
+      <div class="dp-groups" id="dp-groups"></div>
     </div>
     <div class="toolbar">
       <div class="toolbar-left">
@@ -2370,7 +2451,7 @@ button, input, select { font-family: inherit; }
         </div>
         <div class="chips" id="recipe-filters"></div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="toolbar-actions">
         <button class="shorts-btn" id="shorts-btn" title="9:16 쇼츠·릴스용 레시피만 보기">📱 9:16 쇼츠·릴스</button>
         <button class="chip-toggle" id="only-real-btn"><span class="dot"></span>실사 클립만</button>
         <div class="view-switch" role="group" aria-label="보기 방식">
@@ -2396,20 +2477,26 @@ button, input, select { font-family: inherit; }
       <button class="nl-chip" data-nl="비 오는 밤 쓸쓸">비 오는 밤 쓸쓸</button>
       <button class="nl-chip" data-nl="쇼츠 1초 후킹">쇼츠 1초 후킹</button>
     </div>
-    <div class="dp-bar" id="dp-bar">
-      <div class="dp-head">
-        <span class="dp-title">DP FILTER</span>
-        <span class="dp-active" id="dp-active">조명 · 렌즈 · 무드 · 화면비로 연출 톤을 좁혀 보세요</span>
-        <button class="mini-btn" id="dp-reset">필터 초기화</button>
-        <button class="mini-btn" id="dp-toggle">접기 ▴</button>
-      </div>
-      <div class="dp-groups" id="dp-groups"></div>
-    </div>
     <div class="result-meta">
       <span id="recipe-count-label">30개 표시 중</span>
       <span id="recipe-match-note">카드 클릭 → 모델별 프롬프트 변환 · 복사</span>
     </div>
     <div class="recipe-grid" id="recipe-grid"></div>
+  </section>
+
+  <!-- PACKS (moved out of the main recipe tab) -->
+  <section class="section" id="sec-packs">
+    <div class="pack-strip" id="pack-strip">
+      <div class="pack-head">
+        <div>
+          <span class="pack-eyebrow">NICHE PROMPT PACKS</span>
+          <h2 class="pack-heading">상황별 니치 프롬프트 팩</h2>
+          <p class="pack-sub">5개 기법을 한 묶음으로 — 덱으로 바로 열거나 내 샷 리스트에 통째로 담아 보세요.</p>
+        </div>
+        <span class="pack-note">외부 AI 툴 링크는 공식 사이트로 연결 · 제휴 전환 시 고지</span>
+      </div>
+      <div class="pack-grid" id="pack-grid"></div>
+    </div>
   </section>
 
   <!-- METHODS -->
@@ -2421,6 +2508,7 @@ button, input, select { font-family: inherit; }
       </div>
       <div class="chips" id="method-filters"></div>
     </div>
+    <div class="cheat-strip" id="shot-size-strip"></div>
     <div class="method-grid" id="method-grid"></div>
   </section>
 
@@ -2444,6 +2532,18 @@ button, input, select { font-family: inherit; }
       <div>
         <h2 class="sec-title">프롬프트 빌더</h2>
         <p class="sec-sub">요소만 클릭해서 조합하면 바로 복사할 수 있는 영문 시네마틱 프롬프트가 완성됩니다.</p>
+      </div>
+    </div>
+    <div class="formula-bar">
+      <div class="formula-card">
+        <span class="formula-tag">T2V FORMULA · 텍스트 → 영상</span>
+        <div class="formula-eq">[샷 사이즈] + [앵글] + [무빙·방향·속도] + [피사체·액션] + [렌즈·조명]</div>
+        <div class="formula-note">아무것도 없는 상태에서 배경·조명·구도를 다 그릴 때 (Runway Academy 공식 기준)</div>
+      </div>
+      <div class="formula-card">
+        <span class="formula-tag i2v">I2V FORMULA · 이미지 → 영상</span>
+        <div class="formula-eq">[카메라 무빙·방향·속도] + [피사체 액션] + [타이밍/끝 프레임]</div>
+        <div class="formula-note">첫 이미지가 이미 있으면 외형·배경 설명을 빼고 <strong>오직 움직임만</strong> 적어야 안 깨져요</div>
       </div>
     </div>
     <div class="pb-layout">
@@ -3888,18 +3988,37 @@ button, input, select { font-family: inherit; }
     ].filter(Boolean).join('');
   }
 
-  // ===== Stats =====
-  document.getElementById('stat-recipes').textContent = RECIPES.length;
-  document.getElementById('stat-real').textContent = RECIPES.filter(r => r.mp4).length;
-  document.getElementById('stat-models').textContent = MODELS.filter(m => !m.ended).length;
-  document.getElementById('stat-methods').textContent = METHODS.length;
+  // ===== Stats (hero banner retired in v13; kept guarded for stats hooks) =====
+  const statRecipesEl = document.getElementById('stat-recipes');
+  if (statRecipesEl) statRecipesEl.textContent = RECIPES.length;
+  const statRealEl = document.getElementById('stat-real');
+  if (statRealEl) statRealEl.textContent = RECIPES.filter(r => r.mp4).length;
+  const statModelsEl = document.getElementById('stat-models');
+  if (statModelsEl) statModelsEl.textContent = MODELS.filter(m => !m.ended).length;
+  const statMethodsEl = document.getElementById('stat-methods');
+  if (statMethodsEl) statMethodsEl.textContent = METHODS.length;
   persistSaved();
 
   // ===== Navigation Tabs =====
-  function switchTab(tab) {
+  const navTabsEl = document.querySelector('.nav-tabs');
+  function updateNavFade() {
+    if (!navTabsEl) return;
+    const max = navTabsEl.scrollWidth - navTabsEl.clientWidth;
+    navTabsEl.classList.toggle('fade-left', navTabsEl.scrollLeft > 2);
+    navTabsEl.classList.toggle('fade-right', max > 2 && navTabsEl.scrollLeft < max - 2);
+  }
+  if (navTabsEl) navTabsEl.addEventListener('scroll', updateNavFade, { passive: true });
+  window.addEventListener('resize', updateNavFade);
+  function switchTab(tab, opts = {}) {
     curTab = tab;
     document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
+    const activeBtn = document.querySelector(`.nav-tab[data-tab="${tab}"]`);
+    if (activeBtn && navTabsEl && navTabsEl.scrollWidth > navTabsEl.clientWidth + 2) {
+      activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
+    updateNavFade();
+    if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'auto' });
   }
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -4019,6 +4138,7 @@ button, input, select { font-family: inherit; }
     if (dpFilter.mood) parts.push('무드 ' + dpFilter.mood);
     if (dpFilter.ratio) parts.push('화면비 ' + (dpFilter.ratio === '9:16' ? '9:16 쇼츠' : '16:9'));
     document.getElementById('dp-active').textContent = parts.length ? '선택: ' + parts.join(' · ') : '조명 · 렌즈 · 무드 · 화면비로 연출 톤을 좁혀 보세요';
+    document.getElementById('dp-active').classList.toggle('is-empty', !parts.length);
   }
   function resetFilters() {
     recipeCat = '전체';
@@ -5080,6 +5200,7 @@ button, input, select { font-family: inherit; }
   renderWorkflows();
   renderDrawer();
   updatePb();
+  updateNavFade();
   handleDeckHash();
 })();
 
