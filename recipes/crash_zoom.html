@@ -91,6 +91,7 @@
         <div class="prompt-acts">
           <button class="btn-primary" id="copy-btn" type="button">프롬프트 복사</button>
         </div>
+        <a class="cta-affiliate" id="cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false"><span class="cta-affiliate-main"><span class="cta-affiliate-label">이 기법 바로 만들기</span><span class="cta-affiliate-tool" id="cta-tool">Runway Gen-4.5 · Runway</span><span class="cta-affiliate-arrow">→</span></span><span class="cta-affiliate-sub" id="cta-sub">공식 사이트로 이동 · 새 창에서 열림</span></a>
       </section>
       <section class="seo-card tip-card">
         <h2>실패 방지 팁</h2>
@@ -104,6 +105,7 @@
           <li>실패 팁대로 구도·레퍼런스·조명을 보정한 뒤 업스케일·색보정으로 마무리합니다.</li>
         </ol>
       </section>
+      <section class="seo-card pack-banner"><h2>니치 프롬프트 팩</h2><p>이 기법은 <strong>쇼츠 1초 후킹 팩</strong>에 포함되어 있어요. 0~2초 이탈을 막는 속도감·반전·전환 컷 5개. 세로 숏폼 인트로에 바로 붙여 쓰세요.</p><a class="cta-affiliate cta-affiliate-sm" href="../index.html#deck=fpv,crash_zoom,whip_pan,match_cut,snorricam"><span class="cta-affiliate-main"><span class="cta-affiliate-label">쇼츠 1초 후킹 팩</span><span class="cta-affiliate-tool">5컷 덱으로 열기</span><span class="cta-affiliate-arrow">→</span></span><span class="cta-affiliate-sub">메인 라이브러리에서 팩 전체 프롬프트를 한 번에 확인</span></a></section>
     </div>
 
     <aside class="seo-col">
@@ -144,6 +146,7 @@
     <span><strong style="color:var(--text);">SHOTLAB</strong> · AI 영상 연출 레시피 라이브러리 (2026.12)</span>
     <span><a href="../index.html">레시피 라이브러리</a><a href="index.html">전체 기법 30선</a><a href="../guides/models-2026.html">모델 비교 가이드</a><a href="../sitemap.xml">사이트맵</a></span>
   </div>
+  <p class="affiliate-note seo-affiliate-note"><strong style="color:var(--text-sub);font-weight:600;">제휴 고지</strong> · 외부 AI 영상 툴 링크(이 기법 바로 만들기 →)는 현재 각 서비스의 공식 사이트로 연결되며, 제휴(어필리에이트) 프로그램 승인 후 제휴 링크로 전환될 수 있습니다. 전환 시 버튼에 제휴 표시를 함께 안내합니다.</p>
 </footer>
 <div class="toast" id="toast"></div>
 <script>
@@ -151,16 +154,29 @@
   const PROMPTS = {"base": {"t2v": "Sudden fast crash zoom directly onto [subject face/object], sharp comedic impact, tight close-up.", "i2v": "The camera performs a sudden fast crash zoom directly onto [subject face/object] while keeping the subject appearance, lighting, and background consistent with the first frame."}, "veo": "Sudden fast crash zoom directly onto [subject face/object], sharp comedic impact, tight close-up. Audio: sharp zoom whoosh, comedic snap impact, sudden sting. Shot in 9:16 vertical framing.", "kling": "Start with a normal medium frame of the subject, then a sudden fast crash zoom onto the subject to reveal a tight close-up on the face or object with sharp impact.", "runway": "Sudden fast crash zoom directly onto [subject face/object], sharp comedic impact, tight close-up. Camera: a sudden fast crash zoom onto the subject. Locked-off axis with progressive reveal, single controlled take, no cuts.", "seedance": "0-3s: Sudden fast crash zoom directly onto [subject face/object], sharp comedic impact, tight close-up.\n3-5s: Slow settle on the final frame, motion eases to a stop.\n(quirky percussion hit)\n<fast zoom whip and comic thud>\n{무대사 (내레이션 생략 가능)}", "hailuo": "[Zoom in] Sudden fast crash zoom directly onto [subject face/object], sharp comedic impact, tight close-up. A sudden fast crash zoom onto the subject."};
   const LABELS = {"base": "기본", "veo": "Veo 3.1", "kling": "Kling 3.0", "runway": "Runway Gen-4.5", "seedance": "Seedance 2.5", "hailuo": "Hailuo"};
   const TIPS = {"base": "기존 T2V/I2V 프롬프트예요. 모델 탭을 누르면 각 모델 전용 문법으로 즉시 변환됩니다.", "veo": "자연스러운 영문 문장 + 카메라 무빙 + 끝에 Audio: 로 환경음·효과음·대사를 적으면 네이티브 오디오가 동기화돼요.", "kling": "Start with [시작 프레임/피사체], then [카메라 움직임] to reveal [끝 프레임/변화] 구조가 공식 권장형이에요.", "runway": "간결한 영화 용어로 무빙을 못 박고 locked-off / progressive reveal로 제어 범위를 명확히 지정하세요.", "seedance": "0-3s: 타임라인 + (배경음악) + <효과음> + {대사·내레이션} 마크업을 그대로 붙여 넣으면 돼요.", "hailuo": "[Push in], [Pan left] 같은 대괄호 카메라 명령어를 맨 앞에 두면 Hailuo가 무빙을 정확히 따라가요."};
+  const AFF = {"veo": {"slot": "veo", "model": "Veo 3.1", "tool": "Google Flow", "url": "https://flow.google.com/", "affiliate": false, "cta": "Google Flow에서 바로 만들기"}, "kling": {"slot": "kling", "model": "Kling 3.0", "tool": "Kling AI", "url": "https://kling.ai/", "affiliate": false, "cta": "Kling AI에서 바로 만들기"}, "runway": {"slot": "runway", "model": "Runway Gen-4.5", "tool": "Runway", "url": "https://runway.com/", "affiliate": false, "cta": "Runway에서 바로 만들기"}, "seedance": {"slot": "seedance", "model": "Seedance 2.5", "tool": "Dreamina", "url": "https://dreamina.capcut.com/", "affiliate": false, "cta": "Dreamina에서 바로 만들기"}, "hailuo": {"slot": "hailuo", "model": "Hailuo 02", "tool": "Hailuo AI", "url": "https://hailuoai.video/", "affiliate": false, "cta": "Hailuo AI에서 바로 만들기"}, "wan": {"slot": "wan", "model": "Wan 3.0", "tool": "Wan AI", "url": "https://wan.video/", "affiliate": false, "cta": "Wan AI에서 바로 만들기"}, "comfy": {"slot": "comfy", "model": "Wan 2.2 (로컬)", "tool": "ComfyUI", "url": "https://comfy.org/", "affiliate": false, "cta": "ComfyUI 다운로드"}};
+  const REC_KEY = 'runway';
   let model = 'base', mode = 't2v';
   const box = document.getElementById('prompt-box');
   const tip = document.getElementById('model-tip');
   const modeRow = document.getElementById('mode-row');
+  const cta = document.getElementById('cta');
+  function updateCta(){
+    const key = model === 'base' ? REC_KEY : model;
+    const cfg = AFF[key] || AFF.runway;
+    cta.href = cfg.url;
+    cta.dataset.affiliateSlot = cfg.slot;
+    cta.dataset.affiliateActive = cfg.affiliate ? 'true' : 'false';
+    document.getElementById('cta-tool').textContent = cfg.model + ' · ' + cfg.tool;
+    document.getElementById('cta-sub').textContent = cfg.affiliate ? '제휴 링크 · 새 창에서 열림' : '공식 사이트로 이동 · 새 창에서 열림';
+  }
   function render(){
     const txt = model === 'base' ? PROMPTS.base[mode] : PROMPTS[model];
     box.textContent = txt;
     tip.innerHTML = '<b>' + LABELS[model] + '</b><span>' + TIPS[model] + '</span>';
     modeRow.style.visibility = model === 'base' ? 'visible' : 'hidden';
     document.querySelectorAll('#model-tabs .model-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.model === model); });
+    updateCta();
   }
   document.querySelectorAll('#model-tabs .model-tab').forEach(function(b){ b.addEventListener('click', function(){ model = b.dataset.model; render(); }); });
   document.querySelectorAll('#mode-toggle .mode-btn').forEach(function(b){ b.addEventListener('click', function(){

@@ -179,6 +179,8 @@ def load_data():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     recipes = extract_js_literal(html, "RECIPES")
     models = extract_js_literal(html, "MODELS")
+    affiliate = extract_js_literal(html, "AFFILIATE_LINKS")
+    packs = extract_js_literal(html, "PACKS")
     anchor = "const RECIPE_META = "
     if anchor not in html:
         raise ValueError("RECIPE_META not found in index.html")
@@ -193,7 +195,63 @@ def load_data():
     missing = [r["id"] for r in recipes if not meta.get(r["id"])]
     if missing:
         raise ValueError(f"RECIPE_META missing for: {missing}")
-    return recipes, models
+    return recipes, models, affiliate, packs
+
+
+# ---------------------------------------------------------------------------
+# 3-b. Monetization helpers (affiliate slots + niche prompt packs)
+# ---------------------------------------------------------------------------
+
+TOOL_PATTERNS = [
+    ("veo", r"veo"),
+    ("kling", r"kling"),
+    ("runway", r"runway|act-two"),
+    ("seedance", r"seedance|dreamina"),
+    ("hailuo", r"hailuo"),
+    ("wan", r"wan\s*3"),
+    ("comfy", r"wan\s*2|comfyui"),
+]
+
+MODEL_AFFILIATE_PATTERNS = [
+    (r"^Veo", "veo"),
+    (r"^Kling", "kling"),
+    (r"^Seedance", "seedance"),
+    (r"^Runway", "runway"),
+    (r"^Wan\s*3", "wan"),
+    (r"^Wan\s*2", "comfy"),
+    (r"^Hailuo", "hailuo"),
+]
+
+
+def recommended_tool_key(r, affiliate):
+    feat = r.get("feature", "")
+    best, best_idx = None, len(feat) + 1
+    for key, pat in TOOL_PATTERNS:
+        m = re.search(pat, feat, re.I)
+        if m and key in affiliate and m.start() < best_idx:
+            best, best_idx = key, m.start()
+    return best or "runway"
+
+
+def model_tool_key(name, affiliate):
+    for pat, key in MODEL_AFFILIATE_PATTERNS:
+        if re.search(pat, name or "") and key in affiliate:
+            return key
+    return None
+
+
+def affiliate_cta_html(key, affiliate, id_prefix="cta"):
+    cfg = affiliate.get(key) or affiliate["runway"]
+    sub = "제휴 링크 · 새 창에서 열림" if cfg.get("affiliate") else "공식 사이트로 이동 · 새 창에서 열림"
+    active = "true" if cfg.get("affiliate") else "false"
+    return (
+        f'<a class="cta-affiliate" id="{id_prefix}" href="{esc(cfg["url"])}" target="_blank" '
+        f'rel="sponsored noopener noreferrer" data-affiliate-slot="{esc(cfg["slot"])}" data-affiliate-active="{active}">'
+        f'<span class="cta-affiliate-main"><span class="cta-affiliate-label">이 기법 바로 만들기</span>'
+        f'<span class="cta-affiliate-tool" id="{id_prefix}-tool">{esc(cfg["model"])} · {esc(cfg["tool"])}</span>'
+        f'<span class="cta-affiliate-arrow">→</span></span>'
+        f'<span class="cta-affiliate-sub" id="{id_prefix}-sub">{esc(sub)}</span></a>'
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -515,7 +573,7 @@ button { font-family: inherit; }
 .dir-body p { margin: 0; font-size: 12.5px; color: #c8cfdc; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dir-body .more { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--amber-bright); }
 .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; margin-bottom: 18px; }
-table.cmp { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13px; }
+table.cmp { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 13px; }
 table.cmp th {
   text-align: left; padding: 12px 14px; font-family: 'JetBrains Mono', monospace;
   font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--text-mute);
@@ -530,6 +588,32 @@ table.cmp td strong { color: var(--text); }
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
 @media (max-width: 780px) { .guide-grid { grid-template-columns: 1fr; } }
 .grammar-sample { margin: 0; background: #07080b; border: 1px solid var(--line); border-radius: 9px; padding: 10px 11px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+
+/* Affiliate / tool CTA (6순위 수익화 동선) */
+.cta-affiliate {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 11px 13px; border-radius: 11px; text-decoration: none;
+  background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(234,88,12,.1));
+  border: 1px solid rgba(245,158,11,.55); color: var(--text); transition: all .15s;
+}
+.cta-affiliate:hover { border-color: var(--amber-bright); background: linear-gradient(135deg, rgba(245,158,11,.28), rgba(234,88,12,.16)); }
+.cta-affiliate-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; }
+.cta-affiliate-label { color: var(--amber-bright); }
+.cta-affiliate-tool { color: var(--text); }
+.cta-affiliate-arrow { margin-left: auto; color: var(--amber-bright); font-family: 'JetBrains Mono', monospace; }
+.cta-affiliate-sub { font-size: 10.5px; color: var(--text-mute); }
+.cta-affiliate-sm { padding: 9px 11px; margin-top: 10px; }
+.cta-affiliate-sm .cta-affiliate-main { font-size: 12.5px; }
+.prompt-acts + .cta-affiliate { margin-top: 10px; }
+.btn-tool {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 9px;
+  padding: 6px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+  text-decoration: none; color: var(--amber-bright);
+  border: 1px solid rgba(245,158,11,.5); background: var(--amber-soft);
+}
+.btn-tool:hover { background: var(--amber); color: #08090c; }
+.affiliate-note { font-size: 11px; color: var(--text-mute); line-height: 1.6; }
+.seo-affiliate-note { max-width: var(--max-w); margin: 10px auto 0; padding-top: 10px; border-top: 1px solid var(--line); }
 
 .seo-footer { border-top: 1px solid var(--line); background: #06070a; padding: 22px 20px; }
 .seo-footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 12px; color: var(--text-mute); }
@@ -656,11 +740,19 @@ def footer_html(kind):
             ("../sitemap.xml", "사이트맵"),
         ]
     a = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in links)
+    note = (
+        '<p class="affiliate-note seo-affiliate-note">'
+        '<strong style="color:var(--text-sub);font-weight:600;">제휴 고지</strong> · '
+        '외부 AI 영상 툴 링크(이 기법 바로 만들기 →)는 현재 각 서비스의 공식 사이트로 연결되며, '
+        '제휴(어필리에이트) 프로그램 승인 후 제휴 링크로 전환될 수 있습니다. '
+        '전환 시 버튼에 제휴 표시를 함께 안내합니다.</p>'
+    )
     return f"""<footer class="seo-footer">
   <div class="seo-footer-inner">
     <span><strong style="color:var(--text);">SHOTLAB</strong> · AI 영상 연출 레시피 라이브러리 (2026.12)</span>
     <span>{a}</span>
   </div>
+  {note}
 </footer>"""
 
 
@@ -672,7 +764,7 @@ def recommended_models(r):
     return [m for m in MODEL_KEYS if m.lower() in feat.lower()]
 
 
-def recipe_page(r, recipes):
+def recipe_page(r, recipes, affiliate, packs):
     rid = r["id"]
     title = f"{r['title']} AI 영상 프롬프트 — {r['en']} | SHOTLAB"
     need_clean = r["need"].strip().strip('"').strip("'")
@@ -760,6 +852,26 @@ def recipe_page(r, recipes):
     labels_json = json.dumps(labels, ensure_ascii=False).replace("</", "<\\/")
     tips_json = json.dumps(tips, ensure_ascii=False).replace("</", "<\\/")
 
+    rec_key = recommended_tool_key(r, affiliate)
+    aff_json = json.dumps(affiliate, ensure_ascii=False).replace("</", "<\\/")
+    cta_block = affiliate_cta_html(rec_key, affiliate)
+    pack_blocks = []
+    for p in packs:
+        if r["id"] in p["ids"]:
+            pids = ",".join(p["ids"])
+            pack_blocks.append(
+                f'<section class="seo-card pack-banner">'
+                f'<h2>니치 프롬프트 팩</h2>'
+                f'<p>이 기법은 <strong>{esc(p["title"])}</strong>에 포함되어 있어요. {esc(p["desc"])}</p>'
+                f'<a class="cta-affiliate cta-affiliate-sm" href="../index.html#deck={pids}">'
+                f'<span class="cta-affiliate-main"><span class="cta-affiliate-label">{esc(p["title"])}</span>'
+                f'<span class="cta-affiliate-tool">{len(p["ids"])}컷 덱으로 열기</span>'
+                f'<span class="cta-affiliate-arrow">→</span></span>'
+                f'<span class="cta-affiliate-sub">메인 라이브러리에서 팩 전체 프롬프트를 한 번에 확인</span></a>'
+                f'</section>'
+            )
+    pack_html = "".join(pack_blocks)
+
     tabs = "".join(
         f'<button class="model-tab{" active" if t["id"] == "base" else ""}" data-model="{t["id"]}">{esc(t["label"])}</button>'
         for t in MODEL_TABS
@@ -828,6 +940,7 @@ def recipe_page(r, recipes):
         <div class="prompt-acts">
           <button class="btn-primary" id="copy-btn" type="button">프롬프트 복사</button>
         </div>
+        {cta_block}
       </section>
       <section class="seo-card tip-card">
         <h2>실패 방지 팁</h2>
@@ -841,6 +954,7 @@ def recipe_page(r, recipes):
           <li>실패 팁대로 구도·레퍼런스·조명을 보정한 뒤 업스케일·색보정으로 마무리합니다.</li>
         </ol>
       </section>
+      {pack_html}
     </div>
 
     <aside class="seo-col">
@@ -871,16 +985,29 @@ def recipe_page(r, recipes):
   const PROMPTS = {data_json};
   const LABELS = {labels_json};
   const TIPS = {tips_json};
+  const AFF = {aff_json};
+  const REC_KEY = '{rec_key}';
   let model = 'base', mode = 't2v';
   const box = document.getElementById('prompt-box');
   const tip = document.getElementById('model-tip');
   const modeRow = document.getElementById('mode-row');
+  const cta = document.getElementById('cta');
+  function updateCta(){{
+    const key = model === 'base' ? REC_KEY : model;
+    const cfg = AFF[key] || AFF.runway;
+    cta.href = cfg.url;
+    cta.dataset.affiliateSlot = cfg.slot;
+    cta.dataset.affiliateActive = cfg.affiliate ? 'true' : 'false';
+    document.getElementById('cta-tool').textContent = cfg.model + ' · ' + cfg.tool;
+    document.getElementById('cta-sub').textContent = cfg.affiliate ? '제휴 링크 · 새 창에서 열림' : '공식 사이트로 이동 · 새 창에서 열림';
+  }}
   function render(){{
     const txt = model === 'base' ? PROMPTS.base[mode] : PROMPTS[model];
     box.textContent = txt;
     tip.innerHTML = '<b>' + LABELS[model] + '</b><span>' + TIPS[model] + '</span>';
     modeRow.style.visibility = model === 'base' ? 'visible' : 'hidden';
     document.querySelectorAll('#model-tabs .model-tab').forEach(function(b){{ b.classList.toggle('active', b.dataset.model === model); }});
+    updateCta();
   }}
   document.querySelectorAll('#model-tabs .model-tab').forEach(function(b){{ b.addEventListener('click', function(){{ model = b.dataset.model; render(); }}); }});
   document.querySelectorAll('#mode-toggle .mode-btn').forEach(function(b){{ b.addEventListener('click', function(){{
@@ -1016,7 +1143,7 @@ HAILUO_MODEL = {
 }
 
 
-def guide_page(models, recipes):
+def guide_page(models, recipes, affiliate):
     all_models = list(models) + [HAILUO_MODEL]
     title = "2026 AI 영상 모델 비교 가이드 — Veo 3.1·Kling 3.0·Seedance 2.5·Runway Gen-4.5·Hailuo | SHOTLAB"
     desc = (
@@ -1056,6 +1183,17 @@ def guide_page(models, recipes):
             return "ok"
         return ""
 
+    def site_cell(m):
+        sk = model_tool_key(m.get("name", ""), affiliate)
+        if sk:
+            cfg = affiliate[sk]
+            return (
+                f'<a class="btn-tool" style="margin-top:0;white-space:nowrap;" href="{esc(cfg["url"])}" target="_blank" '
+                f'rel="sponsored noopener noreferrer" data-affiliate-slot="{esc(cfg["slot"])}">'
+                f'{esc(cfg["tool"])} 바로 가기 ↗</a>'
+            )
+        return '<span style="color:var(--text-mute);font-size:11.5px;">서비스 종료</span>'
+
     rows = "".join(
         f"""<tr>
           <td><strong>{esc(m.get('name', ''))}</strong><div class="muted" style="font-size:11.5px;color:var(--text-mute);">{esc(m.get('maker', ''))}</div></td>
@@ -1063,6 +1201,7 @@ def guide_page(models, recipes):
           <td><strong>{esc(m.get('len', '-'))}</strong><div style="font-size:11.5px;color:var(--text-mute);">{esc(m.get('res', ''))}</div></td>
           <td>{esc(m.get('audio', '-'))}<div style="font-size:11.5px;color:var(--text-mute);">{esc(m.get('input', ''))}</div></td>
           <td style="color:var(--text-sub);max-width:340px;">{esc(m.get('note', ''))}</td>
+          <td>{site_cell(m)}</td>
         </tr>"""
         for m in all_models
     )
@@ -1079,11 +1218,18 @@ def guide_page(models, recipes):
             if t["id"] == "hailuo" or t["id"] == "veo" or t["id"] in ("kling", "runway", "seedance"):
                 ex = convert_prompt(t["id"], build_ctx(r))
                 break
+        cfg = affiliate.get(t["id"])
+        cta = (
+            f'<a class="btn-tool" href="{esc(cfg["url"])}" target="_blank" rel="sponsored noopener noreferrer" '
+            f'data-affiliate-slot="{esc(cfg["slot"])}">이 문법으로 바로 만들기 · {esc(cfg["tool"])} →</a>'
+            if cfg else ""
+        )
         sample_rows.append(f"""<div class="seo-card">
           <h2>{esc(t['label'])} 문법</h2>
           <p class="muted" style="margin-bottom:9px;">{esc(t['tip'])}</p>
           <pre class="grammar-sample">{esc(ex)}</pre>
           <p class="muted" style="margin-top:9px;">예시 기법: <a href="../recipes/{samples[0]['id']}.html" style="color:var(--amber-bright);">{esc(samples[0]['title'])}</a> · 모든 기법 페이지에서 원클릭 변환</p>
+          {cta}
         </div>""")
     sample_html = "".join(sample_rows)
 
@@ -1106,7 +1252,7 @@ def guide_page(models, recipes):
 
   <div class="table-wrap">
     <table class="cmp">
-      <thead><tr><th>모델</th><th>상태</th><th>길이 · 해상도</th><th>오디오 · 입력</th><th>특징 / 주의</th></tr></thead>
+      <thead><tr><th>모델</th><th>상태</th><th>길이 · 해상도</th><th>오디오 · 입력</th><th>특징 / 주의</th><th>공식 툴</th></tr></thead>
       <tbody>{rows}</tbody>
     </table>
   </div>
@@ -1246,11 +1392,40 @@ class PageCheck(HTMLParser):
             self.errors.append(f"mismatch </{tag}> (open {self.stack[-1]})")
 
 
-def validate(recipes):
+def validate(recipes, affiliate, packs):
     errors = []
     warnings = []
     html_files = [ROOT / "index.html", ROOT / "recipes" / "index.html", ROOT / "guides" / "models-2026.html"]
     html_files += [ROOT / "recipes" / f"{r['id']}.html" for r in recipes]
+
+    # monetization config checks (single source of truth in index.html)
+    idx_txt = (ROOT / "index.html").read_text(encoding="utf-8")
+    for needle in [
+        "const AFFILIATE_LINKS =", "const PACKS =", "이 기법 바로 만들기", "data-affiliate-slot=",
+        'rel="sponsored noopener noreferrer"', "제휴 고지", "pack-grid",
+    ]:
+        if needle not in idx_txt:
+            errors.append(f"index.html missing monetization marker: {needle}")
+    slots = set()
+    for key, cfg in affiliate.items():
+        url = cfg.get("url", "")
+        if not url.startswith("https://"):
+            errors.append(f"AFFILIATE_LINKS.{key}.url is not https: {url}")
+        if cfg.get("slot") in slots:
+            errors.append(f"duplicate affiliate slot: {cfg.get('slot')}")
+        slots.add(cfg.get("slot"))
+        if cfg.get("affiliate") and "ref=" not in url and "aff=" not in url and "?" not in url:
+            warnings.append(f"AFFILIATE_LINKS.{key} marked affiliate but URL has no tracking query: {url}")
+    recipe_ids = {r["id"] for r in recipes}
+    for p in packs:
+        ids = p.get("ids", [])
+        if len(ids) < 4:
+            errors.append(f"PACKS.{p.get('id')} has fewer than 4 recipes")
+        if len(set(ids)) != len(ids):
+            errors.append(f"PACKS.{p.get('id')} has duplicate ids")
+        for rid in ids:
+            if rid not in recipe_ids:
+                errors.append(f"PACKS.{p.get('id')} references unknown recipe id: {rid}")
 
     for f in html_files:
         if not f.exists():
@@ -1297,13 +1472,26 @@ def validate(recipes):
             'property="og:url"', 'name="twitter:card"', '"@type": "VideoObject"', '"@type": "HowTo"',
             '"@type": "BreadcrumbList"', f'../index.html#deck={r["id"]}', 'data-model="veo"',
             'data-model="kling"', 'data-model="runway"', 'data-model="seedance"', 'data-model="hailuo"',
+            'id="cta"', '이 기법 바로 만들기', 'data-affiliate-slot=',
+            'rel="sponsored noopener noreferrer"', '제휴 고지',
         ]:
             if needle not in txt:
                 errors.append(f"recipes/{r['id']}.html: missing {needle}")
+        for p in packs:
+            if r["id"] in p["ids"] and f'../index.html#deck={",".join(p["ids"])}' not in txt:
+                errors.append(f"recipes/{r['id']}.html: missing pack banner link for {p['id']}")
         if not (ROOT / f"{r['id']}.mp4").exists():
             errors.append(f"missing mp4 {r['id']}.mp4")
         if not (ROOT / "posters" / f"{r['id']}.jpg").exists():
             warnings.append(f"missing poster {r['id']}.jpg")
+
+    # guide page monetization checks
+    gtxt = (ROOT / "guides" / "models-2026.html").read_text(encoding="utf-8")
+    for needle in ['data-affiliate-slot="veo"', 'data-affiliate-slot="kling"', 'data-affiliate-slot="runway"',
+                   'data-affiliate-slot="seedance"', 'data-affiliate-slot="hailuo"', '이 문법으로 바로 만들기',
+                   'rel="sponsored noopener noreferrer"', '제휴 고지']:
+        if needle not in gtxt:
+            errors.append(f"guides/models-2026.html: missing {needle}")
 
     # sitemap
     sm = ROOT / "sitemap.xml"
@@ -1354,8 +1542,8 @@ def validate(recipes):
 
 def main():
     print("SHOTLAB SEO build")
-    recipes, models = load_data()
-    print(f"  loaded {len(recipes)} recipes, {len(models)} models")
+    recipes, models, affiliate, packs = load_data()
+    print(f"  loaded {len(recipes)} recipes, {len(models)} models, {len(affiliate)} affiliate slots, {len(packs)} packs")
 
     (ROOT / "recipes").mkdir(exist_ok=True)
     (ROOT / "guides").mkdir(exist_ok=True)
@@ -1365,14 +1553,14 @@ def main():
     make_posters(recipes)
 
     for r in recipes:
-        (ROOT / "recipes" / f"{r['id']}.html").write_text(recipe_page(r, recipes), encoding="utf-8")
+        (ROOT / "recipes" / f"{r['id']}.html").write_text(recipe_page(r, recipes, affiliate, packs), encoding="utf-8")
     (ROOT / "recipes" / "index.html").write_text(recipes_index_page(recipes), encoding="utf-8")
-    (ROOT / "guides" / "models-2026.html").write_text(guide_page(models, recipes), encoding="utf-8")
+    (ROOT / "guides" / "models-2026.html").write_text(guide_page(models, recipes, affiliate), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(recipes), encoding="utf-8")
     (ROOT / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     print(f"  generated {len(recipes)} recipe pages + recipes/index.html + guides/models-2026.html + sitemap.xml + robots.txt")
 
-    ok = validate(recipes)
+    ok = validate(recipes, affiliate, packs)
     sys.exit(0 if ok else 1)
 
 

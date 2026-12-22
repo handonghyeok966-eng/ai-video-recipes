@@ -1562,6 +1562,69 @@ button, input, select { font-family: inherit; }
     border-radius: 2px; margin-right: 6px; vertical-align: -1px;
   }
 }
+
+/* ===== Niche Prompt Packs (6순위 수익화 동선) ===== */
+.pack-strip {
+  margin: 18px 0 20px;
+  background: linear-gradient(180deg, rgba(245,158,11,0.07), rgba(18,21,28,0.9) 55%);
+  border: 1px solid rgba(245,158,11,0.28);
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+}
+.pack-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.pack-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--amber-bright); }
+.pack-heading { margin: 3px 0 2px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.pack-sub { margin: 0; font-size: 12.5px; color: var(--text-sub); }
+.pack-note { font-size: 11px; color: var(--text-mute); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
+.pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 980px) { .pack-grid { grid-template-columns: 1fr; } }
+.pack-card {
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 13px;
+  padding: 13px 13px 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.pack-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pack-tag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--amber-bright); background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.35); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+.pack-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-mute); }
+.pack-title { margin: 0; font-size: 15px; font-weight: 700; }
+.pack-desc { margin: 0; font-size: 12px; color: var(--text-sub); line-height: 1.5; min-height: 36px; }
+.pack-items { display: flex; flex-wrap: wrap; gap: 4px; }
+.pack-item { font-size: 10.5px; color: #cbd2df; border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; background: rgba(255,255,255,0.03); }
+.pack-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.pack-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  height: 30px; padding: 0 11px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+  text-decoration: none; cursor: pointer; border: 1px solid var(--line-strong);
+  background: var(--surface-2); color: var(--text); transition: all 0.14s;
+}
+.pack-btn:hover { border-color: var(--amber); color: var(--amber-bright); }
+.pack-btn.primary { background: var(--amber); border-color: var(--amber); color: #08090c; font-weight: 700; }
+.pack-btn.primary:hover { filter: brightness(1.08); color: #08090c; }
+
+/* ===== Affiliate / tool CTA ===== */
+.cta-affiliate {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 11px 13px; border-radius: 11px; text-decoration: none;
+  background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(234,88,12,0.1));
+  border: 1px solid rgba(245,158,11,0.55);
+  color: var(--text); transition: all 0.15s;
+}
+.cta-affiliate:hover { border-color: var(--amber-bright); background: linear-gradient(135deg, rgba(245,158,11,0.28), rgba(234,88,12,0.16)); }
+.cta-affiliate-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; }
+.cta-affiliate-label { color: var(--amber-bright); }
+.cta-affiliate-tool { color: var(--text); }
+.cta-affiliate-arrow { margin-left: auto; color: var(--amber-bright); font-family: 'JetBrains Mono', monospace; }
+.cta-affiliate-sub { font-size: 10.5px; color: var(--text-mute); }
+.cta-affiliate-sm { padding: 9px 11px; }
+.cta-affiliate-sm .cta-affiliate-main { font-size: 12.5px; }
+.m-site-link { display: inline-block; margin-top: 3px; font-size: 10.5px; color: var(--amber-bright); text-decoration: none; }
+.m-site-link:hover { text-decoration: underline; }
+
+/* Footer affiliate disclosure */
+.footer-disclosure {
+  max-width: var(--max-w); margin: 12px auto 0; padding-top: 12px;
+  border-top: 1px solid var(--line); font-size: 11px; color: var(--text-mute); line-height: 1.6;
+}
+.footer-disclosure strong { color: var(--text-sub); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1635,6 +1698,17 @@ button, input, select { font-family: inherit; }
       </div>
     </div>
     <div class="cheat-strip" id="shot-size-strip"></div>
+    <div class="pack-strip" id="pack-strip">
+      <div class="pack-head">
+        <div>
+          <span class="pack-eyebrow">NICHE PROMPT PACKS</span>
+          <h2 class="pack-heading">상황별 니치 프롬프트 팩</h2>
+          <p class="pack-sub">5개 기법을 한 묶음으로 — 덱으로 바로 열거나 내 샷 리스트에 통째로 담아 보세요.</p>
+        </div>
+        <span class="pack-note">외부 AI 툴 링크는 공식 사이트로 연결 · 제휴 전환 시 고지</span>
+      </div>
+      <div class="pack-grid" id="pack-grid"></div>
+    </div>
     <div class="toolbar">
       <div class="toolbar-left">
         <div class="search-wrap">
@@ -1750,6 +1824,14 @@ button, input, select { font-family: inherit; }
           <button class="btn-primary" id="pb-copy">프롬프트 복사</button>
           <button class="btn-secondary" id="pb-save">저장함에 담기</button>
         </div>
+        <a class="cta-affiliate cta-affiliate-sm" id="pb-cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false" style="margin-top:10px;">
+          <span class="cta-affiliate-main">
+            <span class="cta-affiliate-label">이 기법 바로 만들기</span>
+            <span class="cta-affiliate-tool" id="pb-cta-tool">Runway Gen-4.5 · Runway</span>
+            <span class="cta-affiliate-arrow">→</span>
+          </span>
+          <span class="cta-affiliate-sub" id="pb-cta-sub">공식 사이트로 이동 · 새 창에서 열림</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1777,6 +1859,10 @@ button, input, select { font-family: inherit; }
       <a href="guides/models-2026.html">모델 비교 가이드</a>
       <a href="https://github.com/handonghyeok966-eng/ai-video-recipes" target="_blank" rel="noopener">GitHub 저장소</a>
     </span>
+  </div>
+  <div class="footer-disclosure">
+    <strong>제휴 고지</strong> · 현재 외부 AI 영상 툴 링크(이 기법 바로 만들기 →)는 각 서비스의 <strong>공식 사이트</strong>로 연결됩니다.
+    제휴(어필리에이트) 프로그램 승인 후에는 제휴 링크로 전환될 수 있으며, 전환 시 버튼에 제휴 표시와 함께 안내합니다.
   </div>
 </footer>
 
@@ -1812,6 +1898,14 @@ button, input, select { font-family: inherit; }
         <div class="modal-prompt" id="modal-prompt"></div>
         <div class="model-tip" id="modal-model-tip"></div>
       </div>
+      <a class="cta-affiliate" id="modal-cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false">
+        <span class="cta-affiliate-main">
+          <span class="cta-affiliate-label">이 기법 바로 만들기</span>
+          <span class="cta-affiliate-tool" id="modal-cta-tool">Runway Gen-4.5 · Runway</span>
+          <span class="cta-affiliate-arrow">→</span>
+        </span>
+        <span class="cta-affiliate-sub" id="modal-cta-sub">공식 사이트로 이동 · 새 창에서 열림</span>
+      </a>
       <div class="modal-tip" id="modal-tip"></div>
       <a class="modal-seo-link" id="modal-seo-link" href="recipes/dolly_in.html" target="_blank" rel="noopener">개별 페이지로 열기 →</a>
       <div class="pb-actions" style="margin-top:auto;">
@@ -1866,6 +1960,34 @@ button, input, select { font-family: inherit; }
 
 <script>
 (function() {
+  // ===== 수익화 동선 중앙 설정 (공식 툴 / 제휴 슬롯) =====
+  // 지금은 각 툴의 공식 사이트 URL입니다. 제휴(어필리에이트) 승인 후에는
+  // 해당 항목의 url 값만 바꾸고 affiliate: true 로 바꾸면 모달·프롬프트 빌더·
+  // 개별 SEO 페이지·모델 가이드에 한 번에 반영됩니다.
+  // 예) kling: { ..., url: 'https://kling.ai/?ref=내코드', affiliate: true }
+  const AFFILIATE_LINKS = {
+    veo:      { slot: 'veo',      model: 'Veo 3.1',        tool: 'Google Flow', url: 'https://flow.google.com/',     affiliate: false, cta: 'Google Flow에서 바로 만들기' },
+    kling:    { slot: 'kling',    model: 'Kling 3.0',      tool: 'Kling AI',    url: 'https://kling.ai/',            affiliate: false, cta: 'Kling AI에서 바로 만들기' },
+    runway:   { slot: 'runway',   model: 'Runway Gen-4.5', tool: 'Runway',      url: 'https://runway.com/',          affiliate: false, cta: 'Runway에서 바로 만들기' },
+    seedance: { slot: 'seedance', model: 'Seedance 2.5',   tool: 'Dreamina',    url: 'https://dreamina.capcut.com/', affiliate: false, cta: 'Dreamina에서 바로 만들기' },
+    hailuo:   { slot: 'hailuo',   model: 'Hailuo 02',      tool: 'Hailuo AI',   url: 'https://hailuoai.video/',      affiliate: false, cta: 'Hailuo AI에서 바로 만들기' },
+    wan:      { slot: 'wan',      model: 'Wan 3.0',        tool: 'Wan AI',      url: 'https://wan.video/',           affiliate: false, cta: 'Wan AI에서 바로 만들기' },
+    comfy:    { slot: 'comfy',    model: 'Wan 2.2 (로컬)', tool: 'ComfyUI',     url: 'https://comfy.org/',           affiliate: false, cta: 'ComfyUI 다운로드' }
+  };
+
+  // ===== 니치 프롬프트 팩 (실제 레시피 ID 묶음 → #deck= 공유 덱으로 바로 열림) =====
+  const PACKS = [
+    { id: 'shorts-hook', title: '쇼츠 1초 후킹 팩', en: 'SHORTS 1-SEC HOOK PACK', badge: '9:16 쇼츠',
+      desc: '0~2초 이탈을 막는 속도감·반전·전환 컷 5개. 세로 숏폼 인트로에 바로 붙여 쓰세요.',
+      ids: ['fpv', 'crash_zoom', 'whip_pan', 'match_cut', 'snorricam'] },
+    { id: 'product-luxury', title: '제품 광고 럭셔리 팩', en: 'PRODUCT AD LUXURY PACK', badge: '제품 · 광고',
+      desc: '평범한 제품을 명품처럼 보이게 만드는 오빗·매크로·슬로모션·플레어 5개.',
+      ids: ['orbit', 'macro_probe', 'slow_motion', 'anamorphic_flare', 'overhead'] },
+    { id: 'cinematic-ending', title: '감성 시네마 엔딩 팩', en: 'CINEMATIC ENDING PACK', badge: '16:9 시네마',
+      desc: '여운 있게 마무리하는 드론 풀백·크레인·실루엣·타임랩스·돌리 아웃 5개.',
+      ids: ['drone_pullback', 'crane_up', 'silhouette', 'timelapse', 'dolly_out'] }
+  ];
+
   const RECIPES = [
     {
       cat: '감정', title: '돌리 인 (줌인)', en: 'DOLLY IN / PUSH-IN', mp4: 'dolly_in.mp4',
@@ -2693,6 +2815,90 @@ button, input, select { font-family: inherit; }
     return ctx.prompt;
   }
 
+  const TOOL_PATTERNS = [
+    { key: 'veo', re: /veo/i },
+    { key: 'kling', re: /kling/i },
+    { key: 'runway', re: /runway|act-two/i },
+    { key: 'seedance', re: /seedance|dreamina/i },
+    { key: 'hailuo', re: /hailuo/i },
+    { key: 'wan', re: /wan\s*3/i },
+    { key: 'comfy', re: /wan\s*2|comfyui/i }
+  ];
+  function recommendedToolKey(r) {
+    const feat = (r && r.feature) || '';
+    let best = null, bestIdx = Infinity;
+    for (const p of TOOL_PATTERNS) {
+      const m = feat.match(p.re);
+      if (m && m.index < bestIdx) { best = p.key; bestIdx = m.index; }
+    }
+    return best || 'runway';
+  }
+  function applyAffiliateCta(a, key) {
+    if (!a) return;
+    const cfg = AFFILIATE_LINKS[key] || AFFILIATE_LINKS.runway;
+    a.href = cfg.url;
+    a.target = '_blank';
+    a.rel = 'sponsored noopener noreferrer';
+    a.dataset.affiliateSlot = cfg.slot;
+    a.dataset.affiliateActive = cfg.affiliate ? 'true' : 'false';
+    const toolEl = document.getElementById(a.id + '-tool');
+    const subEl = document.getElementById(a.id + '-sub');
+    if (toolEl) toolEl.textContent = `${cfg.model} · ${cfg.tool}`;
+    if (subEl) subEl.textContent = cfg.affiliate ? '제휴 링크 · 새 창에서 열림' : '공식 사이트로 이동 · 새 창에서 열림';
+  }
+  function packRecipes(pack) {
+    return (pack.ids || []).map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+  }
+  function findPackForIds(ids) {
+    const key = ids.slice().sort().join(',');
+    return PACKS.find(p => p.ids.slice().sort().join(',') === key) || null;
+  }
+  function renderPacks() {
+    const grid = document.getElementById('pack-grid');
+    if (!grid) return;
+    grid.innerHTML = PACKS.map(p => {
+      const items = packRecipes(p);
+      return `<div class="pack-card" data-pack="${p.id}">
+        <div class="pack-card-top">
+          <span class="pack-tag">${p.badge}</span>
+          <span class="pack-count">${items.length} SHOTS</span>
+        </div>
+        <h3 class="pack-title">${escapeHtml(p.title)}</h3>
+        <p class="pack-desc">${escapeHtml(p.desc)}</p>
+        <div class="pack-items">${items.map(r => `<span class="pack-item">${escapeHtml(r.title)}</span>`).join('')}</div>
+        <div class="pack-actions">
+          <a class="pack-btn primary pack-open" href="#deck=${p.ids.join(',')}" data-pack-open="${p.id}">이 팩 덱 열기 →</a>
+          <button class="pack-btn pack-add" data-pack-add="${p.id}" type="button">＋ 내 샷 리스트에 담기</button>
+        </div>
+      </div>`;
+    }).join('');
+    grid.querySelectorAll('[data-pack-open]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const pack = PACKS.find(p => p.id === a.dataset.packOpen);
+        if (!pack) return;
+        const target = '#deck=' + pack.ids.join(',');
+        if (location.hash === target) handleDeckHash();
+        else location.hash = target;
+      });
+    });
+    grid.querySelectorAll('[data-pack-add]').forEach(b => {
+      b.addEventListener('click', () => {
+        const pack = PACKS.find(p => p.id === b.dataset.packAdd);
+        if (!pack) return;
+        let added = 0;
+        packRecipes(pack).slice().reverse().forEach(r => {
+          if (!savedItems.some(it => it.id === r.id || it.prompt === r.prompt)) {
+            savedItems.unshift({ id: r.id, title: r.title, prompt: r.prompt, at: Date.now() });
+            added++;
+          }
+        });
+        persistSaved(); renderRecipes(); renderDrawer();
+        showToast(added ? `${pack.title} ${added}컷을 내 샷 리스트에 담았어요` : '이미 내 샷 리스트에 담겨 있어요');
+      });
+    });
+  }
+
   const METHODS = [
     { cat:'기초', title:'T2V (Text-to-Video)', short:'텍스트만으로 새 장면 생성', badge:'b-cyan',
       what:'텍스트 프롬프트만으로 영상과 사운드를 한 번에 뽑는 기본 방식.',
@@ -3289,6 +3495,7 @@ button, input, select { font-family: inherit; }
     document.getElementById('modal-model-tip').innerHTML = `<b>${mt.label}</b><span>${mt.tip}</span>`;
     document.getElementById('modal-mode-row').style.visibility = modalModel === 'base' ? 'visible' : 'hidden';
     document.querySelectorAll('#modal-model-tabs .model-tab').forEach(b => b.classList.toggle('active', b.dataset.model === modalModel));
+    applyAffiliateCta(document.getElementById('modal-cta'), modalModel === 'base' ? recommendedToolKey(r) : modalModel);
   }
   function openModal(idx) {
     activeModalIdx = idx;
@@ -3496,8 +3703,11 @@ button, input, select { font-family: inherit; }
   function renderSharedDeck(ids) {
     sharedDeckIds = ids;
     const list = deckRecipesFromIds(ids);
-    document.getElementById('deck-title').textContent = `공유된 샷 리스트 (${list.length}컷)`;
-    document.getElementById('deck-sub').textContent = '링크로 공유된 샷 리스트예요. 내 샷 리스트로 가져오거나 바로 내보낼 수 있어요.';
+    const pack = findPackForIds(ids);
+    document.getElementById('deck-title').textContent = pack ? `${pack.title} (${list.length}컷)` : `공유된 샷 리스트 (${list.length}컷)`;
+    document.getElementById('deck-sub').textContent = pack
+      ? `${pack.desc} 니치 프롬프트 팩으로 공유된 덱이에요. 내 샷 리스트로 가져오거나 바로 내보낼 수 있어요.`
+      : '링크로 공유된 샷 리스트예요. 내 샷 리스트로 가져오거나 바로 내보낼 수 있어요.';
     document.getElementById('deck-modal-list').innerHTML = list.map((r, i) => `
       <div class="deck-row">
         <div class="deck-row-media"><video src="${r.mp4}" autoplay loop muted playsinline preload="metadata"></video></div>
@@ -3623,10 +3833,19 @@ button, input, select { font-family: inherit; }
   function renderModels() {
     const tb = document.getElementById('model-tbody');
     const items = MODELS.filter(m => modelCat === '전체' || (m.tags || []).includes(modelCat));
+    const sitePats = [
+      { re: /^Veo/i, key: 'veo' }, { re: /^Kling/i, key: 'kling' }, { re: /^Seedance/i, key: 'seedance' },
+      { re: /^Runway/i, key: 'runway' }, { re: /^Wan\s*3/i, key: 'wan' }, { re: /^Wan\s*2/i, key: 'comfy' }, { re: /^Hailuo/i, key: 'hailuo' }
+    ];
     tb.innerHTML = items.map(m => {
       const cls = /종료|주의/.test(m.status || '') ? 'warn' : (/오픈|로컬/.test(m.status || '') ? 'ok' : (/현역/.test(m.status || '') ? 'amber' : ''));
+      const siteHit = sitePats.find(x => x.re.test(m.name || ''));
+      const siteCfg = siteHit ? AFFILIATE_LINKS[siteHit.key] : null;
+      const siteLink = siteCfg
+        ? `<a class="m-site-link" href="${siteCfg.url}" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="${siteCfg.slot}">${siteCfg.tool} 공식 사이트 ↗</a>`
+        : '';
       return `<tr>
-        <td><div class="m-name">${m.name}</div><div class="m-maker">${m.maker || ''}</div></td>
+        <td><div class="m-name">${m.name}</div><div class="m-maker">${m.maker || ''}</div>${siteLink}</td>
         <td><span class="m-badge ${cls}">${m.status || ''}</span></td>
         <td><div style="font-weight:600;color:var(--text);">${m.len || '-'}</div><div class="m-maker">${m.res || ''}</div></td>
         <td><div style="font-weight:500;">${m.audio || '-'}</div><div class="m-maker">${m.input || ''}</div></td>
@@ -3705,6 +3924,7 @@ button, input, select { font-family: inherit; }
     const mt = MODEL_TABS.find(t => t.id === pbModel) || MODEL_TABS[0];
     document.getElementById('pb-model-tip').innerHTML = `<b>${mt.label}</b><span>${mt.tip}</span>`;
     document.querySelectorAll('#pb-model-tabs .model-tab').forEach(b => b.classList.toggle('active', b.dataset.model === pbModel));
+    applyAffiliateCta(document.getElementById('pb-cta'), pbModel === 'base' ? 'runway' : pbModel);
   }
   mountPb('pb-camera', 'camera');
   mountPb('pb-shot', 'shot');
@@ -3749,6 +3969,7 @@ button, input, select { font-family: inherit; }
   }
 
   // Initial render
+  renderPacks();
   renderDpFilters();
   syncDpUi();
   renderRecipes();

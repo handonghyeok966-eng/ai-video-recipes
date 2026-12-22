@@ -188,7 +188,7 @@ button { font-family: inherit; }
 .dir-body p { margin: 0; font-size: 12.5px; color: #c8cfdc; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dir-body .more { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--amber-bright); }
 .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; margin-bottom: 18px; }
-table.cmp { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13px; }
+table.cmp { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 13px; }
 table.cmp th {
   text-align: left; padding: 12px 14px; font-family: 'JetBrains Mono', monospace;
   font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--text-mute);
@@ -203,6 +203,32 @@ table.cmp td strong { color: var(--text); }
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
 @media (max-width: 780px) { .guide-grid { grid-template-columns: 1fr; } }
 .grammar-sample { margin: 0; background: #07080b; border: 1px solid var(--line); border-radius: 9px; padding: 10px 11px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+
+/* Affiliate / tool CTA (6순위 수익화 동선) */
+.cta-affiliate {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 11px 13px; border-radius: 11px; text-decoration: none;
+  background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(234,88,12,.1));
+  border: 1px solid rgba(245,158,11,.55); color: var(--text); transition: all .15s;
+}
+.cta-affiliate:hover { border-color: var(--amber-bright); background: linear-gradient(135deg, rgba(245,158,11,.28), rgba(234,88,12,.16)); }
+.cta-affiliate-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; }
+.cta-affiliate-label { color: var(--amber-bright); }
+.cta-affiliate-tool { color: var(--text); }
+.cta-affiliate-arrow { margin-left: auto; color: var(--amber-bright); font-family: 'JetBrains Mono', monospace; }
+.cta-affiliate-sub { font-size: 10.5px; color: var(--text-mute); }
+.cta-affiliate-sm { padding: 9px 11px; margin-top: 10px; }
+.cta-affiliate-sm .cta-affiliate-main { font-size: 12.5px; }
+.prompt-acts + .cta-affiliate { margin-top: 10px; }
+.btn-tool {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 9px;
+  padding: 6px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+  text-decoration: none; color: var(--amber-bright);
+  border: 1px solid rgba(245,158,11,.5); background: var(--amber-soft);
+}
+.btn-tool:hover { background: var(--amber); color: #08090c; }
+.affiliate-note { font-size: 11px; color: var(--text-mute); line-height: 1.6; }
+.seo-affiliate-note { max-width: var(--max-w); margin: 10px auto 0; padding-top: 10px; border-top: 1px solid var(--line); }
 
 .seo-footer { border-top: 1px solid var(--line); background: #06070a; padding: 22px 20px; }
 .seo-footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 12px; color: var(--text-mute); }
