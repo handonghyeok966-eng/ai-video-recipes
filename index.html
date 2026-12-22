@@ -2371,7 +2371,8 @@ button, input, select { font-family: inherit; }
   }
   #recipe-filters::-webkit-scrollbar { display: none; }
   #recipe-filters .chip { flex: 0 0 auto; height: 28px; padding: 0 10px; font-size: 11.5px; }
-  .toolbar-actions { flex-wrap: nowrap; gap: 5px; overflow: hidden; }
+  .toolbar-actions { flex-wrap: nowrap; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+  .toolbar-actions::-webkit-scrollbar { display: none; }
   .toolbar-actions .shorts-btn,
   .toolbar-actions .chip-toggle { height: 28px; padding: 0 8px; font-size: 10.5px; white-space: nowrap; }
   .toolbar-actions .view-switch { margin-left: auto; flex-shrink: 0; }
