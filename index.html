@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI 영상 연출 레시피</title>
+<meta name="description" content="AI 영상(Veo 3.1, Kling 3.0, Runway Gen-4.5, Seedance 2.5 등)을 만들 때 장면별 카메라 무빙·프롬프트·제작 방식·모델 비교를 한 페이지에 정리한 실전 연출 레시피 가이드.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 영상 연출 레시피">
+<meta property="og:description" content="원하는 장면을 찾으면 실제 AI 클립 프리뷰, 써야 할 툴 기능 위치, 바로 복붙하는 프롬프트까지 한 번에 보여줘요.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 영상 연출 레시피">
+<meta name="twitter:description" content="장면별 카메라 무빙·프롬프트·제작 방식·모델 비교를 한 페이지에 정리한 AI 영상 연출 레시피 가이드.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/*
+ * Three things this page could be:
+ * 1. A stack of storyboard index cards on a corkboard.
+ * 2. A cinema editing suite / shot-recipe monitor console (#0b0e14 matte
+ *    slate ground, crisp 1px hairline borders, amber #f5a524 & cyan #38bdf8
+ *    monitor indicators) where creators look up "what shot do I need?" and
+ *    immediately see moving footage, the exact tool feature, and the prompt.
+ * 3. A bright film-school textbook with margin diagrams.
+ *
+ * Chosen: #2 (Cinema shot-recipe monitor console).
+ */
+:root {
+  --bg: #0b0e14;
+  --surface: #131823;
+  --surface-2: #1a2130;
+  --surface-3: #222b3e;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f5f9;
+  --text-sub: #a9b4c8;
+  --text-mute: #7c879c;
+  --amber: #f5a524;
+  --amber-soft: rgba(245, 165, 36, 0.14);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.14);
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f5f8;
+    --surface: #ffffff;
+    --surface-2: #eceff5;
+    --surface-3: #e1e6ef;
+    --line: rgba(15, 23, 42, 0.08);
+    --line-strong: rgba(15, 23, 42, 0.16);
+    --text: #0f172a;
+    --text-sub: #475569;
+    --text-mute: #64748b;
+    --amber: #b45309;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --cyan: #0369a1;
+    --cyan-soft: rgba(2, 132, 199, 0.12);
+    --green: #047857;
+    --green-soft: rgba(5, 150, 105, 0.12);
+    --rose: #be123c;
+    --rose-soft: rgba(225, 29, 72, 0.11);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.52;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 14px 0;
+}
+
+/* Header */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 16px 16px;
+  box-shadow: var(--shadow);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.rec-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  color: var(--rose); background: var(--rose-soft);
+  padding: 4px 10px; border-radius: 999px;
+}
+.rec-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--rose);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+.timecode {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px; color: var(--text-mute);
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-size: 27px; font-weight: 400; line-height: 1.18;
+}
+.hero p {
+  margin: 0; font-size: 13.5px; color: var(--text-sub);
+}
+
+/* Sticky nav */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--bg);
+  padding: 10px 0 8px;
+  min-width: 0;
+}
+.tabs {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-sub);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+.tab-btn.active {
+  background: var(--amber); border-color: var(--amber); color: #0b0e14;
+}
+@media (prefers-color-scheme: light) {
+  .tab-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; }
+}
+
+.section { display: none; animation: fadeUp .18s ease; }
+.section.active { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+.sec-head { margin: 4px 0 10px; }
+.sec-head h2 { margin: 0 0 3px; font-size: 18px; font-weight: 700; }
+.sec-head p { margin: 0; font-size: 13px; color: var(--text-sub); }
+
+/* Search + Filter */
+.search-bar {
+  width: 100%; min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.search-bar:focus { outline: none; border-color: var(--amber); }
+
+.chip-row {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin-bottom: 12px; padding-bottom: 2px;
+}
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 40px; padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-sub);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+.chip.active {
+  background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 6px;
+  margin-right: 4px;
+}
+.b-amber { background: var(--amber-soft); color: var(--amber); }
+.b-cyan { background: var(--cyan-soft); color: var(--cyan); }
+.b-green { background: var(--green-soft); color: var(--green); }
+.b-rose { background: var(--rose-soft); color: var(--rose); }
+.b-gray { background: var(--surface-3); color: var(--text-sub); }
+
+/* Shot Recipe Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .recipe-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.recipe-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.recipe-card.has-video {
+  border-color: rgba(245, 165, 36, 0.38);
+}
+
+/* Media / Preview Stage */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070a0f;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.stage-badge {
+  position: absolute; top: 8px; left: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; font-weight: 700;
+  padding: 3px 8px; border-radius: 6px;
+  background: rgba(7, 10, 15, 0.78);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+.stage-badge.ai {
+  color: #fbbf24;
+  border-color: rgba(245, 165, 36, 0.55);
+}
+
+/* Viewfinder animated previews (for non-video cards) */
+.vf {
+  position: relative; width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 45%, #1e293b 0%, #090d14 78%);
+  overflow: hidden;
+}
+.vf-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 33.33% 33.33%;
+  pointer-events: none;
+}
+.vf-frame {
+  position: absolute; inset: 12px;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.vf-scene {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.vf-subject {
+  width: 66px; height: 66px; border-radius: 16px;
+  background: linear-gradient(135deg, #f5a524, #fb7185);
+  box-shadow: 0 12px 30px rgba(245, 165, 36, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; color: #0b0e14;
+}
+.vf-bg-bars {
+  position: absolute; bottom: 0; left: -20%; right: -20%; height: 42%;
+  display: flex; align-items: flex-end; justify-content: space-around; opacity: 0.35;
+}
+.vf-bar { width: 10%; background: #38bdf8; border-radius: 4px 4px 0 0; }
+.vf-label {
+  position: absolute; bottom: 8px; right: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: rgba(255,255,255,.65);
+}
+
+/* Keyframes for each camera move */
+@keyframes kPan { 0%,100%{transform:translateX(-28%)} 50%{transform:translateX(28%)} }
+@keyframes kTilt { 0%,100%{transform:translateY(22%)} 50%{transform:translateY(-22%)} }
+@keyframes kTrack { 0%{transform:translateX(-38%) scale(.9)} 50%{transform:translateX(38%) scale(1.06)} 100%{transform:translateX(-38%) scale(.9)} }
+@keyframes kHandheld {
+  0%{transform:translate(0,0) rotate(0)}
+  20%{transform:translate(4px,-3px) rotate(1.2deg)}
+  40%{transform:translate(-5px,2px) rotate(-1deg)}
+  60%{transform:translate(3px,4px) rotate(.8deg)}
+  80%{transform:translate(-3px,-4px) rotate(-1.2deg)}
+  100%{transform:translate(0,0) rotate(0)}
+}
+@keyframes kWhip {
+  0%,35%{transform:translateX(-36%) scaleX(1); filter:blur(0)}
+  48%{transform:translateX(0) scaleX(1.55); filter:blur(4px)}
+  60%,100%{transform:translateX(36%) scaleX(1); filter:blur(0)}
+}
+@keyframes kRackFg { 0%,45%{filter:blur(0);transform:scale(1.04)} 55%,100%{filter:blur(5px);transform:scale(.96)} }
+@keyframes kRackBg { 0%,45%{filter:blur(5px);opacity:.45} 55%,100%{filter:blur(0);opacity:1} }
+@keyframes kCrash { 0%,55%{transform:scale(.75)} 70%,100%{transform:scale(1.85)} }
+@keyframes kMorph {
+  0%,30%{border-radius:14px; background:linear-gradient(135deg,#38bdf8,#6366f1); transform:rotate(0) scale(1)}
+  55%,85%{border-radius:50%; background:linear-gradient(135deg,#f5a524,#fb7185); transform:rotate(180deg) scale(1.18)}
+  100%{border-radius:14px; background:linear-gradient(135deg,#38bdf8,#6366f1); transform:rotate(360deg) scale(1)}
+}
+@keyframes kFpPov { 0%{transform:translateY(8px) scale(.75)} 50%{transform:translateY(-4px) scale(1.42)} 100%{transform:translateY(8px) scale(.75)} }
+@keyframes kLip { 0%,100%{transform:scaleY(.35)} 25%{transform:scaleY(1.15)} 50%{transform:scaleY(.55)} 75%{transform:scaleY(1.3)} }
+
+.anim-pan .vf-bg-bars { animation: kPan 3.6s ease-in-out infinite; }
+.anim-tilt .vf-bg-bars { animation: kTilt 3.6s ease-in-out infinite; }
+.anim-tilt .vf-subject { animation: kTilt 3.6s ease-in-out infinite; }
+.anim-track .vf-subject { animation: kTrack 3.2s ease-in-out infinite; }
+.anim-track .vf-bg-bars { animation: kPan 3.2s linear infinite reverse; }
+.anim-handheld .vf-scene { animation: kHandheld 2.4s ease-in-out infinite; }
+.anim-whip .vf-scene { animation: kWhip 2.8s cubic-bezier(.77,0,.18,1) infinite; }
+.anim-crash .vf-subject { animation: kCrash 2.8s cubic-bezier(.16,1,.3,1) infinite; }
+.anim-morph .vf-subject { animation: kMorph 3.8s ease-in-out infinite; }
+.anim-fpv .vf-scene { animation: kFpPov 2.6s ease-in-out infinite; }
+.anim-rack .vf-subject { animation: kRackFg 3.2s ease-in-out infinite; }
+.anim-rack .vf-bg-bars { animation: kRackBg 3.2s ease-in-out infinite; opacity: 0.9; }
+.anim-lip .mouth {
+  width: 34px; height: 12px; border-radius: 999px; background: #0b0e14;
+  animation: kLip 1.2s ease-in-out infinite;
+}
+
+/* Recipe Body */
+.recipe-body {
+  padding: 13px 14px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  flex: 1;
+}
+.need-line {
+  font-size: 13px; font-weight: 700;
+  color: var(--amber);
+  line-height: 1.38;
+}
+.recipe-title {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+}
+.recipe-title h3 {
+  margin: 0; font-size: 16px; font-weight: 700;
+}
+.recipe-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--text-mute);
+}
+.info-box {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px; color: var(--text-sub);
+}
+.info-box strong { color: var(--text); font-weight: 700; }
+
+.prompt-strip {
+  display: flex; align-items: center; gap: 8px;
+  background: #070a0f;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.prompt-strip code {
+  flex: 1; min-width: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px; color: #e2e8f0;
+  word-break: break-word;
+}
+.copy-chip {
+  flex: 0 0 auto; min-height: 36px; padding: 0 11px;
+  border-radius: 8px; border: 0;
+  background: var(--amber); color: #0b0e14;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer;
+}
+.tip-line {
+  font-size: 12px; color: var(--text-mute);
+  margin-top: auto;
+}
+
+/* Panels & Other Tabs */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-bottom: 12px;
+}
+.tech-list, .model-grid {
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+}
+@media (min-width: 760px) {
+  .tech-list, .model-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.tech-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.tech-card.open { border-color: var(--amber); }
+.tech-head {
+  width: 100%; min-height: 66px; padding: 13px 14px;
+  background: transparent; border: 0; color: var(--text);
+  text-align: left; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  font-family: 'Pretendard', sans-serif;
+}
+.tech-title { font-size: 15px; font-weight: 700; margin: 2px 0; }
+.tech-short { font-size: 12.5px; color: var(--text-sub); }
+.chev { font-family: 'JetBrains Mono', monospace; color: var(--text-mute); transition: transform .15s; }
+.tech-card.open .chev { transform: rotate(90deg); color: var(--amber); }
+.tech-body {
+  display: none; padding: 11px 14px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--text-sub);
+}
+.tech-card.open .tech-body { display: block; }
+.tech-body p { margin: 0 0 6px; }
+.tech-body strong { color: var(--text); }
+
+.model-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.model-card.ended { opacity: 0.7; border-style: dashed; }
+.model-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.model-name { font-size: 16px; font-weight: 700; }
+.model-maker { font-size: 12px; color: var(--text-mute); }
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
+.spec-box { background: var(--surface-2); border-radius: 10px; padding: 7px 9px; }
+.spec-k { font-size: 11px; color: var(--text-mute); }
+.spec-v { font-size: 12.5px; font-weight: 600; color: var(--text); margin-top: 1px; }
+.model-note { font-size: 12.5px; color: var(--text-sub); margin: 0; }
+
+.matrix { width: 100%; border-collapse: collapse; font-size: 13px; }
+.matrix th, .matrix td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+.matrix th { color: var(--text-mute); font-size: 12px; }
+.matrix tr:last-child td { border-bottom: 0; }
+
+/* Prompt Builder */
+.builder-group { margin-bottom: 13px; }
+.builder-label {
+  display: flex; justify-content: space-between;
+  font-size: 13px; font-weight: 700; margin-bottom: 6px;
+}
+.builder-label span { font-size: 11.5px; font-weight: 400; color: var(--text-mute); }
+.opt-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt-btn {
+  min-height: 42px; padding: 0 11px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--text-sub); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.opt-btn.selected {
+  background: var(--amber-soft); border-color: var(--amber); color: var(--amber);
+}
+.input-box {
+  width: 100%; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--surface-2); color: var(--text); font-size: 14px;
+}
+.prompt-out {
+  background: #070a0f; color: #e2e8f0;
+  border: 1px solid var(--line-strong); border-radius: 12px;
+  padding: 13px; font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; line-height: 1.6; white-space: pre-wrap; margin-bottom: 10px;
+}
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-primary, .btn-secondary {
+  flex: 1 1 120px; min-height: 46px; border-radius: 12px;
+  font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid transparent;
+}
+.btn-primary { background: var(--amber); color: #0b0e14; }
+.btn-secondary { background: var(--surface-2); border-color: var(--line-strong); color: var(--text); }
+.saved-list { display: grid; gap: 8px; margin-top: 8px; }
+.saved-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+.saved-text { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text); margin-bottom: 6px; word-break: break-word; }
+.mini-btn { min-height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-sub); font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px; }
+
+/* Workflows */
+.wf-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+.wf-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wf-head h3 { margin: 4px 0 0; font-size: 15.5px; }
+.wf-prog { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--green); font-weight: 700; }
+.prog-bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+.prog-fill { height: 100%; background: var(--green); transition: width .2s; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 6px; border-radius: 10px; cursor: pointer; }
+.check-box { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 2px; border-radius: 6px; border: 2px solid var(--line-strong); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #0b0e14; }
+.check-row.done .check-box { background: var(--green); border-color: var(--green); }
+.check-row.done .check-label { text-decoration: line-through; color: var(--text-mute); }
+.check-label { font-size: 13.5px; color: var(--text); }
+.check-desc { display: block; font-size: 12px; color: var(--text-mute); text-decoration: none; margin-top: 1px; }
+
+.footer-cta {
+  margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 15px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.footer-cta p { margin: 0; font-size: 13px; color: var(--text-sub); }
+.footer-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-mute); }
+.cta-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 15px; border-radius: 10px;
+  background: var(--cyan); color: #0b0e14;
+  font-size: 13px; font-weight: 700; text-decoration: none;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(18px);
+  background: #0f172a; color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 10px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 90;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="rec-pill"><span class="rec-dot"></span>SHOT RECIPE · 2026.12</div>
+      <div class="timecode">AI CLIP 4종 + LIVE PREVIEW</div>
+    </div>
+    <h1>이런 장면 만들 때, 뭘 어떻게 넣을까?</h1>
+    <p>원하는 장면(연출)을 찾으면 움직이는 프리뷰, 써야 할 툴 기능 위치, 바로 복붙하는 프롬프트까지 한 번에 보여줘요.</p>
+  </header>
+
+  <nav class="nav-wrap" aria-label="섹션 탭">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="recipes">🎬 장면별 레시피</button>
+      <button class="tab-btn" data-tab="methods">🧠 제작 방식</button>
+      <button class="tab-btn" data-tab="models">📊 2026 모델</button>
+      <button class="tab-btn" data-tab="prompt">✨ 프롬프트 빌더</button>
+      <button class="tab-btn" data-tab="workflow">✅ 워크플로우</button>
+    </div>
+  </nav>
+
+  <!-- TAB 1: 장면별 레시피 (메인) -->
+  <section class="section active" id="sec-recipes">
+    <input class="search-bar" id="recipe-search" type="search" placeholder="예: 줌인, 제품, 회전, 변신, 표정, 드론, 립싱크 검색...">
+    <div class="chip-row" id="recipe-filters">
+      <button class="chip active" data-rfilter="all">전체 12</button>
+      <button class="chip" data-rfilter="감정">감정·몰입</button>
+      <button class="chip" data-rfilter="제품">제품·광고</button>
+      <button class="chip" data-rfilter="공간">공간·전경</button>
+      <button class="chip" data-rfilter="전환">속도·전환</button>
+      <button class="chip" data-rfilter="인물">인물·대화</button>
+    </div>
+    <div class="recipe-grid" id="recipe-grid"></div>
+  </section>
+
+  <!-- TAB 2: AI 제작 방식 -->
+  <section class="section" id="sec-methods">
+    <div class="sec-head">
+      <h2>AI 영상 제작 방식 10종</h2>
+      <p>프롬프트 외에 어떤 입력·제어 기능을 써야 원하는 결과가 나오는지 정리했어요.</p>
+    </div>
+    <div class="chip-row" id="method-filters">
+      <button class="chip active" data-filter="all">전체</button>
+      <button class="chip" data-filter="기초">입문·기초</button>
+      <button class="chip" data-filter="제어">정밀 제어</button>
+      <button class="chip" data-filter="편집">편집·후반</button>
+      <button class="chip" data-filter="로컬">로컬·고급</button>
+    </div>
+    <div class="tech-list" id="tech-list"></div>
+  </section>
+
+  <!-- TAB 3: 2026 모델 비교 -->
+  <section class="section" id="sec-models">
+    <div class="sec-head">
+      <h2>2026년 12월 기준 주요 모델</h2>
+      <p>공식 문서와 현재 서비스 상태 기준 (Sora 2 API는 2026년 9월 종료).</p>
+    </div>
+    <div class="chip-row" id="model-filters">
+      <button class="chip active" data-mfilter="all">전체</button>
+      <button class="chip" data-mfilter="audio">네이티브 오디오</button>
+      <button class="chip" data-mfilter="4k">4K 지원</button>
+      <button class="chip" data-mfilter="open">로컬·오픈웨이트</button>
+    </div>
+    <div class="model-grid" id="model-grid"></div>
+    <div class="panel" style="margin-top:12px">
+      <h3 style="margin:0 0 8px;font-size:15px">목적별 한 줄 선택</h3>
+      <table class="matrix">
+        <thead><tr><th>원하는 결과</th><th>추천 툴</th></tr></thead>
+        <tbody>
+          <tr><td>대사 + 효과음 + 시네마틱 컷</td><td><strong>Veo 3.1</strong> · <strong>Kling 3.0</strong></td></tr>
+          <tr><td>15~30초 원테이크 · 캐릭터 30장 참조</td><td><strong>Seedance 2.5</strong></td></tr>
+          <tr><td>실사 V2V · HDR/ProRes 후반작업</td><td><strong>Runway Gen-4.5 + Aleph 2.0</strong></td></tr>
+          <tr><td>무료·무제한 로컬 / LoRA 학습</td><td><strong>Wan 2.2 + ComfyUI</strong> (16GB VRAM)</td></tr>
+          <tr><td>PDF·슬라이드·문서 → 영상</td><td><strong>Wan 3.0</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: 프롬프트 빌더 -->
+  <section class="section" id="sec-prompt">
+    <div class="sec-head">
+      <h2>시네마틱 프롬프트 빌더</h2>
+      <p>탭해서 조합하면 바로 복붙 가능한 영어 프롬프트가 완성돼요.</p>
+    </div>
+    <div class="panel">
+      <div class="builder-group">
+        <div class="builder-label">주체 (Subject)<span>누구/무엇이 나오나요?</span></div>
+        <input class="input-box" id="pb-subject" type="text" value="A lone barista pouring steaming latte art">
+      </div>
+      <div class="builder-group">
+        <div class="builder-label">카메라 무빙<span>한 컷에 하나만!</span></div>
+        <div class="opt-wrap" id="pb-camera"></div>
+      </div>
+      <div class="builder-group">
+        <div class="builder-label">샷·구도</div>
+        <div class="opt-wrap" id="pb-shot"></div>
+      </div>
+      <div class="builder-group">
+        <div class="builder-label">조명·분위기</div>
+        <div class="opt-wrap" id="pb-light"></div>
+      </div>
+      <div class="builder-group">
+        <div class="builder-label">스타일·질감</div>
+        <div class="opt-wrap" id="pb-style"></div>
+      </div>
+      <div class="builder-group">
+        <div class="builder-label">오디오 힌트<span>Veo 3.1 / Kling 3.0용</span></div>
+        <div class="opt-wrap" id="pb-audio"></div>
+      </div>
+      <div class="prompt-out" id="pb-output"></div>
+      <div class="btn-row">
+        <button class="btn-primary" id="pb-copy">프롬프트 복사</button>
+        <button class="btn-secondary" id="pb-save">보관함에 저장</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="builder-label">저장한 프롬프트 <span id="saved-count">0개</span></div>
+      <div class="saved-list" id="saved-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 워크플로우 -->
+  <section class="section" id="sec-workflow">
+    <div class="sec-head">
+      <h2>실전 워크플로우 체크리스트</h2>
+      <p>체크한 진행 상황은 자동 저장돼요.</p>
+    </div>
+    <div id="wf-container"></div>
+  </section>
+
+  <footer class="footer-cta">
+    <p><strong>AI 영상 연출 레시피</strong> · 원하는 장면을 찾아 프롬프트를 복사해 바로 사용하세요.</p>
+    <span class="footer-note">2026.12 기준 · Veo 3.1 / Kling 3.0 / Seedance 2.5 / Runway Gen-4.5 / Wan</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const RECIPES = [
+    {
+      cat: '감정', title: '돌리 인 (줌인)', en: 'DOLLY IN / PUSH-IN', mp4: 'dolly_in.mp4',
+      need: '"주인공 표정이나 작은 제품에 확 몰입시키고 싶을 때"',
+      feature: 'Runway Camera Control(Zoom/Dolly +), Kling Camera Move(Move Forward), Veo 3.1 I2V 프롬프트',
+      prompt: 'Smooth cinematic dolly in shot slowly pushing forward toward [subject], shallow depth of field, golden morning light.',
+      tip: '줌(Zoom)은 화면만 커지지만 돌리 인(Dolly In)은 배경 원근감까지 바뀌어 훨씬 영화 같아요.'
+    },
+    {
+      cat: '공간', title: '돌리 아웃 (줌아웃)', en: 'DOLLY OUT / PULL-OUT', mp4: 'dolly_out.mp4',
+      need: '"작은 단서에서 시작해 넓은 분위기·상황을 반전처럼 보여줄 때"',
+      feature: 'Runway Camera Control(Dolly -), Kling Camera Move(Move Backward), Veo 3.1 End Frame 고정',
+      prompt: 'Smooth cinematic dolly out shot slowly pulling backward from [object] to reveal the moody wide environment.',
+      tip: '뒷배경을 AI가 지어내야 하므로 I2V보다 End Frame(끝 장면) 이미지를 같이 넣으면 실패가 확 줄어요.'
+    },
+    {
+      cat: '제품', title: '오빗 회전 (Orbit)', en: 'ORBIT / ARC SHOT', mp4: 'orbit.mp4',
+      need: '"제품이나 캐릭터를 고급스럽게 360° 돌며 입체적으로 보여줄 때"',
+      feature: 'Runway Camera Control(Pan/Orbit), Kling 3.0 Multi-Ref, Seedance 2.5 제품 턴어라운드',
+      prompt: 'Smooth 180-degree orbital tracking camera shot circling around [product] on a dark pedestal, dramatic rim lighting.',
+      tip: '옆·뒷면 모양이 깨지기 쉬워요. 제품 앞/옆/뒤 레퍼런스 사진을 2~3장 넣으면 완벽하게 유지돼요.'
+    },
+    {
+      cat: '공간', title: '드론 풀백 (엔딩)', en: 'DRONE PULLBACK', mp4: 'drone_pullback.mp4',
+      need: '"사람은 작게, 자연·도시의 웅장한 스케일로 여운 있게 끝낼 때"',
+      feature: 'Kling Camera Move(Zoom Out + Tilt Up), Veo 3.1 T2V/I2V, Wan 3.0 광각 클립',
+      prompt: 'Cinematic aerial drone pullback shot flying backward and upward away from [subject], revealing vast landscape.',
+      tip: '오프닝·엔딩 인서트 컷으로 최고예요. 첫 문장에 "aerial drone"과 "backward and upward"를 꼭 넣으세요.'
+    },
+    {
+      cat: '공간', title: '패닝 (좌↔우 훑기)', en: 'PAN LEFT / RIGHT', anim: 'anim-pan',
+      need: '"가로로 넓은 공간, 테이블 위 제품 라인업, 풍경을 차분히 훑을 때"',
+      feature: 'Runway Camera Control(Horizontal), Kling Camera Move(Pan Left/Right)',
+      prompt: 'Smooth slow horizontal pan from left to right across [scene], steady tripod, natural lighting.',
+      tip: '속도가 빠르면 배경이 뭉개집니다. 반드시 "slow, steady"를 붙여 주세요.'
+    },
+    {
+      cat: '감정', title: '틸트 업 / 다운', en: 'TILT UP / DOWN', anim: 'anim-tilt',
+      need: '"발끝→얼굴, 건물 바닥→옥상처럼 시선을 위아래로 끌어올릴 때"',
+      feature: 'Runway Camera Control(Vertical), Kling Camera Move(Tilt Up/Down)',
+      prompt: 'Slow cinematic tilt up from [bottom detail] to reveal [top subject], dramatic low-angle framing.',
+      tip: '인물의 카리스마나 건물의 높이를 강조할 때 줌인보다 훨씬 강렬합니다.'
+    },
+    {
+      cat: '제품', title: '트래킹 팔로우', en: 'TRACKING SHOT', anim: 'anim-track',
+      need: '"달리는 차, 걷는 사람, 이동하는 대상을 같은 속도로 따라갈 때"',
+      feature: 'Runway Act-Two/Gen-4.5, Kling 3.0 Motion Control, ComfyUI Depth ControlNet',
+      prompt: 'Side tracking shot moving alongside [moving subject] at matching speed, motion-blurred background.',
+      tip: '배경에 적당한 모션 블러를 주면 속도감이 2배 살아납니다.'
+    },
+    {
+      cat: '감정', title: '핸드헬드 (현장감)', en: 'HANDHELD SHAKE', anim: 'anim-handheld',
+      need: '"브이로그·다큐·긴장감 넘치는 추격처럼 진짜 카메라로 찍은 티 낼 때"',
+      feature: 'Runway Gen-4.5 프롬프트, Veo 3.1 프롬프트',
+      prompt: 'Subtle natural handheld camera movement, candid documentary aesthetic, authentic micro-shakes.',
+      tip: '"intense shake" 대신 "subtle micro-shakes"라고 써야 멀미 안 나고 자연스러워요.'
+    },
+    {
+      cat: '전환', title: '휩팬 트랜지션', en: 'WHIP PAN', anim: 'anim-whip',
+      need: '"A 장면에서 B 장면으로 휙 넘기며 템포감 있는 쇼츠 전환 만들 때"',
+      feature: 'Veo 3.1 / Kling 3.0 Start-End Keyframe (A 프레임 + B 프레임)',
+      prompt: 'Fast energetic whip pan transition blurring horizontally from [scene A] to [scene B].',
+      tip: 'AI가 깔끔히 못 넘기면 두 컷 끝/앞만 잘라서 편집기(CapCut) Directional Blur로 이어도 완벽해요.'
+    },
+    {
+      cat: '전환', title: '크래시 줌 (코믹·임팩트)', en: 'CRASH / SNAP ZOOM', anim: 'anim-crash',
+      need: '"놀라는 표정이나 반전 포인트에 0.5초 만에 확 들이대며 훅 줄 때"',
+      feature: 'Runway Zoom +, Veo 3.1 프롬프트, 편집기 키프레임 줌 조합',
+      prompt: 'Sudden fast crash zoom directly onto [subject face/object], sharp comedic impact, tight close-up.',
+      tip: '쇼츠 0~2초 훅(Hook)에 딱! 정적인 영상도 편집기에서 스케일 100→150% 확 당기면 재현 가능.'
+    },
+    {
+      cat: '감정', title: '랙 포커스 (초점 이동)', en: 'RACK FOCUS', anim: 'anim-rack',
+      need: '"앞 물체 흐려지며 뒤 인물에게 초점이 넘어가는 영화적 시선 전환"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 (shallow depth of field 지정)',
+      prompt: 'Rack focus shifting smoothly from [foreground object] to [background person], bokeh background, 85mm lens.',
+      tip: '조리개 느낌을 살리려면 "85mm f/1.4"나 "shallow depth of field"를 꼭 같이 적으세요.'
+    },
+    {
+      cat: '전환', title: '키프레임 모핑 변신', en: 'START → END MORPH', anim: 'anim-morph',
+      need: '"스케치가 실사로, 과거가 현재로, A 제품이 B 제품으로 변신할 때"',
+      feature: 'Kling Start/End Frame, Veo 3.1 First & Last Frame, Wan 2.2 FFLF',
+      prompt: 'Seamless fluid transformation morphing from the first frame into the final frame, consistent lighting.',
+      tip: '시작 이미지와 끝 이미지의 피사체 위치·크기를 최대한 맞춰야 어색한 찌그러짐이 안 생깁니다.'
+    },
+    {
+      cat: '공간', title: 'FPV 고속 관통 샷', en: 'FPV DRONE DIVE', anim: 'anim-fpv',
+      need: '"가게 입구나 창문을 고속으로 뚫고 들어가 시선을 확 사로잡을 때"',
+      feature: 'Kling 3.0, Seedance 2.5, Runway Gen-4.5',
+      prompt: 'Fast dynamic FPV drone fly-through sweeping forward straight through [doorway/alley], immersive speed.',
+      tip: '실제 매장·제품 쇼츠 인트로로 쓰면 초반 3초 시청 지속률이 확 올라가요.'
+    },
+    {
+      cat: '인물', title: '립싱크·대화 장면', en: 'LIP-SYNC / DIALOGUE', anim: 'anim-lip',
+      need: '"내 녹음 음성이나 TTS 대사에 딱 맞춰 입 모양·표정이 움직일 때"',
+      feature: 'Kling 3.0 Native Audio/Lip-Sync, Veo 3.1 Dialogue, Runway Act-Two, LivePortrait',
+      prompt: 'Medium close-up talking head looking at camera, natural lip-sync, subtle blinking and head nods.',
+      tip: '과장된 표정이 싫으면 "subtle, calm expression"을 넣고, 대사는 따옴표 안에 원문으로 넣으세요.'
+    }
+  ];
+
+  const METHODS = [
+    { cat:'기초', title:'T2V (Text-to-Video)', short:'텍스트만으로 새 장면 생성', badge:'b-cyan',
+      what:'텍스트 프롬프트만으로 영상과 사운드를 한 번에 뽑는 기본 방식.',
+      best:'배경, 추상적 인서트 컷, 콘셉트 스케치.', tools:'Veo 3.1, Kling 3.0, Runway Gen-4.5',
+      caution:'캐릭터 얼굴·구도 일관성이 떨어져 연속 컷에는 I2V 권장.' },
+    { cat:'기초', title:'I2V (Image-to-Video)', short:'고품질 이미지 1장을 영상화', badge:'b-green',
+      what:'Midjourney·Flux·실사 사진으로 1프레임을 확정한 뒤 움직임만 AI에 맡기는 실무 1순위 기법.',
+      best:'유튜브·쇼츠, 제품 광고, 일관된 톤의 스토리.', tools:'Veo 3.1, Kling 3.0, Wan 2.2, Seedance 2.5',
+      caution:'프롬프트에 이미지 설명을 길게 반복하지 말고 "움직임"만 쓰세요.' },
+    { cat:'제어', title:'Start / End Keyframe', short:'첫 프레임과 끝 프레임을 모두 고정', badge:'b-amber',
+      what:'시작 이미지와 도착 이미지를 넣어 두 장면 사이의 전환과 동작을 채우는 기법.',
+      best:'모핑 트랜지션, 돌리 아웃 반전, 180도 회전.', tools:'Veo 3.1, Kling 3.0, Wan 2.2 FFLF',
+      caution:'두 이미지의 색온도·비율이 너무 다르면 중간이 찌그러집니다.' },
+    { cat:'제어', title:'Multi-Reference / Character Lock', short:'인물·의상·소품 여러 장 참조', badge:'b-amber',
+      what:'정면·측면 캐릭터, 의상, 배경 사진을 여러 장 넣어 컷이 바뀌어도 같은 인물로 유지.',
+      best:'AI 드라마, 브랜드 마스코트, 제품 360도 컷.', tools:'Seedance 2.5 (30장), Veo 3.1 (3장), Kling 3.0',
+      caution:'레퍼런스 사진 배경이 깔끔하고 조명이 균일해야 잘 따라옵니다.' },
+    { cat:'제어', title:'Camera Control / Motion Brush', short:'이동 궤적·움직일 영역 직접 지정', badge:'b-cyan',
+      what:'텍스트 대신 슬라이더로 카메라를 움직이거나, 브러시로 움직일 물체만 칠해서 지정.',
+      best:'제품 회전 컷, 정적인 풍경에 구름·물결만 살리기.', tools:'Runway Gen-4.5, Kling 3.0',
+      caution:'큰 이동은 화면 밖을 AI가 지어내야 해 디테일이 흔들릴 수 있습니다.' },
+    { cat:'편집', title:'V2V (Video-to-Video) & 스타일 변환', short:'실사 영상의 움직임 그대로 화풍 교체', badge:'b-rose',
+      what:'폰으로 찍은 영상의 연기·타이밍은 유지하고, 의상·배경·애니 스타일·조명만 변경.',
+      best:'리얼한 액션 유지, 뮤직비디오, 광고 리타게팅.', tools:'Runway Aleph 2.0, Wan V2V',
+      caution:'원본 영상의 흔들림이 적고 손이 얼굴을 안 가리는 구간이 깔끔합니다.' },
+    { cat:'편집', title:'Audio-Driven / Lip-Sync', short:'음성에 맞춰 입 모양·표정 생성', badge:'b-rose',
+      what:'녹음 음성이나 TTS 파일에 맞춰 립싱크·눈 깜빡임·고개 움직임을 동기화.',
+      best:'AI 아바타, 정보 채널, 다국어 더빙.', tools:'Kling 3.0, Veo 3.1, Runway Act-Two',
+      caution:'과한 감정은 표정이 일그러지니 클립별 강도 조절이 필요합니다.' },
+    { cat:'편집', title:'Extend & Multi-Shot', short:'클립 연장 및 한 번에 여러 컷 구성', badge:'b-cyan',
+      what:'마지막 장면을 이어받아 5~7초씩 늘리거나, 한 요청에서 여러 컷 전환을 지정.',
+      best:'롱테이크 서사, 15~30초 완결 광고.', tools:'Veo 3.1, Seedance 2.5 (30초), Kling 3.0',
+      caution:'3회 이상 연속 연장하면 색감·디테일이 틀어지는 드리프트가 생깁니다.' },
+    { cat:'로컬', title:'ControlNet (Depth / Pose / Canny)', short:'3D 깊이·관절·윤곽선으로 동선 강제', badge:'b-green',
+      what:'블렌더 회색 뷰포트, Depth맵, OpenPose 영상을 가이드로 넣어 정확한 동선 확보.',
+      best:'3D 블렌더 레이아웃 → 실사화, 안무 복사.', tools:'ComfyUI + Wan 2.2 / ControlNet',
+      caution:'블렌더에서 대충 배치만 잡아 Depth로 뽑아도 압도적으로 정확해집니다.' },
+    { cat:'로컬', title:'커스텀 LoRA 학습 & 로컬 파이프라인', short:'내 GPU에서 검열·과금 없이 무제한 생성', badge:'b-green',
+      what:'15~30장 이미지로 소형 가중치(LoRA)를 학습시켜 원하는 화풍·제품을 무제한 생성.',
+      best:'고정 캐릭터 채널, API 비용 0원화.', tools:'ComfyUI + Wan 2.2 (16GB VRAM 권장)',
+      caution:'초기 세팅 시간은 들지만 한 번 잡으면 전기세만 나갑니다.' }
+  ];
+
+  const MODELS = [
+    { name:'Veo 3.1', maker:'Google DeepMind · Vertex AI', tags:['audio','4k'], status:'현역',
+      len:'4·6·8초 (7초씩 연장)', res:'720p / 1080p / 4K', audio:'네이티브 동시 생성', input:'텍스트·이미지·레퍼런스 3장·시작/끝',
+      note:'대사·효과음·환경음 동기화와 시네마틱 색감 최상급. 9:16 세로 출력·SynthID 포함.' },
+    { name:'Kling 3.0', maker:'Kuaishou', tags:['audio','4k'], status:'현역',
+      len:'3~15초', res:'네이티브 4K', audio:'네이티브 (대사·립싱크)', input:'텍스트·이미지·캐릭터 참조·키프레임',
+      note:'한 요청에서 멀티샷과 카메라 구도를 지정 가능. 인물 일관성·텍스트 표현 강점.' },
+    { name:'Seedance 2.5', maker:'ByteDance · Dreamina', tags:['audio','4k'], status:'현역',
+      len:'최대 30초 + 연장', res:'최대 4K', audio:'네이티브 동시 생성', input:'이미지 30장·영상 10개·오디오 10개',
+      note:'원테이크 스토리텔링과 대량 레퍼런스, 타임스탬프 부분 편집 강점.' },
+    { name:'Runway Gen-4.5', maker:'Runway (+ Aleph 2.0)', tags:['4k'], status:'현역',
+      len:'단일 숏 클립 중심', res:'HD (HDR/ProRes 마스터)', audio:'별도 후작업', input:'텍스트·이미지 (+V2V Aleph 2.0)',
+      note:'모션 퀄리티와 BT.2020 HDR, ACES, Act-Two 등 후반 파이프라인 강점.' },
+    { name:'Wan 3.0', maker:'Alibaba', tags:['audio'], status:'현역',
+      len:'2~30초 원패스', res:'480p / 720p / 1080p', audio:'네이티브 / 외부 오디오 URL', input:'텍스트·이미지·영상·오디오·PDF',
+      note:'긴 클립 한 번에 뽑기 좋고 슬라이드/PDF를 영상으로 변환 가능.' },
+    { name:'Wan 2.2 (오픈웨이트)', maker:'Alibaba · 로컬 GPU', tags:['open'], status:'오픈소스',
+      len:'클립당 약 5초', res:'480p / 720p (24fps)', audio:'별도 Speech-to-Video', input:'텍스트·이미지·ComfyUI 노드',
+      note:'내 PC GPU(RTX 5070 Ti 16GB급 권장)로 무료·무제한 실행 및 LoRA 학습 가능.' },
+    { name:'Sora 2 / API', maker:'OpenAI', tags:[], status:'2026.09 종료', ended:true,
+      len:'종료', res:'종료', audio:'종료', input:'—',
+      note:'2026년 9월 24일부로 sora-2, sora-2-pro 모델 및 Videos API 모두 종료됨.' }
+  ];
+
+  const PB_OPTS = {
+    camera: [
+      { label:'고정 (Static)', val:'static locked-off camera' },
+      { label:'돌리 인', val:'smooth slow dolly in push-in shot' },
+      { label:'돌리 아웃', val:'smooth slow dolly out pullback shot' },
+      { label:'오빗 회전', val:'smooth 180-degree orbital tracking shot' },
+      { label:'드론 풀백', val:'cinematic aerial drone pullback shot' },
+      { label:'핸드헬드', val:'subtle natural handheld camera movement' }
+    ],
+    shot: [
+      { label:'클로즈업', val:'extreme close-up, shallow depth of field' },
+      { label:'미디엄 샷', val:'medium shot, rule of thirds composition' },
+      { label:'와이드 샷', val:'wide establishing shot' },
+      { label:'로우 앵글', val:'dramatic low-angle shot' },
+      { label:'9:16 세로', val:'vertical 9:16 framing for shorts' }
+    ],
+    light: [
+      { label:'골든아워', val:'warm golden hour sunlight streaming through windows' },
+      { label:'네온 나이트', val:'moody cyan and amber neon night reflections' },
+      { label:'스튜디오', val:'crisp softbox commercial studio lighting' },
+      { label:'로우키 시네마', val:'dramatic low-key lighting with soft haze' }
+    ],
+    style: [
+      { label:'35mm 필름', val:'shot on 35mm film, fine grain, natural texture, 24fps' },
+      { label:'상업 광고', val:'ultra-clean commercial cinematography, crisp reflections' },
+      { label:'다큐멘터리', val:'realistic documentary aesthetic, candid motion' },
+      { label:'애니메이션', val:'stylized 2D cel animation, vibrant color grading' }
+    ],
+    audio: [
+      { label:'없음', val:'' },
+      { label:'잔잔한 앰비언스', val:'Audio: soft ambient room tone, gentle steam hiss.' },
+      { label:'빗소리+도시', val:'Audio: distant city hum, soft rain hitting glass.' },
+      { label:'광고 효과음', val:'Audio: crisp whoosh transition, subtle bass swell.' }
+    ]
+  };
+
+  const WORKFLOWS = [
+    {
+      id:'wf_shorts', title:'1인 유튜브·쇼츠 자동화 공장', tag:'클라우드형',
+      steps:[
+        { k:'s1', t:'대본·후킹 3초 설계', d:'첫 문장에서 이탈 막고 5~7개 컷으로 분해' },
+        { k:'s2', t:'스틸 이미지(키프레임) 일괄 생성', d:'캐릭터·톤 고정한 1프레임 먼저 확정' },
+        { k:'s3', t:'I2V로 핵심 컷만 영상화', d:'Fast 티어로 모션 확인 → 합격 컷만 고해상도' },
+        { k:'s4', t:'TTS 음성·BGM·효과음 확보', d:'오디오 길이에 맞춰 컷 길이 조정' },
+        { k:'s5', t:'편집기에서 자막·로고 합성', d:'AI 텍스트 대신 편집기에서 선명하게 얹기' },
+        { k:'s6', t:'필름 그레인 + 최종 내보내기', d:'24/30fps 통일, 오디오 -14 LUFS' }
+      ]
+    },
+    {
+      id:'wf_ad', title:'제품 광고·커머스 숏폼 (15초)', tag:'고퀄리티',
+      steps:[
+        { k:'a1', t:'실제 제품 사진 클린 샷 준비', d:'로고·질감 깨짐 방지용 정면·측면 사진' },
+        { k:'a2', t:'3컷 스토리보드 (훅→디테일→CTA)', d:'0~3초 시선 / 3~11초 질감·기능 / 11~15초 브랜드' },
+        { k:'a3', t:'오빗·Multi-Ref 생성', d:'Kling 3.0 / Seedance 2.5로 형태 흔들림 차단' },
+        { k:'a4', t:'업스케일·색보정(LUT)', d:'4K 업스케일 + 브랜드 톤 통일' },
+        { k:'a5', t:'사운드 디자인 + 카피 오버레이', d:'후쉬·클릭 효과음(Foley) 추가' }
+      ]
+    },
+    {
+      id:'wf_local', title:'로컬 무제한 세팅 (RTX 5070 Ti 16GB급)', tag:'로컬·절감',
+      steps:[
+        { k:'l1', t:'ComfyUI + 매니저 설치', d:'최신 CUDA + VRAM 오프로드 켜기' },
+        { k:'l2', t:'Wan 2.2 오픈웨이트 모델 다운로드', d:'16GB VRAM에 맞춰 FP8/양자화 버전' },
+        { k:'l3', t:'Blender Depth 레이아웃 연동', d:'회색 3D 뷰포트/Depth맵으로 정밀 카메라 구도' },
+        { k:'l4', t:'I2V + Start/End 노드 테스트', d:'480p 5초로 시드 확정 → 720p 렌더 → 업스케일' },
+        { k:'l5', t:'스타일 LoRA + 밤사이 배치 큐', d:'한꺼번에 렌더해서 원가 전기세 수준으로 절감' }
+      ]
+    }
+  ];
+
+  // ===== Utils =====
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+  function legacyCopy(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    showToast(ok ? '프롬프트 복사했어요!' : '프롬프트를 길게 눌러 복사해 주세요');
+  }
+  function copyText(txt) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(
+        () => showToast('프롬프트 복사했어요!'),
+        () => legacyCopy(txt)
+      );
+    } else {
+      legacyCopy(txt);
+    }
+  }
+
+  // ===== Tabs =====
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.section');
+  function switchTab(tab) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    sections.forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
+    try { sessionStorage.setItem('aivid_tab', tab); } catch(e) {}
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  try {
+    const last = sessionStorage.getItem('aivid_tab');
+    if (last && document.getElementById('sec-' + last)) switchTab(last);
+  } catch(e) {}
+
+  // ===== Tab 1: Recipes =====
+  const recipeGrid = document.getElementById('recipe-grid');
+  const recipeSearch = document.getElementById('recipe-search');
+  let recipeFilter = 'all';
+
+  function buildStage(r) {
+    if (r.mp4) {
+      return `<div class="stage">
+        <video src="${r.mp4}" autoplay loop muted playsinline preload="auto" aria-label="${r.title} AI 생성 예시 클립"></video>
+        <div class="stage-badge ai">● AI REAL CLIP</div>
+      </div>`;
+    }
+    const inner = r.anim === 'anim-lip'
+      ? `<div class="vf-subject" style="flex-direction:column;gap:8px"><div style="display:flex;gap:12px"><span style="width:7px;height:7px;border-radius:50%;background:#0b0e14"></span><span style="width:7px;height:7px;border-radius:50%;background:#0b0e14"></span></div><div class="mouth"></div></div>`
+      : `<div class="vf-subject">CAM</div>`;
+    return `<div class="stage ${r.anim}">
+      <div class="vf">
+        <div class="vf-bg-bars">
+          <div class="vf-bar" style="height:45%"></div>
+          <div class="vf-bar" style="height:82%"></div>
+          <div class="vf-bar" style="height:60%"></div>
+          <div class="vf-bar" style="height:95%"></div>
+          <div class="vf-bar" style="height:52%"></div>
+        </div>
+        <div class="vf-grid"></div>
+        <div class="vf-frame"></div>
+        <div class="vf-scene">${inner}</div>
+        <div class="stage-badge">LIVE PREVIEW</div>
+        <div class="vf-label">${r.en}</div>
+      </div>
+    </div>`;
+  }
+
+  function renderRecipes() {
+    const q = (recipeSearch.value || '').trim().toLowerCase();
+    const items = RECIPES.filter(r => {
+      if (recipeFilter !== 'all' && r.cat !== recipeFilter) return false;
+      if (!q) return true;
+      return (r.title + r.en + r.need + r.feature + r.prompt + r.cat).toLowerCase().includes(q);
+    });
+    if (!items.length) {
+      recipeGrid.innerHTML = `<div class="panel" style="text-align:center;color:var(--text-mute)">검색 결과가 없어요. 다른 키워드로 찾아보세요!</div>`;
+      return;
+    }
+    recipeGrid.innerHTML = items.map((r, idx) => `
+      <article class="recipe-card ${r.mp4 ? 'has-video' : ''}">
+        ${buildStage(r)}
+        <div class="recipe-body">
+          <div><span class="badge ${r.mp4 ? 'b-amber' : 'b-cyan'}">${r.cat}</span>${r.mp4 ? '<span class="badge b-green">실제 AI 클립</span>' : ''}</div>
+          <div class="need-line">${r.need}</div>
+          <div class="recipe-title">
+            <h3>${r.title}</h3>
+            <span class="recipe-en">${r.en}</span>
+          </div>
+          <div class="info-box"><strong>어느 기능 쓸까:</strong> ${r.feature}</div>
+          <div class="prompt-strip">
+            <code>${r.prompt}</code>
+            <button class="copy-chip" data-rp="${idx}">복사</button>
+          </div>
+          <div class="tip-line">💡 ${r.tip}</div>
+        </div>
+      </article>
+    `).join('');
+    recipeGrid.querySelectorAll('[data-rp]').forEach(btn => {
+      btn.addEventListener('click', () => copyText(items[Number(btn.dataset.rp)].prompt));
+    });
+  }
+
+  recipeSearch.addEventListener('input', renderRecipes);
+  document.getElementById('recipe-filters').querySelectorAll('.chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      recipeFilter = ch.dataset.rfilter;
+      document.querySelectorAll('#recipe-filters .chip').forEach(x => x.classList.toggle('active', x === ch));
+      renderRecipes();
+    });
+  });
+  renderRecipes();
+
+  // ===== Tab 2: Methods =====
+  const techList = document.getElementById('tech-list');
+  let methodFilter = 'all', openMethod = 'I2V (Image-to-Video)';
+  function renderMethods() {
+    const items = methodFilter === 'all' ? METHODS : METHODS.filter(m => m.cat === methodFilter);
+    techList.innerHTML = items.map(m => {
+      const open = openMethod === m.title;
+      return `<article class="tech-card ${open ? 'open' : ''}">
+        <button class="tech-head" data-mt="${m.title.replace(/"/g,'&quot;')}">
+          <div><span class="badge ${m.badge}">${m.cat}</span><div class="tech-title">${m.title}</div><div class="tech-short">${m.short}</div></div>
+          <span class="chev">›</span>
+        </button>
+        <div class="tech-body">
+          <p><strong>설명:</strong> ${m.what}</p>
+          <p><strong>추천 용도:</strong> ${m.best}</p>
+          <p><strong>주요 툴:</strong> ${m.tools}</p>
+          <p style="margin:0"><strong>주의:</strong> ${m.caution}</p>
+        </div>
+      </article>`;
+    }).join('');
+    techList.querySelectorAll('.tech-head').forEach(b => {
+      b.addEventListener('click', () => { openMethod = openMethod === b.dataset.mt ? '' : b.dataset.mt; renderMethods(); });
+    });
+  }
+  document.getElementById('method-filters').querySelectorAll('.chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      methodFilter = ch.dataset.filter;
+      document.querySelectorAll('#method-filters .chip').forEach(x => x.classList.toggle('active', x === ch));
+      renderMethods();
+    });
+  });
+  renderMethods();
+
+  // ===== Tab 3: Models =====
+  const modelGrid = document.getElementById('model-grid');
+  let modelFilter = 'all';
+  function renderModels() {
+    const items = modelFilter === 'all' ? MODELS : MODELS.filter(m => m.tags.includes(modelFilter));
+    modelGrid.innerHTML = items.map(m => {
+      const b = m.ended ? 'b-rose' : (m.status === '오픈소스' ? 'b-green' : 'b-cyan');
+      return `<article class="model-card ${m.ended ? 'ended' : ''}">
+        <div class="model-head"><div><div class="model-name">${m.name}</div><div class="model-maker">${m.maker}</div></div><span class="badge ${b}">${m.status}</span></div>
+        <div class="spec-grid">
+          <div class="spec-box"><div class="spec-k">최대 길이</div><div class="spec-v">${m.len}</div></div>
+          <div class="spec-box"><div class="spec-k">해상도</div><div class="spec-v">${m.res}</div></div>
+          <div class="spec-box"><div class="spec-k">오디오</div><div class="spec-v">${m.audio}</div></div>
+          <div class="spec-box"><div class="spec-k">입력</div><div class="spec-v">${m.input}</div></div>
+        </div>
+        <p class="model-note">${m.note}</p>
+      </article>`;
+    }).join('');
+  }
+  document.getElementById('model-filters').querySelectorAll('.chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      modelFilter = ch.dataset.mfilter;
+      document.querySelectorAll('#model-filters .chip').forEach(x => x.classList.toggle('active', x === ch));
+      renderModels();
+    });
+  });
+  renderModels();
+
+  // ===== Tab 4: Prompt Builder =====
+  const pbState = { camera:1, shot:0, light:0, style:0, audio:1 };
+  const pbSubject = document.getElementById('pb-subject');
+  const pbOutput = document.getElementById('pb-output');
+  function buildPrompt() {
+    const s = (pbSubject.value || '').trim() || 'A cinematic subject';
+    const a = PB_OPTS.audio[pbState.audio].val;
+    return `${s}. ${PB_OPTS.shot[pbState.shot].val}, ${PB_OPTS.camera[pbState.camera].val}. ${PB_OPTS.light[pbState.light].val}, ${PB_OPTS.style[pbState.style].val}.${a ? '\n' + a : ''}`;
+  }
+  function renderPB() {
+    ['camera','shot','light','style','audio'].forEach(g => {
+      const box = document.getElementById('pb-' + g);
+      box.innerHTML = PB_OPTS[g].map((o,i) => `<button class="opt-btn ${pbState[g]===i?'selected':''}" data-g="${g}" data-i="${i}">${o.label}</button>`).join('');
+      box.querySelectorAll('.opt-btn').forEach(btn => btn.addEventListener('click', () => { pbState[btn.dataset.g] = Number(btn.dataset.i); renderPB(); }));
+    });
+    pbOutput.textContent = buildPrompt();
+  }
+  pbSubject.addEventListener('input', () => { pbOutput.textContent = buildPrompt(); });
+  renderPB();
+  document.getElementById('pb-copy').addEventListener('click', () => copyText(buildPrompt()));
+
+  function getSaved() {
+    const arr = [];
+    for (let i=0; i<localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('aivid_prompt_')) arr.push({ key:k, text:localStorage.getItem(k)||'' });
+    }
+    return arr.sort((a,b) => b.key.localeCompare(a.key));
+  }
+  function renderSaved() {
+    const list = getSaved();
+    document.getElementById('saved-count').textContent = `${list.length}개`;
+    const el = document.getElementById('saved-list');
+    if (!list.length) { el.innerHTML = `<div style="font-size:12.5px;color:var(--text-mute)">저장한 프롬프트가 없어요.</div>`; return; }
+    el.innerHTML = list.map(it => `<div class="saved-item"><div class="saved-text">${it.text.replace(/</g,'&lt;')}</div><button class="mini-btn" data-cp="${it.key}">복사</button><button class="mini-btn" data-dl="${it.key}" style="color:var(--rose)">삭제</button></div>`).join('');
+    el.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', () => copyText(localStorage.getItem(b.dataset.cp)||'')));
+    el.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => { localStorage.removeItem(b.dataset.dl); renderSaved(); showToast('삭제했어요'); }));
+  }
+  document.getElementById('pb-save').addEventListener('click', () => {
+    localStorage.setItem('aivid_prompt_' + Date.now(), buildPrompt());
+    renderSaved(); showToast('보관함에 저장했어요!');
+  });
+  renderSaved();
+
+  // ===== Tab 5: Workflows =====
+  const wfContainer = document.getElementById('wf-container');
+  function renderWorkflows() {
+    wfContainer.innerHTML = WORKFLOWS.map(wf => {
+      let done = 0;
+      const rows = wf.steps.map(st => {
+        const key = `aivid_chk_${wf.id}_${st.k}`;
+        const ok = localStorage.getItem(key) === '1';
+        if (ok) done++;
+        return `<div class="check-row ${ok?'done':''}" data-key="${key}" role="checkbox" aria-checked="${ok}" tabindex="0"><div class="check-box">${ok?'✓':''}</div><div class="check-label">${st.t}<span class="check-desc">${st.d}</span></div></div>`;
+      }).join('');
+      const pct = Math.round((done / wf.steps.length) * 100);
+      return `<article class="wf-card"><div class="wf-head"><div><span class="badge b-amber">${wf.tag}</span><h3>${wf.title}</h3></div><div class="wf-prog">${done}/${wf.steps.length} (${pct}%)</div></div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>${rows}</article>`;
+    }).join('');
+    wfContainer.querySelectorAll('.check-row').forEach(row => {
+      const t = () => {
+        const k = row.dataset.key;
+        localStorage.setItem(k, localStorage.getItem(k)==='1'?'0':'1');
+        renderWorkflows();
+      };
+      row.addEventListener('click', t);
+      row.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); t(); } });
+    });
+  }
+  renderWorkflows();
+})();
+</script>
+</body>
+</html>
