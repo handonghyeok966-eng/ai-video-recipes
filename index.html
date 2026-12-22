@@ -1027,7 +1027,7 @@ button, input, select { font-family: inherit; }
   border-radius: var(--radius);
   padding: 18px;
 }
-.pb-group { margin-bottom: 16px; }
+.pb-group { margin-bottom: 13px; }
 .pb-group:last-child { margin-bottom: 0; }
 .pb-label {
   display: block;
@@ -1071,25 +1071,15 @@ button, input, select { font-family: inherit; }
   font-weight: 600;
 }
 
-.pb-right-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.pb-sticky { position: sticky; top: 76px; }
+.pb-right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pb-preview-panel { padding: 14px; }
 .pb-preview-panel .pb-preview-card { margin-bottom: 0; }
-@media (min-width: 901px) {
-  .pb-sticky {
-    max-height: calc(100vh - 92px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,.18) transparent;
-  }
-  .pb-sticky::-webkit-scrollbar { width: 6px; }
-  .pb-sticky::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 99px; }
-}
+.pb-prompt-panel { padding: 14px 16px; }
 
 /* ===== Prompt Builder — Live Preview ===== */
 .pb-preview-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .pb-preview-head .modal-box-lbl { margin-bottom: 0; }
 .pb-preview-live {
@@ -1356,17 +1346,17 @@ button, input, select { font-family: inherit; }
 .pb-stage[data-shot="vertical"] .pb-flag { font-size: 9px; padding: 3px 5px; }
 
 .pb-meta {
-  padding: 10px 12px 11px;
+  padding: 8px 12px 9px;
   background: linear-gradient(180deg, #0b0d12, #08090c);
   border-top: 1px solid var(--line);
 }
 .pb-summary {
-  margin: 0 0 8px;
-  font-size: 12.5px; line-height: 1.55;
+  margin: 0 0 6px;
+  font-size: 12px; line-height: 1.5;
   color: #e6eaf2;
   word-break: keep-all;
 }
-.pb-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.pb-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .pb-tag {
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 10.5px; padding: 3px 7px;
@@ -1389,7 +1379,6 @@ button, input, select { font-family: inherit; }
 
 @media (max-width: 900px) {
   .pb-layout { grid-template-columns: 1fr; }
-  .pb-sticky { position: static; max-height: none; overflow: visible; }
   .pb-right-col { order: -1; }
   .pb-flag { font-size: 9.5px; padding: 3px 6px; }
 }
@@ -1398,15 +1387,15 @@ button, input, select { font-family: inherit; }
   background: #07080b;
   border: 1px solid var(--line-strong);
   border-radius: 11px;
-  padding: 16px;
+  padding: 13px 14px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 12.5px;
+  line-height: 1.6;
   color: #f8fafc;
-  min-height: 124px;
+  min-height: 104px;
   white-space: pre-wrap;
   word-break: break-word;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .pb-actions {
   display: flex;
@@ -2138,7 +2127,7 @@ button, input, select { font-family: inherit; }
         <div class="pb-group"><span class="pb-label">사운드 · 분위기 (Audio / Mood)</span><div class="pb-chips" id="pb-audio"></div></div>
       </div>
       <div class="pb-right-col">
-      <div class="panel pb-sticky pb-preview-panel">
+      <div class="panel pb-preview-panel">
         <div class="pb-preview-head">
           <span class="modal-box-lbl" style="margin-bottom:0;">LIVE PREVIEW · 예상 미리보기</span>
           <span class="pb-preview-live">LIVE</span>
@@ -2182,12 +2171,12 @@ button, input, select { font-family: inherit; }
         <div class="modal-box-lbl" style="margin-bottom:8px;">GENERATED PROMPT · 모델별 변환</div>
         <div class="model-tabs" id="pb-model-tabs" style="margin-bottom:8px;"></div>
         <div class="pb-output" id="pb-output"></div>
-        <div class="model-tip" id="pb-model-tip" style="margin:-4px 0 12px;"></div>
+        <div class="model-tip" id="pb-model-tip" style="margin:-2px 0 10px;"></div>
         <div class="pb-actions">
           <button class="btn-primary" id="pb-copy">프롬프트 복사</button>
           <button class="btn-secondary" id="pb-save">저장함에 담기</button>
         </div>
-        <a class="cta-affiliate cta-affiliate-sm" id="pb-cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false" style="margin-top:10px;">
+        <a class="cta-affiliate cta-affiliate-sm" id="pb-cta" href="https://runway.com/" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-slot="runway" data-affiliate-active="false" style="margin-top:8px;">
           <span class="cta-affiliate-main">
             <span class="cta-affiliate-label">이 기법 바로 만들기</span>
             <span class="cta-affiliate-tool" id="pb-cta-tool">Runway Gen-4.5 · Runway</span>
