@@ -3642,7 +3642,7 @@ button, input, select { font-family: inherit; }
     const list = PB_OPTS[key] || [];
     list.forEach((opt, idx) => {
       const label = typeof opt === 'string' ? opt : (opt.label || opt.k || opt.name);
-      const val = typeof opt === 'string' ? opt : (opt.val || opt.v || opt.prompt || label);
+      const val = typeof opt === 'string' ? opt : (opt.val !== undefined ? opt.val : (opt.v || opt.prompt || label));
       const b = document.createElement('button');
       b.className = 'pb-chip' + (idx === 0 ? ' active' : '');
       b.textContent = label;
@@ -3688,7 +3688,7 @@ button, input, select { font-family: inherit; }
       move: moveClean,
       lightText: pbSel.light || 'cinematic lighting',
       lensText: pbSel.shot || 'cinematic lens',
-      audio: pbSel.audio ? pbSel.audio.replace(/^Audio:\s*/i, '').replace(/\.$/, '') : 'soft ambient room tone, subtle cinematic atmosphere',
+      audio: (pbSel.audio && pbSel.audio !== '없음') ? pbSel.audio.replace(/^Audio:\s*/i, '').replace(/\.$/, '') : 'soft ambient room tone, subtle cinematic atmosphere',
       bgm: 'minimal ambient music',
       sfx: 'subtle whoosh and room tone',
       start: 'the opening frame with the subject clearly placed',
