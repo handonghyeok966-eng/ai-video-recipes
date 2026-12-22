@@ -1732,6 +1732,62 @@ button, input, select { font-family: inherit; }
       feature: 'Kling 3.0 Native Audio/Lip-Sync, Veo 3.1 Dialogue, Runway Act-Two, LivePortrait',
       prompt: 'Medium close-up talking head looking at camera, natural lip-sync, subtle blinking and head nods.',
       tip: '과장된 표정이 싫으면 "subtle, calm expression"을 넣고, 대사는 따옴표 안에 원문으로 넣으세요.'
+    },
+    {
+      cat: '감정', title: '돌리 줌 (버티고 효과)', en: 'DOLLY ZOOM / VERTIGO', mp4: 'dolly_zoom.mp4',
+      need: '"충격·반전·현기증처럼 배경만 일그러지며 주인공이 확 꽂힐 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 프롬프트 (dolly zoom vertigo effect), Kling 3.0 Zoom + Move',
+      prompt: 'Cinematic dolly zoom vertigo effect pushing camera backward while zooming lens in on a shocked detective in a neon rain alley, background corridor stretches surrealistically while subject stays same size.',
+      tip: '카메라 방향과 줌 방향이 반대여야 해요. "background stretches while subject stays same size" 문구를 꼭 넣으세요.'
+    },
+    {
+      cat: '전환', title: '불릿 타임 (시간 정지)', en: 'BULLET TIME ARC', mp4: 'bullet_time.mp4',
+      need: '"물방울·액체·폭발이 공중에 멈춘 채 카메라만 360° 도는 CF 컷"',
+      feature: 'Veo 3.1 / Seedance 2.5 프롬프트 (bullet time frozen droplets), Kling 3.0 Multi-Ref',
+      prompt: 'Bullet time slow motion arc shot rotating smoothly around a crystal coffee glass as sparkling espresso splashes frozen mid-air with suspended droplets, dramatic dark studio spotlight.',
+      tip: '어두운 배경 + 강한 역광(spotlight) 조합이면 물방울/파편 입체감이 10배 살아나요.'
+    },
+    {
+      cat: '공간', title: '타임랩스 / 하이퍼랩스', en: 'HYPERLAPSE / TIMELAPSE', mp4: 'timelapse.mp4',
+      need: '"낮→밤 변화, 구름·빛 궤적 흐름으로 시간의 압축을 보여줄 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 / Kling 3.0 (time-lapse light trails)',
+      prompt: 'Fast smooth hyperlapse timelapse pushing forward across a futuristic Seoul skyline transitioning rapidly from golden sunset to glowing midnight neon traffic trails and drifting clouds.',
+      tip: '시작 시간대(golden sunset)와 끝 시간대(midnight neon) 두 개를 명확히 적어야 자연스럽게 흘러요.'
+    },
+    {
+      cat: '제품', title: '탑뷰 / 버즈아이 (수직 하강)', en: 'OVERHEAD / TOP-DOWN', mp4: 'overhead.mp4',
+      need: '"음식·언박싱·데스크 셋업을 수직 위에서 깔끔하게 내려다볼 때"',
+      feature: 'Runway Camera Control(Vertical), Kling Camera Move(Tilt Down), Veo 3.1',
+      prompt: 'Smooth vertical top-down overhead bird eye shot descending slowly over a minimalist wooden table arranged with colorful Korean bibimbap and ceramic bowls, soft morning window shadows.',
+      tip: '사람 손이 들어오는 언박싱·요리 컷은 "overhead flat lay top-down"을 넣어야 수평이 안 틀어져요.'
+    },
+    {
+      cat: '인물', title: '로우 앵글 영웅샷', en: 'LOW-ANGLE HERO', mp4: 'low_angle.mp4',
+      need: '"인물이나 제품을 압도적이고 멋있게, 스케일 크게 강조할 때"',
+      feature: 'Runway Gen-4.5 프롬프트, Kling Camera Move(Tilt Up + Forward), Veo 3.1',
+      prompt: 'Dramatic low-angle hero push-in shot looking upward at a futuristic runner wearing a sleek matte jacket standing against glowing rain-lit skyscrapers at night, powerful epic framing.',
+      tip: '카메라 높이를 무릎/바닥 수준으로 낮추고 배경에 높은 건물이나 하늘을 넣으면 아우라가 확 살아요.'
+    },
+    {
+      cat: '감정', title: '더치 앵글 (긴장감)', en: 'DUTCH ANGLE / TILTED', mp4: 'dutch_angle.mp4',
+      need: '"스릴러·불안·혼란처럼 화면을 비스듬히 기울여 긴장감을 줄 때"',
+      feature: 'Runway Gen-4.5 / Veo 3.1 / Kling 3.0 프롬프트 (tilted Dutch angle)',
+      prompt: 'Moody tilted Dutch angle shot holding skewed sideways as a trench-coated figure walks quickly down a foggy neon subway corridor at night, suspenseful thriller tension.',
+      tip: '15~25° 정도만 기울이세요. 과하게 기울이면 AI가 인물 자세를 무너뜨릴 수 있어요.'
+    },
+    {
+      cat: '인물', title: '스노리캠 (1인칭 밀착)', en: 'SNORRICAM BODY-MOUNT', mp4: 'snorricam.mp4',
+      need: '"인물 얼굴은 고정되고 배경만 빠르게 흔들려 몰입감 극대화할 때"',
+      feature: 'Veo 3.1 / Runway Gen-4.5 프롬프트 (Snorricam locked onto face)',
+      prompt: 'Intense Snorricam body-mounted shot locked onto a young sprinter face while the glowing stadium tunnel blurs rapidly behind him, dramatic adrenaline tension, moody rim lighting.',
+      tip: '"camera locked onto subject face while background blurs" 문장이 핵심이에요.'
+    },
+    {
+      cat: '제품', title: '매크로 프로브 관통', en: 'MACRO PROBE LENS', mp4: 'macro_probe.mp4',
+      need: '"음식·화장품·기계 내부를 초근접으로 뚫고 들어가는 하이엔드 CF 컷"',
+      feature: 'Veo 3.1 / Seedance 2.5 / Kling 3.0 (extreme macro probe lens)',
+      prompt: 'Extreme macro probe lens shot gliding forward seamlessly through golden glistening honeycomb cells dripping fresh amber honey inside a warm sunlit studio, razor sharp depth of field.',
+      tip: '렌즈가 피사체 사이를 스치고 지나가는 느낌을 원하면 "gliding through" 동사를 꼭 넣으세요.'
     }
   ];
 
