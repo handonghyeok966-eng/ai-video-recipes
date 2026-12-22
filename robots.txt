@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://handonghyeok966-eng.github.io/ai-video-recipes/sitemap.xml

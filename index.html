@@ -11,6 +11,10 @@
 <meta property="og:description" content="원하는 장면을 검색하면 실제 AI 클립 프리뷰, 툴별 기능 위치, 원클릭 프롬프트까지 한눈에.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08090c">
+<link rel="canonical" href="https://handonghyeok966-eng.github.io/ai-video-recipes/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"SHOTLAB","alternateName":"AI 영상 연출 레시피","url":"https://handonghyeok966-eng.github.io/ai-video-recipes/","description":"AI 영상(Veo 3.1, Kling 3.0, Runway Gen-4.5, Seedance 2.5 등) 장면별 카메라 무빙·프롬프트·제작 방식·모델 비교를 한눈에 찾는 실전 연출 레시피 라이브러리.","inLanguage":"ko-KR"}
+</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1384,6 +1388,180 @@ button, input, select { font-family: inherit; }
   .hero-stats { width: 100%; justify-content: space-between; gap: 10px; padding: 10px 12px; }
   .main { padding: 16px 14px 48px; }
 }
+
+/* ===== Model Prompt Tabs ===== */
+.model-tabs {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  padding-bottom: 2px; margin-bottom: 8px;
+}
+.model-tabs::-webkit-scrollbar { display: none; }
+.model-tab {
+  flex-shrink: 0; height: 30px; padding: 0 11px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--bg-elev);
+  color: var(--text-sub); font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: all 0.14s;
+}
+.model-tab:hover { border-color: var(--line-strong); color: var(--text); }
+.model-tab.active { background: var(--amber); border-color: var(--amber); color: #08090c; }
+.model-tip {
+  margin-top: 7px; font-size: 11.5px; color: var(--text-sub); line-height: 1.5;
+  display: flex; gap: 7px; align-items: flex-start;
+}
+.model-tip b {
+  color: var(--amber-bright); font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; flex-shrink: 0; padding-top: 1px;
+}
+.modal-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: -6px; }
+.dp-tag {
+  font-size: 10.5px; padding: 2px 7px; border-radius: 5px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+  color: var(--text-sub); white-space: nowrap;
+}
+.dp-tag.ratio { color: var(--cyan); border-color: rgba(56,189,248,0.3); background: var(--cyan-soft); }
+.dp-tag.ratio.vertical { color: var(--amber-bright); border-color: rgba(245,158,11,0.35); background: var(--amber-soft); }
+.dp-tag.nl { color: var(--green); border-color: rgba(52,211,153,0.35); background: var(--green-soft); }
+.shot-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.shot-tags .dp-tag { font-size: 10px; padding: 1px 6px; }
+
+/* ===== Natural Language Suggest ===== */
+.nl-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin: -8px 0 12px; font-size: 12px; color: var(--text-mute);
+}
+.nl-row > span { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.03em; }
+.nl-chip {
+  height: 27px; padding: 0 11px; border-radius: 99px;
+  border: 1px dashed rgba(245,158,11,0.42); background: transparent;
+  color: var(--amber-bright); font-size: 11.5px; font-weight: 500; cursor: pointer;
+  transition: all 0.14s; white-space: nowrap;
+}
+.nl-chip:hover, .nl-chip.active { background: var(--amber-soft); border-style: solid; }
+.shorts-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px;
+  padding: 0 12px; border-radius: 8px;
+  border: 1px solid rgba(245,158,11,0.45); background: var(--amber-soft);
+  color: var(--amber-bright); font-size: 12px; font-weight: 700; cursor: pointer;
+  white-space: nowrap; transition: all 0.14s;
+}
+.shorts-btn:hover { background: rgba(245,158,11,0.22); }
+.shorts-btn.active { background: var(--amber); color: #08090c; border-color: var(--amber); }
+
+/* ===== DP Filter Bar ===== */
+.dp-bar {
+  background: var(--bg-elev); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px;
+}
+.dp-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-size: 12px; color: var(--text-sub);
+}
+.dp-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.06em; color: var(--amber-bright);
+}
+.dp-active { flex: 1; min-width: 120px; color: var(--text-mute); font-size: 11.5px; }
+.dp-head .mini-btn { height: 26px; padding: 0 9px; }
+.dp-groups { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.dp-bar.collapsed .dp-groups { display: none; }
+.dp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dp-key {
+  width: 52px; flex-shrink: 0; font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; font-weight: 600; color: var(--text-mute); letter-spacing: 0.03em;
+}
+.dp-chip {
+  height: 27px; padding: 0 10px; border-radius: 99px;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--text-sub); font-size: 11.5px; font-weight: 500;
+  cursor: pointer; transition: all 0.13s; white-space: nowrap;
+}
+.dp-chip:hover { border-color: var(--line-strong); color: var(--text); }
+.dp-chip.active { background: var(--amber); border-color: var(--amber); color: #08090c; font-weight: 700; }
+.dp-chip.active.cy { background: var(--cyan); border-color: var(--cyan); }
+
+/* ===== Modal SEO link ===== */
+.modal-seo-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; border-radius: 9px; border: 1px dashed rgba(245,158,11,0.45);
+  color: var(--amber-bright); font-size: 12.5px; font-weight: 600;
+  text-decoration: none; transition: all 0.14s;
+}
+.modal-seo-link:hover { background: var(--amber-soft); border-style: solid; }
+
+/* ===== Deck Export ===== */
+.deck-bar { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.deck-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 10px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--text-sub); font-size: 11.5px; font-weight: 600; cursor: pointer;
+  transition: all 0.14s; white-space: nowrap;
+}
+.deck-btn:hover { border-color: var(--amber); color: var(--amber-bright); }
+.deck-btn.primary { border-color: rgba(245,158,11,0.5); background: var(--amber-soft); color: var(--amber-bright); }
+.deck-btn.primary:hover { background: var(--amber); color: #08090c; }
+.saved-item-num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--amber-bright); font-weight: 700; }
+.saved-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+
+/* ===== Shared Deck Modal ===== */
+.deck-modal-backdrop {
+  position: fixed; inset: 0; z-index: 110;
+  background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.deck-modal-backdrop.open { display: flex; }
+.deck-modal {
+  width: min(880px, 100%); max-height: 88vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 18px; padding: 20px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.deck-modal-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.deck-modal-head h3 { margin: 0; font-size: 19px; }
+.deck-modal-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--text-sub); }
+.deck-modal-list { display: flex; flex-direction: column; gap: 10px; }
+.deck-row {
+  display: grid; grid-template-columns: 176px 1fr; gap: 12px;
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+}
+.deck-row-media { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #06070a; border: 1px solid var(--line); }
+.deck-row-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.deck-row-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.deck-row-title { font-size: 14px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.deck-row-en { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-mute); }
+.deck-row-prompt {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #e2e8f0;
+  line-height: 1.5; word-break: break-word;
+}
+.deck-row-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+@media (max-width: 620px) { .deck-row { grid-template-columns: 1fr; } }
+
+/* ===== Print (샷 리스트 인쇄 / PDF) ===== */
+#print-area { display: none; }
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  body > *:not(#print-area) { display: none !important; }
+  #print-area { display: block !important; color: #000; font-family: 'Pretendard', -apple-system, sans-serif; }
+  #print-area h1 { font-size: 20px; margin: 0 0 4px; }
+  #print-area .pr-sub { font-size: 11px; color: #555; margin-bottom: 16px; }
+  #print-area .pr-item {
+    border: 1px solid #ccc; border-radius: 8px; padding: 10px 12px;
+    margin-bottom: 10px; page-break-inside: avoid;
+  }
+  #print-area .pr-num { font-size: 10px; color: #b45309; font-weight: 700; }
+  #print-area .pr-title { font-size: 14px; font-weight: 700; margin: 1px 0 2px; }
+  #print-area .pr-meta { font-size: 10.5px; color: #444; margin-bottom: 4px; }
+  #print-area .pr-prompt {
+    font-family: monospace; font-size: 10.5px; background: #f5f5f5;
+    border: 1px solid #ddd; border-radius: 5px; padding: 7px 8px;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  #print-area .pr-check {
+    display: inline-block; width: 11px; height: 11px; border: 1.5px solid #333;
+    border-radius: 2px; margin-right: 6px; vertical-align: -1px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1461,11 +1639,12 @@ button, input, select { font-family: inherit; }
       <div class="toolbar-left">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="recipe-search" class="search-input" type="search" placeholder="장면·기법·툴 검색 (예: 줌인, 오빗, 드론, 립싱크)">
+          <input id="recipe-search" class="search-input" type="search" placeholder="장면·기법·자연어 검색 (예: 제품 고급스럽게, 비 오는 밤 쓸쓸)">
         </div>
         <div class="chips" id="recipe-filters"></div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="shorts-btn" id="shorts-btn" title="9:16 쇼츠·릴스용 레시피만 보기">📱 9:16 쇼츠·릴스</button>
         <button class="chip-toggle" id="only-real-btn"><span class="dot"></span>실사 클립만</button>
         <div class="view-switch">
           <button class="view-btn active" id="view-grid-btn" title="갤러리 보기">
@@ -1477,9 +1656,25 @@ button, input, select { font-family: inherit; }
         </div>
       </div>
     </div>
+    <div class="nl-row" id="nl-row">
+      <span>자연어 검색 예시</span>
+      <button class="nl-chip" data-nl="제품 고급스럽게">제품 고급스럽게</button>
+      <button class="nl-chip" data-nl="충격 반전">충격 반전</button>
+      <button class="nl-chip" data-nl="비 오는 밤 쓸쓸">비 오는 밤 쓸쓸</button>
+      <button class="nl-chip" data-nl="쇼츠 1초 후킹">쇼츠 1초 후킹</button>
+    </div>
+    <div class="dp-bar" id="dp-bar">
+      <div class="dp-head">
+        <span class="dp-title">DP FILTER</span>
+        <span class="dp-active" id="dp-active">조명 · 렌즈 · 무드 · 화면비로 연출 톤을 좁혀 보세요</span>
+        <button class="mini-btn" id="dp-reset">필터 초기화</button>
+        <button class="mini-btn" id="dp-toggle">접기 ▴</button>
+      </div>
+      <div class="dp-groups" id="dp-groups"></div>
+    </div>
     <div class="result-meta">
-      <span id="recipe-count-label">14개 레시피</span>
-      <span>카드 클릭 시 큰 화면 + 상세 팁 보기</span>
+      <span id="recipe-count-label">30개 표시 중</span>
+      <span id="recipe-match-note">카드 클릭 → 모델별 프롬프트 변환 · 복사</span>
     </div>
     <div class="recipe-grid" id="recipe-grid"></div>
   </section>
@@ -1547,8 +1742,10 @@ button, input, select { font-family: inherit; }
         <div class="pb-group"><span class="pb-label">사운드 · 분위기 (Audio / Mood)</span><div class="pb-chips" id="pb-audio"></div></div>
       </div>
       <div class="panel pb-sticky">
-        <div class="modal-box-lbl" style="margin-bottom:8px;">GENERATED PROMPT</div>
+        <div class="modal-box-lbl" style="margin-bottom:8px;">GENERATED PROMPT · 모델별 변환</div>
+        <div class="model-tabs" id="pb-model-tabs" style="margin-bottom:8px;"></div>
         <div class="pb-output" id="pb-output"></div>
+        <div class="model-tip" id="pb-model-tip" style="margin:-4px 0 12px;"></div>
         <div class="pb-actions">
           <button class="btn-primary" id="pb-copy">프롬프트 복사</button>
           <button class="btn-secondary" id="pb-save">저장함에 담기</button>
@@ -1576,6 +1773,8 @@ button, input, select { font-family: inherit; }
       <a href="https://academy.runwayml.com/guides/prompting-guide" target="_blank" rel="noopener">Runway Academy</a>
       <a href="https://higgsfield.ai/enterprise-help-center/platform/prompting" target="_blank" rel="noopener">Higgsfield Guide</a>
       <a href="https://www.studiobinder.com/camera-shots/camera-movements/" target="_blank" rel="noopener">StudioBinder</a>
+      <a href="recipes/">전체 기법 목록 (SEO)</a>
+      <a href="guides/models-2026.html">모델 비교 가이드</a>
       <a href="https://github.com/handonghyeok966-eng/ai-video-recipes" target="_blank" rel="noopener">GitHub 저장소</a>
     </span>
   </div>
@@ -1592,6 +1791,7 @@ button, input, select { font-family: inherit; }
       </div>
       <h2 class="modal-title" id="modal-title"></h2>
       <div class="modal-en" id="modal-en"></div>
+      <div class="modal-tags" id="modal-tags"></div>
       <div class="modal-box">
         <div class="modal-box-lbl">언제 쓰나</div>
         <div id="modal-need"></div>
@@ -1601,16 +1801,19 @@ button, input, select { font-family: inherit; }
         <div id="modal-feature"></div>
       </div>
       <div>
-        <div class="modal-mode-row">
-          <span class="modal-box-lbl" style="margin:0;">바로 복붙 프롬프트</span>
+        <div class="modal-mode-row" id="modal-mode-row">
+          <span class="modal-box-lbl" style="margin:0;">바로 복붙 프롬프트 · 모델별 변환</span>
           <div class="mode-toggle" id="modal-mode-toggle">
             <button class="mode-btn active" data-mmode="t2v">T2V</button>
             <button class="mode-btn" data-mmode="i2v">I2V</button>
           </div>
         </div>
+        <div class="model-tabs" id="modal-model-tabs"></div>
         <div class="modal-prompt" id="modal-prompt"></div>
+        <div class="model-tip" id="modal-model-tip"></div>
       </div>
       <div class="modal-tip" id="modal-tip"></div>
+      <a class="modal-seo-link" id="modal-seo-link" href="recipes/dolly_in.html" target="_blank" rel="noopener">개별 페이지로 열기 →</a>
       <div class="pb-actions" style="margin-top:auto;">
         <button class="btn-primary" id="modal-copy">프롬프트 복사</button>
         <button class="btn-secondary" id="modal-bm">저장</button>
@@ -1623,14 +1826,43 @@ button, input, select { font-family: inherit; }
 <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true">
   <div class="drawer">
     <div class="drawer-head">
-      <h3>저장한 레시피 · 프롬프트</h3>
+      <h3>샷 리스트 (덱)</h3>
       <button class="mini-btn" id="drawer-close">닫기</button>
+    </div>
+    <div class="deck-bar">
+      <button class="deck-btn primary" id="deck-share">🔗 공유 링크 복사</button>
+      <button class="deck-btn" id="deck-md-copy">📋 마크다운 복사</button>
+      <button class="deck-btn" id="deck-md-dl">⬇ .md 다운로드</button>
+      <button class="deck-btn" id="deck-csv-dl">⬇ CSV 다운로드</button>
+      <button class="deck-btn" id="deck-print">🖨 인쇄 / PDF</button>
     </div>
     <div id="drawer-list" style="display:flex;flex-direction:column;gap:10px;"></div>
   </div>
 </div>
 
+<!-- Shared Deck Modal (URL #deck=id1,id2) -->
+<div class="deck-modal-backdrop" id="deck-backdrop" aria-hidden="true">
+  <div class="deck-modal" role="dialog" aria-modal="true" aria-labelledby="deck-title">
+    <div class="deck-modal-head">
+      <div>
+        <h3 id="deck-title">공유된 샷 리스트</h3>
+        <p class="deck-modal-sub" id="deck-sub"></p>
+      </div>
+      <button class="mini-btn" id="deck-close">닫기</button>
+    </div>
+    <div class="deck-bar" id="deck-modal-bar">
+      <button class="deck-btn primary" id="deck-import">＋ 내 샷 리스트로 가져오기</button>
+      <button class="deck-btn" id="deck-modal-md-copy">📋 마크다운 복사</button>
+      <button class="deck-btn" id="deck-modal-csv">⬇ CSV 다운로드</button>
+      <button class="deck-btn" id="deck-modal-print">🖨 인쇄 / PDF</button>
+      <button class="deck-btn" id="deck-modal-all">전체 보기</button>
+    </div>
+    <div class="deck-modal-list" id="deck-modal-list"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+<div id="print-area"></div>
 
 <script>
 (function() {
@@ -1847,6 +2079,620 @@ button, input, select { font-family: inherit; }
     }
   ];
 
+  // ===== Recipe Metadata (DP tags + model prompt source data) =====
+  const RECIPE_META = {
+  "dolly_in": {
+    "light": [
+      "골든아워"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "감성",
+    "ratio": "9:16",
+    "move": "a slow dolly in push-in toward the subject",
+    "audio": "warm morning room tone, soft footsteps, gentle birdsong outside",
+    "bgm": "soft warm piano pad",
+    "sfx": "subtle cloth rustle and soft footstep",
+    "start": "a medium frame with the subject small inside a sunlit room",
+    "reveal": "an intimate close-up with shallow depth of field",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "dolly_out": {
+    "light": [
+      "로우키"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "쓸쓸",
+    "ratio": "16:9",
+    "move": "a slow dolly out pullback revealing the wide environment",
+    "audio": "low wind, distant city hum, soft reverb",
+    "bgm": "melancholic ambient drone",
+    "sfx": "slow whoosh as the scene opens",
+    "start": "a tight detail on the subject in low light",
+    "reveal": "a wide moody environment that reframes the whole story",
+    "hailuo": "Pull out",
+    "lockedOff": false
+  },
+  "orbit": {
+    "light": [
+      "로우키"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "고급",
+    "ratio": "9:16",
+    "move": "a smooth 180-degree orbit circling the product",
+    "audio": "clean studio room tone, subtle electric hum, crisp product clicks",
+    "bgm": "sleek minimal synth pulse",
+    "sfx": "glassy shimmer and soft click",
+    "start": "a front hero angle of the product on a dark pedestal",
+    "reveal": "a side profile with dramatic rim light wrapping the form",
+    "hailuo": "Orbit",
+    "lockedOff": false
+  },
+  "drone_pullback": {
+    "light": [
+      "골든아워"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "an aerial drone pullback flying backward and upward",
+    "audio": "high altitude wind, distant landscape ambience, soaring air",
+    "bgm": "epic cinematic strings swelling",
+    "sfx": "deep riser and wind whoosh",
+    "start": "a close frame of the tiny subject against the landscape",
+    "reveal": "a vast golden horizon that dwarfs the subject",
+    "hailuo": "Pull out",
+    "lockedOff": false
+  },
+  "pan": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a slow steady horizontal pan from left to right",
+    "audio": "natural outdoor ambience, light breeze, gentle room tone",
+    "bgm": "calm acoustic guitar loop",
+    "sfx": "soft air movement",
+    "start": "the left edge of the wide scene",
+    "reveal": "the full lineup across the frame in natural light",
+    "hailuo": "Pan left",
+    "lockedOff": true
+  },
+  "tilt": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a slow cinematic tilt up from the base to the top",
+    "audio": "open air ambience, faint traffic far below",
+    "bgm": "rising orchestral pad",
+    "sfx": "subtle upward whoosh",
+    "start": "a low detail at the base of the subject",
+    "reveal": "the towering top subject in dramatic low-angle framing",
+    "hailuo": "Tilt up",
+    "lockedOff": true
+  },
+  "tracking": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "코믹/역동",
+    "ratio": "both",
+    "move": "a side tracking shot moving alongside the subject",
+    "audio": "steady footsteps, rushing air, lively street ambience",
+    "bgm": "upbeat driving percussion",
+    "sfx": "rhythmic footfalls and motion whoosh",
+    "start": "a profile view of the moving subject at the frame edge",
+    "reveal": "the subject centered with a motion-blurred background",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "handheld": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "긴장",
+    "ratio": "both",
+    "move": "subtle natural handheld camera movement",
+    "audio": "candid documentary ambience, quiet chatter, natural room noise",
+    "bgm": "raw minimal percussion",
+    "sfx": "soft camera micro-shakes and breath",
+    "start": "an unpolished candid framing of the moment",
+    "reveal": "the authentic moment unfolding with subtle micro-shakes",
+    "hailuo": "Handheld",
+    "lockedOff": false
+  },
+  "whip_pan": {
+    "light": [
+      "네온"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "코믹/역동",
+    "ratio": "9:16",
+    "move": "a fast energetic whip pan transition",
+    "audio": "fast whoosh, sharp air rip, energetic beat drop",
+    "bgm": "punchy fast tempo electronic beat",
+    "sfx": "loud whip whoosh and impact",
+    "start": "scene A centered in frame",
+    "reveal": "scene B snapping into place after a horizontal blur",
+    "hailuo": "Pan left",
+    "lockedOff": false
+  },
+  "crash_zoom": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "표준",
+      "망원"
+    ],
+    "mood": "코믹/역동",
+    "ratio": "9:16",
+    "move": "a sudden fast crash zoom onto the subject",
+    "audio": "sharp zoom whoosh, comedic snap impact, sudden sting",
+    "bgm": "quirky percussion hit",
+    "sfx": "fast zoom whip and comic thud",
+    "start": "a normal medium frame of the subject",
+    "reveal": "a tight close-up on the face or object with sharp impact",
+    "hailuo": "Zoom in",
+    "lockedOff": true
+  },
+  "rack_focus": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "망원"
+    ],
+    "mood": "감성",
+    "ratio": "both",
+    "move": "a smooth rack focus shifting from foreground to background",
+    "audio": "quiet room tone, soft breath, gentle clock tick",
+    "bgm": "delicate solo piano",
+    "sfx": "subtle focus breathing",
+    "start": "a soft foreground object in the lower frame",
+    "reveal": "the background subject falling into sharp focus with creamy bokeh",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "morph": {
+    "light": [
+      "골든아워"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "감성",
+    "ratio": "both",
+    "move": "a seamless slow morph transformation",
+    "audio": "shimmering air, subtle magical swell",
+    "bgm": "dreamy ambient synth swell",
+    "sfx": "sparkling shimmer transformation",
+    "start": "the first frame shape held in the center",
+    "reveal": "the final frame shape emerging with consistent lighting",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "fpv": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "코믹/역동",
+    "ratio": "9:16",
+    "move": "a fast FPV drone fly-through sweeping forward",
+    "audio": "rushing wind, propeller buzz, fast environment pass-by",
+    "bgm": "high energy trap beat",
+    "sfx": "fast fly-by whoosh and air rip",
+    "start": "outside the doorway or alley entrance",
+    "reveal": "deep inside the space at full speed with immersive momentum",
+    "hailuo": "Zoom in",
+    "lockedOff": false
+  },
+  "lipsync": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "감성",
+    "ratio": "9:16",
+    "move": "a steady medium close-up with subtle push-in",
+    "audio": "clean voice recording, soft room tone",
+    "bgm": "minimal lo-fi loop",
+    "sfx": "soft breath and blink",
+    "start": "a medium close-up of the speaker looking at camera",
+    "reveal": "natural lip-sync with subtle blinking and head nods",
+    "hailuo": "Static",
+    "lockedOff": true,
+    "line": "안녕하세요, 오늘 소개할 내용은 바로 이겁니다."
+  },
+  "dolly_zoom": {
+    "light": [
+      "네온"
+    ],
+    "lens": [
+      "표준",
+      "아나모픽"
+    ],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a dolly zoom pushing backward while zooming in",
+    "audio": "rain hitting pavement, distant siren, low tense drone",
+    "bgm": "dark suspense pulse",
+    "sfx": "vertigo swell and low boom",
+    "start": "a medium shot of the shocked figure in a neon rain alley",
+    "reveal": "the background corridor stretching while the subject stays the same size",
+    "hailuo": "Zoom in",
+    "lockedOff": false
+  },
+  "bullet_time": {
+    "light": [
+      "로우키",
+      "역광"
+    ],
+    "lens": [
+      "표준",
+      "매크로"
+    ],
+    "mood": "고급",
+    "ratio": "16:9",
+    "move": "a bullet time arc rotating smoothly around the subject",
+    "audio": "frozen air hum, subtle glass ring, suspended droplet shimmer",
+    "bgm": "cinematic bass swell",
+    "sfx": "time-freeze whoosh and glass chime",
+    "start": "a front angle of the espresso splash frozen mid-air",
+    "reveal": "a 360-degree arc around the suspended droplets in a dark studio spotlight",
+    "hailuo": "Orbit",
+    "lockedOff": false
+  },
+  "timelapse": {
+    "light": [
+      "네온"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a fast smooth hyperlapse pushing forward",
+    "audio": "city time-lapse ambience, compressed traffic hum, shifting wind",
+    "bgm": "driving synth arpeggio",
+    "sfx": "rapid time-lapse clicks and traffic whoosh",
+    "start": "a golden sunset skyline",
+    "reveal": "glowing midnight neon traffic trails under drifting clouds",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "overhead": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "고급",
+    "ratio": "9:16",
+    "move": "a smooth vertical top-down bird's-eye descent",
+    "audio": "soft kitchen ambience, gentle ceramic clinks, quiet morning",
+    "bgm": "light brunch acoustic loop",
+    "sfx": "soft ceramic clink",
+    "start": "a wide top-down frame of the arranged table",
+    "reveal": "a tight flat-lay of the dish with soft morning window shadows",
+    "hailuo": "Tilt down",
+    "lockedOff": true
+  },
+  "low_angle": {
+    "light": [
+      "네온"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "웅장",
+    "ratio": "9:16",
+    "move": "a dramatic low-angle hero push-in looking upward",
+    "audio": "night city rain, distant traffic, low heroic hum",
+    "bgm": "epic rising hero synth",
+    "sfx": "deep bass swell and cloth flutter",
+    "start": "a low frame at knee height showing the glowing skyline",
+    "reveal": "the powerful hero figure towering against the rain-lit skyscrapers",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "dutch_angle": {
+    "light": [
+      "네온",
+      "안개"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "긴장",
+    "ratio": "16:9",
+    "move": "a slow tracking glide with a tilted Dutch angle",
+    "audio": "foggy tunnel ambience, footsteps echoing, dripping water",
+    "bgm": "eerie thriller drone",
+    "sfx": "echoing footsteps and low pulse",
+    "start": "a skewed corridor frame with fog and neon spill",
+    "reveal": "the trench-coated figure walking fast in suspenseful tension",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "snorricam": {
+    "light": [
+      "로우키"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "긴장",
+    "ratio": "9:16",
+    "move": "a body-mounted Snorricam locked onto the subject's face",
+    "audio": "heavy breathing, rapid footsteps, stadium tunnel roar",
+    "bgm": "adrenaline industrial pulse",
+    "sfx": "rushing tunnel blur and heartbeat",
+    "start": "the runner's face fixed in the center of frame",
+    "reveal": "the glowing stadium tunnel blurring rapidly behind the locked face",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "macro_probe": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "매크로"
+    ],
+    "mood": "고급",
+    "ratio": "9:16",
+    "move": "an extreme macro probe lens gliding forward",
+    "audio": "close-up honey drip, warm studio room tone, subtle sticky texture",
+    "bgm": "smooth luxurious ambient pad",
+    "sfx": "soft liquid drip and glass glide",
+    "start": "the outer edge of the golden honeycomb",
+    "reveal": "a razor-sharp macro view deep inside dripping amber honey",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "silhouette": {
+    "light": [
+      "역광",
+      "안개"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "쓸쓸",
+    "ratio": "16:9",
+    "move": "a steady locked-off shot holding on the silhouette",
+    "audio": "misty ocean waves, gentle wind, distant seagulls",
+    "bgm": "poetic solo cello",
+    "sfx": "soft ocean swell and breeze",
+    "start": "a lone figure small against the glowing sunset horizon",
+    "reveal": "a crisp black silhouette outlined in crimson rim light",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "crane_up": {
+    "light": [
+      "골든아워"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "웅장",
+    "ratio": "16:9",
+    "move": "a sweeping vertical crane boom-up rising smoothly",
+    "audio": "twilight wind, distant temple bell, quiet village ambience",
+    "bgm": "grand oriental cinematic strings",
+    "sfx": "rising air whoosh and lantern rustle",
+    "start": "a quiet traditional courtyard with glowing paper lanterns",
+    "reveal": "curved tiled rooftops and misty mountains opening at twilight",
+    "hailuo": "Crane up",
+    "lockedOff": false
+  },
+  "mirror_shot": {
+    "light": [
+      "로우키"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "쓸쓸",
+    "ratio": "both",
+    "move": "a subtle slow push-in framed through the reflection",
+    "audio": "rain streaking on glass, flickering candle crackle, soft piano room",
+    "bgm": "lonely ambient piano",
+    "sfx": "faint rain and candle flicker",
+    "start": "a dark glossy rain-streaked mirror beside a flickering candle",
+    "reveal": "the pianist seen entirely through the reflection",
+    "hailuo": "Push in",
+    "lockedOff": true
+  },
+  "slow_motion": {
+    "light": [
+      "로우키"
+    ],
+    "lens": [
+      "매크로"
+    ],
+    "mood": "고급",
+    "ratio": "9:16",
+    "move": "an ultra slow motion 240fps locked-off shot",
+    "audio": "deep forge roar stretched wide, metallic ring, ember crackle",
+    "bgm": "dramatic cinematic timpani swell",
+    "sfx": "slow-motion hammer clang and ember burst",
+    "start": "the hammer poised above red-hot steel",
+    "reveal": "glowing golden sparks erupting in suspended slow motion",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "match_cut": {
+    "light": [
+      "로우키"
+    ],
+    "lens": [
+      "표준"
+    ],
+    "mood": "웅장",
+    "ratio": "9:16",
+    "move": "a seamless centered match cut transition",
+    "audio": "vinyl crackle, deep space wind, cosmic shimmer",
+    "bgm": "retro-futuristic synth swell",
+    "sfx": "circular whoosh and deep cosmic boom",
+    "start": "a spinning dark vinyl record centered in frame",
+    "reveal": "a glowing overhead spiral galaxy in deep space",
+    "hailuo": "Static",
+    "lockedOff": true
+  },
+  "one_take": {
+    "light": [
+      "네온"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "감성",
+    "ratio": "16:9",
+    "move": "a seamless single-take Steadicam glide",
+    "audio": "live jazz club ambience, warm trumpet notes, crowd murmur",
+    "bgm": "smooth live jazz groove",
+    "sfx": "footstep taps and velvet curtain swish",
+    "start": "a glowing neon jazz club hallway",
+    "reveal": "a velvet-curtained stage with warm trumpet silhouettes",
+    "hailuo": "Tracking",
+    "lockedOff": false
+  },
+  "anamorphic_flare": {
+    "light": [
+      "로우키",
+      "안개"
+    ],
+    "lens": [
+      "아나모픽"
+    ],
+    "mood": "고급",
+    "ratio": "9:16",
+    "move": "a slow push past the headlight with an anamorphic flare",
+    "audio": "misty garage room tone, electric hum, sharp light switch click",
+    "bgm": "sleek futuristic synth bass",
+    "sfx": "electric click and lens flare shimmer",
+    "start": "a sleek electric car headlight in a misty dark garage",
+    "reveal": "a glowing horizontal cyan streak flare across the frame",
+    "hailuo": "Push in",
+    "lockedOff": false
+  },
+  "underwater": {
+    "light": [
+      "자연광"
+    ],
+    "lens": [
+      "광각"
+    ],
+    "mood": "감성",
+    "ratio": "both",
+    "move": "a serene slow drift upward underwater",
+    "audio": "muffled underwater ambience, rising bubbles, shimmering water",
+    "bgm": "dreamy ethereal pads",
+    "sfx": "bubble streams and water shimmer",
+    "start": "deep beneath crystalline turquoise ocean waves",
+    "reveal": "golden sunbeams and rising silver bubbles dancing through clear water",
+    "hailuo": "Tilt up",
+    "lockedOff": false
+  }
+};
+  RECIPES.forEach(r => {
+    r.id = (r.mp4 || '').replace(/\.mp4$/i, '');
+    Object.assign(r, RECIPE_META[r.id] || {});
+  });
+
+  // ===== Model Prompt Tabs / Converters =====
+  const MODEL_TABS = [
+    { id:'base', label:'기본', tip:'기존 T2V/I2V 프롬프트예요. 모델 탭을 누르면 각 모델 전용 문법으로 즉시 변환됩니다.' },
+    { id:'veo', label:'Veo 3.1', tip:'자연스러운 영문 문장 + 카메라 무빙 + 끝에 Audio: 로 환경음·효과음·대사를 적으면 네이티브 오디오가 동기화돼요.' },
+    { id:'kling', label:'Kling 3.0', tip:'Start with [시작 프레임/피사체], then [카메라 움직임] to reveal [끝 프레임/변화] 구조가 공식 권장형이에요.' },
+    { id:'runway', label:'Runway Gen-4.5', tip:'간결한 영화 용어로 무빙을 못 박고 locked-off / progressive reveal로 제어 범위를 명확히 지정하세요.' },
+    { id:'seedance', label:'Seedance 2.5', tip:'0-3s: 타임라인 + (배경음악) + <효과음> + {대사·내레이션} 마크업을 그대로 붙여 넣으면 돼요.' },
+    { id:'hailuo', label:'Hailuo', tip:'[Push in], [Pan left] 같은 대괄호 카메라 명령어를 맨 앞에 두면 Hailuo가 무빙을 정확히 따라가요.' }
+  ];
+
+  function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function trimPeriod(s) { return String(s || '').trim().replace(/\.+$/, ''); }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
+
+  function buildCtx(r) {
+    return {
+      id: r.id || 'custom',
+      prompt: trimPeriod(r.prompt) + '.',
+      move: r.move || 'a smooth controlled camera move',
+      lightText: (r.light || []).join(' + ') || 'cinematic lighting',
+      lensText: (r.lens || []).join(' + ') || 'cinematic lens',
+      audio: r.audio || 'soft ambient room tone, subtle cinematic atmosphere',
+      bgm: r.bgm || 'minimal ambient music',
+      sfx: r.sfx || 'subtle whoosh and room tone',
+      start: r.start || 'the opening frame with the subject clearly placed',
+      reveal: r.reveal || 'the final frame with the camera move completed',
+      hailuo: r.hailuo || 'Static',
+      lockedOff: !!r.lockedOff,
+      line: r.line || '',
+      ratio: r.ratio || ''
+    };
+  }
+
+  function convertPrompt(model, ctx) {
+    if (model === 'veo') {
+      let p = `${ctx.prompt} Audio: ${ctx.audio}.`;
+      if (ctx.ratio === '9:16') p += ' Shot in 9:16 vertical framing.';
+      return p;
+    }
+    if (model === 'kling') {
+      return `Start with ${ctx.start}, then ${ctx.move} to reveal ${ctx.reveal}.`;
+    }
+    if (model === 'runway') {
+      const ctrl = ctx.lockedOff ? 'Locked-off axis with progressive reveal' : 'Progressive reveal with precise camera control';
+      return `${ctx.prompt} Camera: ${ctx.move}. ${ctrl}, single controlled take, no cuts.`;
+    }
+    if (model === 'seedance') {
+      const line = ctx.line || '무대사 (내레이션 생략 가능)';
+      return `0-3s: ${ctx.prompt}\n3-5s: Slow settle on the final frame, motion eases to a stop.\n(${ctx.bgm})\n<${ctx.sfx}>\n{${line}}`;
+    }
+    if (model === 'hailuo') {
+      return `[${ctx.hailuo}] ${ctx.prompt} ${capFirst(ctx.move)}.`;
+    }
+    return ctx.prompt;
+  }
+
   const METHODS = [
     { cat:'기초', title:'T2V (Text-to-Video)', short:'텍스트만으로 새 장면 생성', badge:'b-cyan',
       what:'텍스트 프롬프트만으로 영상과 사운드를 한 번에 뽑는 기본 방식.',
@@ -1991,6 +2837,12 @@ button, input, select { font-family: inherit; }
   let wfDone = {};
   try { savedItems = JSON.parse(localStorage.getItem(LS_SAVED) || '[]'); } catch(e) { savedItems = []; }
   try { wfDone = JSON.parse(localStorage.getItem(LS_WF) || '{}'); } catch(e) { wfDone = {}; }
+  savedItems.forEach(it => {
+    if (!it.id) {
+      const hit = RECIPES.find(r => r.prompt === it.prompt || r.title === it.title);
+      if (hit) it.id = hit.id;
+    }
+  });
 
   let curTab = 'recipes';
   let recipeCat = '전체';
@@ -2000,7 +2852,11 @@ button, input, select { font-family: inherit; }
   let modelCat = '전체';
   let activeModalIdx = -1;
   let modalMode = 't2v';
+  let modalModel = 'base';
   let pbMode = 't2v';
+  let pbModel = 'base';
+  let dpFilter = { light: '', lens: '', mood: '', ratio: '' };
+  let sharedDeckIds = null;
 
   // ===== Shot Size Cheat Sheet (Higgsfield / StudioBinder standard) =====
   const SHOT_SIZES = [
@@ -2062,19 +2918,50 @@ button, input, select { font-family: inherit; }
   function isSavedPrompt(prompt) {
     return savedItems.some(it => it.prompt === prompt);
   }
-  function toggleSave(title, prompt) {
+  function isSavedRecipe(r) {
+    return savedItems.some(it => it.id === r.id || it.prompt === r.prompt);
+  }
+  function toggleSave(title, prompt, id) {
     const idx = savedItems.findIndex(it => it.prompt === prompt);
     if (idx >= 0) {
       savedItems.splice(idx, 1);
-      showToast('저장함에서 뺐어요');
+      showToast('샷 리스트에서 뺐어요');
     } else {
-      savedItems.unshift({ title, prompt, at: Date.now() });
-      showToast('저장함에 담았어요');
+      const rid = id || (RECIPES.find(r => r.prompt === prompt) || {}).id || '';
+      savedItems.unshift({ id: rid, title, prompt, at: Date.now() });
+      showToast('샷 리스트에 담았어요');
     }
     persistSaved();
     renderRecipes();
     renderDrawer();
     updateModalBm();
+  }
+  function savedRecipes() {
+    const out = [];
+    savedItems.forEach(it => {
+      let r = null;
+      if (it.id) r = RECIPES.find(x => x.id === it.id);
+      if (!r) r = RECIPES.find(x => x.prompt === it.prompt);
+      if (r && !out.includes(r)) out.push(r);
+    });
+    return out;
+  }
+  function deckRecipesFromIds(ids) {
+    return (ids || []).map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+  }
+  function ratioLabel(r) {
+    if (r.ratio === '9:16') return '9:16 쇼츠';
+    if (r.ratio === '16:9') return '16:9';
+    return '16:9·9:16 공통';
+  }
+  function dpTagsHtml(r, withNl) {
+    return [
+      `<span class="dp-tag ratio${r.ratio === '9:16' ? ' vertical' : ''}">${ratioLabel(r)}</span>`,
+      ...(r.light || []).map(x => `<span class="dp-tag">${x}</span>`),
+      ...(r.lens || []).map(x => `<span class="dp-tag">${x}</span>`),
+      r.mood ? `<span class="dp-tag">${r.mood}</span>` : '',
+      withNl ? '<span class="dp-tag nl">✨ 자연어 매칭</span>' : ''
+    ].filter(Boolean).join('');
   }
 
   // ===== Stats =====
@@ -2111,10 +2998,115 @@ button, input, select { font-family: inherit; }
       switchTab('recipes');
       document.getElementById('recipe-search').focus();
     } else if (e.key === 'Escape') {
+      if (document.getElementById('deck-backdrop').classList.contains('open')) closeSharedDeck(true);
       closeModal();
       closeDrawer();
     }
   });
+
+  // ===== Natural-Language Search Dictionary =====
+  const NL_GROUPS = [
+    { key:'비 오는 밤·쓸쓸·감성', kws:['비 오는 밤','비오는 밤','비 오는','비오는','비','빗소리','쓸쓸','우울','외로움','외롭','감성','새벽','밤','고독','서정','노을'], ids:['dolly_out','silhouette','mirror_shot','anamorphic_flare','dolly_zoom','dutch_angle'] },
+    { key:'제품·광고·럭셔리', kws:['제품','고급스럽게','고급스러운','고급','광고','명품','럭셔리','화장품','커머스','cf','상업','브랜드'], ids:['orbit','macro_probe','slow_motion','rack_focus','anamorphic_flare','overhead'] },
+    { key:'충격·반전·긴장', kws:['충격','반전','놀람','놀라','깜짝','공포','소름','긴장','현기증','어지러','스릴러','위협','불안'], ids:['dolly_zoom','crash_zoom','dutch_angle','whip_pan','snorricam'] },
+    { key:'웅장·스케일·엔딩', kws:['웅장','스케일','압도','엔딩','여운','오프닝','장엄','대서사','자연','풍경'], ids:['drone_pullback','crane_up','low_angle','timelapse','tilt'] },
+    { key:'빠른·쇼츠·후킹', kws:['빠른','빠르게','빠르고','속도감','쇼츠','숏츠','후킹','1초','틱톡','릴스','전환','템포','짧은','세로'], ids:['fpv','whip_pan','crash_zoom','match_cut','one_take'] },
+    { key:'추격·액션·현장감', kws:['추격','액션','현장감','긴박','전쟁','다큐','실전','스포츠','경기'], ids:['handheld','tracking','snorricam','bullet_time','fpv'] },
+    { key:'대화·인터뷰·브이로그', kws:['대화','인터뷰','브이로그','리뷰','인물','말','설명','유튜브','토크','얼굴'], ids:['lipsync','rack_focus','mirror_shot','dolly_in','handheld'] },
+    { key:'변신·시간·몽환', kws:['변신','성장','시간','흐름','몽환','판타지','꿈','신비','마법','미래'], ids:['morph','timelapse','underwater','slow_motion','match_cut','bullet_time'] }
+  ];
+  const NL_STOP = new Set(['오는','내리는','느낌','장면','영상','컷','샷','분위기','스타일','같은','처럼','때','만들기','용','하고','한','된','을','를','이','가','은','는','의','에','로','으로','와','과','도','좀','더','진짜','아주','매우','무드','shot','video','clip','scene','style','for','with','the','a','of','and','in','on']);
+
+  function nlGroupsForToken(token) {
+    const res = [];
+    NL_GROUPS.forEach(g => {
+      const hit = g.kws.some(kw => kw === token || (token.length >= 2 && kw.length >= 2 && (token.includes(kw) || kw.includes(token))));
+      if (hit) res.push(g);
+    });
+    return res;
+  }
+  function recipeText(r) {
+    return [r.title, r.en, r.cat, r.need, r.feature, r.prompt, r.tip, (r.light || []).join(' '), (r.lens || []).join(' '), r.mood || '', ratioLabel(r), r.move || ''].join(' ').toLowerCase();
+  }
+  function matchRecipe(r, q) {
+    if (!q) return { nl: [] };
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const text = recipeText(r);
+    const reasons = [];
+    for (const t of tokens) {
+      const direct = text.includes(t);
+      const groups = nlGroupsForToken(t);
+      if (direct) {
+        if (groups.length) {
+          const g = groups.find(g => g.ids.includes(r.id));
+          if (g) reasons.push(`${t} → ${g.key}`);
+        }
+        continue;
+      }
+      if (groups.length) {
+        const g = groups.find(g => g.ids.includes(r.id));
+        if (g) { reasons.push(`${t} → ${g.key}`); continue; }
+        return null;
+      }
+      if (NL_STOP.has(t)) continue;
+      return null;
+    }
+    return { nl: reasons };
+  }
+
+  // ===== DP Filters =====
+  const DP_DEFS = [
+    { key:'light', label:'조명', opts:['자연광','골든아워','역광','네온','로우키','안개'] },
+    { key:'lens', label:'렌즈', opts:['광각','표준','망원','매크로','아나모픽'] },
+    { key:'mood', label:'무드', opts:['긴장','웅장','쓸쓸','감성','고급','코믹/역동'] },
+    { key:'ratio', label:'화면비', opts:[{ v:'9:16', l:'📱 9:16 쇼츠·릴스' }, { v:'16:9', l:'🎬 16:9 와이드' }] }
+  ];
+  function renderDpFilters() {
+    const wrap = document.getElementById('dp-groups');
+    wrap.innerHTML = DP_DEFS.map(g => `
+      <div class="dp-row">
+        <span class="dp-key">${g.label}</span>
+        ${g.opts.map(o => {
+          const val = typeof o === 'string' ? o : o.v;
+          const lbl = typeof o === 'string' ? o : o.l;
+          const active = dpFilter[g.key] === val ? ' active' : '';
+          const cy = g.key === 'ratio' ? ' cy' : '';
+          return `<button class="dp-chip${active}${cy}" data-dp-key="${g.key}" data-dp-val="${val}">${lbl}</button>`;
+        }).join('')}
+      </div>
+    `).join('');
+    wrap.querySelectorAll('.dp-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        const k = b.dataset.dpKey, v = b.dataset.dpVal;
+        dpFilter[k] = dpFilter[k] === v ? '' : v;
+        syncDpUi();
+        renderRecipes();
+      });
+    });
+  }
+  function syncDpUi() {
+    document.querySelectorAll('#dp-groups .dp-chip').forEach(b => {
+      b.classList.toggle('active', dpFilter[b.dataset.dpKey] === b.dataset.dpVal);
+    });
+    document.getElementById('shorts-btn').classList.toggle('active', dpFilter.ratio === '9:16');
+    const parts = [];
+    if (dpFilter.light) parts.push('조명 ' + dpFilter.light);
+    if (dpFilter.lens) parts.push('렌즈 ' + dpFilter.lens);
+    if (dpFilter.mood) parts.push('무드 ' + dpFilter.mood);
+    if (dpFilter.ratio) parts.push('화면비 ' + (dpFilter.ratio === '9:16' ? '9:16 쇼츠' : '16:9'));
+    document.getElementById('dp-active').textContent = parts.length ? '선택: ' + parts.join(' · ') : '조명 · 렌즈 · 무드 · 화면비로 연출 톤을 좁혀 보세요';
+  }
+  function resetFilters() {
+    recipeCat = '전체';
+    onlyReal = false;
+    dpFilter = { light:'', lens:'', mood:'', ratio:'' };
+    document.getElementById('recipe-search').value = '';
+    document.querySelectorAll('#recipe-filters .chip').forEach(c => c.classList.toggle('active', c.textContent === '전체'));
+    document.getElementById('only-real-btn').classList.remove('active');
+    document.querySelectorAll('.nl-chip').forEach(c => c.classList.remove('active'));
+    syncDpUi();
+    renderRecipes();
+  }
 
   // ===== Recipes =====
   const recipeCats = ['전체', ...new Set(RECIPES.map(r => r.cat))];
@@ -2131,11 +3123,32 @@ button, input, select { font-family: inherit; }
     rFilterEl.appendChild(b);
   });
 
-  document.getElementById('recipe-search').addEventListener('input', renderRecipes);
+  document.getElementById('recipe-search').addEventListener('input', () => {
+    const v = document.getElementById('recipe-search').value.trim();
+    document.querySelectorAll('.nl-chip').forEach(c => c.classList.toggle('active', c.dataset.nl === v));
+    renderRecipes();
+  });
   document.getElementById('only-real-btn').addEventListener('click', function() {
     onlyReal = !onlyReal;
     this.classList.toggle('active', onlyReal);
     renderRecipes();
+  });
+  document.getElementById('shorts-btn').addEventListener('click', () => {
+    dpFilter.ratio = dpFilter.ratio === '9:16' ? '' : '9:16';
+    syncDpUi();
+    renderRecipes();
+  });
+  document.getElementById('dp-reset').addEventListener('click', resetFilters);
+  document.getElementById('dp-toggle').addEventListener('click', function() {
+    const collapsed = document.getElementById('dp-bar').classList.toggle('collapsed');
+    this.textContent = collapsed ? '펼치기 ▾' : '접기 ▴';
+  });
+  document.querySelectorAll('.nl-chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.getElementById('recipe-search').value = c.dataset.nl;
+      document.querySelectorAll('.nl-chip').forEach(x => x.classList.toggle('active', x === c));
+      renderRecipes();
+    });
   });
   document.getElementById('view-grid-btn').addEventListener('click', function() {
     viewMode = 'grid';
@@ -2168,23 +3181,44 @@ button, input, select { font-family: inherit; }
   function renderRecipes() {
     const q = (document.getElementById('recipe-search').value || '').trim().toLowerCase();
     const grid = document.getElementById('recipe-grid');
+    const nlReasonSet = new Set();
     const items = RECIPES.map((r, i) => ({ r, i })).filter(({ r }) => {
       if (recipeCat !== '전체' && r.cat !== recipeCat) return false;
       if (onlyReal && !r.mp4) return false;
+      if (dpFilter.light && !(r.light || []).includes(dpFilter.light)) return false;
+      if (dpFilter.lens && !(r.lens || []).includes(dpFilter.lens)) return false;
+      if (dpFilter.mood && r.mood !== dpFilter.mood) return false;
+      if (dpFilter.ratio === '9:16' && !(r.ratio === '9:16' || r.ratio === 'both')) return false;
+      if (dpFilter.ratio === '16:9' && !(r.ratio === '16:9' || r.ratio === 'both')) return false;
+      r._nlMatched = false;
       if (!q) return true;
-      return [r.title, r.en, r.cat, r.need, r.feature, r.prompt, r.tip].join(' ').toLowerCase().includes(q);
+      const m = matchRecipe(r, q);
+      if (!m) return false;
+      m.nl.forEach(x => nlReasonSet.add(x));
+      r._nlMatched = m.nl.length > 0;
+      return true;
     });
-    document.getElementById('recipe-count-label').textContent = `${items.length}개 레시피`;
+    document.getElementById('recipe-count-label').textContent = `${items.length}개 표시 중 · 전체 ${RECIPES.length}개`;
+    const noteEl = document.getElementById('recipe-match-note');
+    if (q) {
+      const gkeys = Array.from(new Set(Array.from(nlReasonSet).map(x => x.split(' → ')[1])));
+      noteEl.textContent = gkeys.length ? `✨ 자연어 검색 해석: ${gkeys.join(' · ')} → ${items.length}개 매칭` : `"${q}" 텍스트 검색 → ${items.length}개 매칭`;
+    } else {
+      const nf = ['light','lens','mood','ratio'].filter(k => dpFilter[k]).length;
+      noteEl.textContent = nf ? `DP 필터 ${nf}개 적용 중 · 카드 클릭 → 모델별 프롬프트 변환` : '카드 클릭 → 모델별 프롬프트 변환 · 복사';
+    }
     if (!items.length) {
-      grid.innerHTML = `<div class="empty-state">조건에 맞는 레시피가 없어요. 검색어를 지워 보세요.</div>`;
+      grid.innerHTML = `<div class="empty-state">조건에 맞는 레시피가 없어요. <button class="mini-btn" id="empty-reset" style="margin-left:6px;">필터 초기화</button></div>`;
+      const er = document.getElementById('empty-reset');
+      if (er) er.addEventListener('click', resetFilters);
       return;
     }
     grid.innerHTML = items.map(({ r, i }) => {
-      const saved = isSavedPrompt(r.prompt);
+      const saved = isSavedRecipe(r);
       return `<article class="shot-card" data-idx="${i}">
         <div class="shot-media">
           ${mediaMarkup(r)}
-          <button class="bm-btn ${saved ? 'saved' : ''}" data-bm="${i}" title="${saved ? '저장 취소' : '저장하기'}">
+          <button class="bm-btn ${saved ? 'saved' : ''}" data-bm="${i}" title="${saved ? '샷 리스트에서 빼기' : '샷 리스트에 담기'}">
             <svg viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
           </button>
         </div>
@@ -2195,10 +3229,11 @@ button, input, select { font-family: inherit; }
           </div>
           <div class="shot-en">${r.en}</div>
           <div class="shot-need">${r.need}</div>
+          <div class="shot-tags">${dpTagsHtml(r, r._nlMatched && !!q)}</div>
           <div class="shot-tools">${r.feature}</div>
           <div class="shot-footer">
             <button class="shot-copy-btn" data-copy="${i}">프롬프트 복사</button>
-            <span class="shot-detail-link">상세 보기 →</span>
+            <span class="shot-detail-link">모델별 변환 →</span>
           </div>
         </div>
       </article>`;
@@ -2214,16 +3249,24 @@ button, input, select { font-family: inherit; }
       btn.addEventListener('click', e => {
         e.stopPropagation();
         const r = RECIPES[Number(btn.dataset.copy)];
-        copyText(r.prompt, `${r.title} 프롬프트 복사 완료`);
+        copyText(r.prompt, `${r.title} T2V 프롬프트 복사 완료`);
       });
     });
     grid.querySelectorAll('[data-bm]').forEach(btn => {
       btn.addEventListener('click', e => {
         e.stopPropagation();
         const r = RECIPES[Number(btn.dataset.bm)];
-        toggleSave(r.title, r.prompt);
+        toggleSave(r.title, r.prompt, r.id);
       });
     });
+  }
+
+  // ===== Model Tabs =====
+  function renderModelTabs(wrapId, current, onPick) {
+    const wrap = document.getElementById(wrapId);
+    if (!wrap) return;
+    wrap.innerHTML = MODEL_TABS.map(t => `<button class="model-tab${t.id === current ? ' active' : ''}" data-model="${t.id}">${t.label}</button>`).join('');
+    wrap.querySelectorAll('.model-tab').forEach(b => b.addEventListener('click', () => onPick(b.dataset.model)));
   }
 
   // ===== Detail Modal =====
@@ -2231,11 +3274,25 @@ button, input, select { font-family: inherit; }
   function updateModalBm() {
     if (activeModalIdx < 0) return;
     const r = RECIPES[activeModalIdx];
-    const saved = isSavedPrompt(r.prompt);
+    const saved = isSavedRecipe(r);
     document.getElementById('modal-bm').textContent = saved ? '저장됨 ✓' : '저장';
+  }
+  function modalPromptText(r) {
+    if (modalModel === 'base') return modalMode === 'i2v' ? toI2vPrompt(r) : r.prompt;
+    return convertPrompt(modalModel, buildCtx(r));
+  }
+  function renderModalPrompt() {
+    if (activeModalIdx < 0) return;
+    const r = RECIPES[activeModalIdx];
+    document.getElementById('modal-prompt').textContent = modalPromptText(r);
+    const mt = MODEL_TABS.find(t => t.id === modalModel) || MODEL_TABS[0];
+    document.getElementById('modal-model-tip').innerHTML = `<b>${mt.label}</b><span>${mt.tip}</span>`;
+    document.getElementById('modal-mode-row').style.visibility = modalModel === 'base' ? 'visible' : 'hidden';
+    document.querySelectorAll('#modal-model-tabs .model-tab').forEach(b => b.classList.toggle('active', b.dataset.model === modalModel));
   }
   function openModal(idx) {
     activeModalIdx = idx;
+    modalModel = 'base';
     const r = RECIPES[idx];
     const mm = document.getElementById('modal-media');
     if (r.mp4) {
@@ -2251,12 +3308,14 @@ button, input, select { font-family: inherit; }
     document.getElementById('modal-cat').textContent = r.cat;
     document.getElementById('modal-title').textContent = r.title;
     document.getElementById('modal-en').textContent = r.en;
+    document.getElementById('modal-tags').innerHTML = dpTagsHtml(r, false);
     document.getElementById('modal-need').textContent = r.need;
     document.getElementById('modal-feature').textContent = r.feature;
+    document.getElementById('modal-seo-link').href = `recipes/${r.id}.html`;
     modalMode = 't2v';
     document.querySelectorAll('#modal-mode-toggle .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mmode === 't2v'));
-    document.getElementById('modal-prompt').textContent = r.prompt;
     document.getElementById('modal-tip').textContent = '💡 ' + r.tip;
+    renderModalPrompt();
     updateModalBm();
     modalBd.classList.add('open');
     modalBd.setAttribute('aria-hidden', 'false');
@@ -2275,21 +3334,84 @@ button, input, select { font-family: inherit; }
       if (activeModalIdx < 0) return;
       modalMode = b.dataset.mmode;
       document.querySelectorAll('#modal-mode-toggle .mode-btn').forEach(x => x.classList.toggle('active', x === b));
-      const r = RECIPES[activeModalIdx];
-      document.getElementById('modal-prompt').textContent = modalMode === 'i2v' ? toI2vPrompt(r) : r.prompt;
+      renderModalPrompt();
     });
   });
+  renderModelTabs('modal-model-tabs', 'base', (id) => {
+    modalModel = id;
+    renderModalPrompt();
+  });
   document.getElementById('modal-copy').addEventListener('click', () => {
-    if (activeModalIdx >= 0) copyText(document.getElementById('modal-prompt').textContent, `${modalMode.toUpperCase()} 프롬프트 복사 완료!`);
+    if (activeModalIdx < 0) return;
+    const lbl = modalModel === 'base' ? modalMode.toUpperCase() : (MODEL_TABS.find(t => t.id === modalModel) || {}).label;
+    copyText(document.getElementById('modal-prompt').textContent, `${lbl} 프롬프트 복사 완료!`);
   });
   document.getElementById('modal-bm').addEventListener('click', () => {
     if (activeModalIdx >= 0) {
       const r = RECIPES[activeModalIdx];
-      toggleSave(r.title, r.prompt);
+      toggleSave(r.title, r.prompt, r.id);
     }
   });
 
-  // ===== Saved Drawer =====
+  // ===== Deck Export (Markdown / CSV / Print) =====
+  function buildShareUrl(list) {
+    const ids = (list || savedRecipes()).map(r => r.id).filter(Boolean);
+    if (!ids.length) return '';
+    return location.origin + location.pathname + '#deck=' + ids.join(',');
+  }
+  function exportMarkdown(list) {
+    const lines = [`# SHOTLAB 샷 리스트 (${list.length}컷)`, '', `> ${new Date().toISOString().slice(0, 10)} · SHOTLAB AI 영상 연출 레시피`, ''];
+    list.forEach((r, i) => {
+      lines.push(`- [ ] **${i + 1}. ${r.title}** (\`${r.en}\`)`);
+      lines.push(`  - 카테고리: ${r.cat} · 화면비: ${ratioLabel(r)} · 조명: ${(r.light || []).join('/')} · 렌즈: ${(r.lens || []).join('/')} · 무드: ${r.mood || ''}`);
+      lines.push(`  - 카메라: ${r.move || ''}`);
+      lines.push(`  - 추천 툴: ${r.feature}`);
+      lines.push(`  - T2V 프롬프트: \`${r.prompt}\``);
+      lines.push(`  - I2V 프롬프트: \`${toI2vPrompt(r)}\``);
+      lines.push(`  - 팁: ${r.tip}`);
+      lines.push('');
+    });
+    const customs = savedItems.filter(it => !RECIPES.some(r => r.prompt === it.prompt));
+    if (customs.length) {
+      lines.push('## 커스텀 프롬프트', '');
+      customs.forEach((it, i) => { lines.push(`- [ ] **커스텀 ${i + 1}** — \`${it.prompt}\``); });
+      lines.push('');
+    }
+    const url = buildShareUrl(list);
+    if (url) lines.push(`공유 링크: ${url}`);
+    return lines.join('\n');
+  }
+  function csvCell(v) {
+    const s = String(v == null ? '' : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function exportCsv(list) {
+    const rows = [['번호', '제목', '카테고리', '화면비', '조명', '렌즈', '무드', '추천툴', '프롬프트']];
+    list.forEach((r, i) => rows.push([i + 1, r.title, r.cat, ratioLabel(r), (r.light || []).join('/'), (r.lens || []).join('/'), r.mood || '', r.feature, r.prompt]));
+    return '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+  }
+  function downloadFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function printDeck(list) {
+    const area = document.getElementById('print-area');
+    area.innerHTML = `<h1>SHOTLAB 샷 리스트 (${list.length}컷)</h1>
+      <div class="pr-sub">${new Date().toLocaleDateString('ko-KR')} · ${escapeHtml(buildShareUrl(list))}</div>
+      ${list.map((r, i) => `<div class="pr-item">
+        <div class="pr-num">SHOT ${String(i + 1).padStart(2, '0')} · ${escapeHtml(r.cat)} · ${escapeHtml(ratioLabel(r))}</div>
+        <div class="pr-title"><span class="pr-check"></span>${escapeHtml(r.title)} — ${escapeHtml(r.en)}</div>
+        <div class="pr-meta">조명: ${escapeHtml((r.light || []).join('/'))} · 렌즈: ${escapeHtml((r.lens || []).join('/'))} · 무드: ${escapeHtml(r.mood || '')}<br>추천 툴: ${escapeHtml(r.feature)}</div>
+        <div class="pr-prompt">${escapeHtml(r.prompt)}</div>
+      </div>`).join('')}`;
+    window.print();
+  }
+
+  // ===== Saved Drawer (샷 리스트 / 덱) =====
   const drawerBd = document.getElementById('drawer-backdrop');
   function openDrawer() {
     renderDrawer();
@@ -2303,19 +3425,26 @@ button, input, select { font-family: inherit; }
   function renderDrawer() {
     const list = document.getElementById('drawer-list');
     if (!savedItems.length) {
-      list.innerHTML = `<div class="empty-state" style="padding:28px 16px;">저장한 레시피가 아직 없어요.<br>카드 오른쪽 위 북마크나 빌더에서 담아 보세요.</div>`;
+      list.innerHTML = `<div class="empty-state" style="padding:28px 16px;">샷 리스트가 비어 있어요.<br>카드 오른쪽 위 북마크나 빌더에서 담아 보세요.</div>`;
       return;
     }
-    list.innerHTML = savedItems.map((it, idx) => `
+    list.innerHTML = savedItems.map((it, idx) => {
+      const r = RECIPES.find(x => (it.id && x.id === it.id) || x.prompt === it.prompt);
+      const tags = r ? dpTagsHtml(r, false) : '<span class="dp-tag">커스텀</span>';
+      return `
       <div class="saved-item">
-        <strong style="font-size:13px;">${it.title}</strong>
-        <div class="saved-item-prompt">${it.prompt}</div>
+        <div class="saved-item-meta">
+          <span class="saved-item-num">${String(idx + 1).padStart(2, '0')}</span>
+          <strong style="font-size:13px;">${escapeHtml(it.title)}</strong>
+        </div>
+        <div class="saved-item-meta">${tags}</div>
+        <div class="saved-item-prompt">${escapeHtml(it.prompt)}</div>
         <div class="saved-item-actions">
           <button class="mini-btn" data-sc="${idx}">복사</button>
           <button class="mini-btn danger" data-sd="${idx}">삭제</button>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
     list.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => copyText(savedItems[Number(b.dataset.sc)].prompt)));
     list.querySelectorAll('[data-sd]').forEach(b => b.addEventListener('click', () => {
       savedItems.splice(Number(b.dataset.sd), 1);
@@ -2325,6 +3454,122 @@ button, input, select { font-family: inherit; }
   document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
   document.getElementById('drawer-close').addEventListener('click', closeDrawer);
   drawerBd.addEventListener('click', e => { if (e.target === drawerBd) closeDrawer(); });
+
+  document.getElementById('deck-share').addEventListener('click', () => {
+    const url = buildShareUrl();
+    if (!url) { showToast('공유할 레시피를 먼저 담아 주세요'); return; }
+    copyText(url, '공유 링크 복사 완료 (#deck)');
+  });
+  document.getElementById('deck-md-copy').addEventListener('click', () => {
+    const list = savedRecipes();
+    if (!list.length) { showToast('내보낼 샷이 없어요'); return; }
+    copyText(exportMarkdown(list), '마크다운 복사 완료');
+  });
+  document.getElementById('deck-md-dl').addEventListener('click', () => {
+    const list = savedRecipes();
+    if (!list.length) { showToast('내보낼 샷이 없어요'); return; }
+    downloadFile('shotlab-deck.md', exportMarkdown(list), 'text/markdown;charset=utf-8');
+    showToast('Markdown 파일 다운로드 시작');
+  });
+  document.getElementById('deck-csv-dl').addEventListener('click', () => {
+    const list = savedRecipes();
+    if (!list.length) { showToast('내보낼 샷이 없어요'); return; }
+    downloadFile('shotlab-deck.csv', exportCsv(list), 'text/csv;charset=utf-8');
+    showToast('CSV 파일 다운로드 시작');
+  });
+  document.getElementById('deck-print').addEventListener('click', () => {
+    const list = savedRecipes();
+    if (!list.length) { showToast('인쇄할 샷이 없어요'); return; }
+    printDeck(list);
+  });
+
+  // ===== Shared Deck Modal (#deck=id1,id2) =====
+  const deckBd = document.getElementById('deck-backdrop');
+  function parseDeckHash() {
+    const m = (location.hash || '').match(/^#deck=(.+)$/);
+    if (!m) return null;
+    const ids = decodeURIComponent(m[1]).split(',').map(s => s.trim()).filter(Boolean);
+    const uniq = [];
+    ids.forEach(id => { if (!uniq.includes(id) && RECIPES.some(r => r.id === id)) uniq.push(id); });
+    return uniq.length ? uniq : null;
+  }
+  function renderSharedDeck(ids) {
+    sharedDeckIds = ids;
+    const list = deckRecipesFromIds(ids);
+    document.getElementById('deck-title').textContent = `공유된 샷 리스트 (${list.length}컷)`;
+    document.getElementById('deck-sub').textContent = '링크로 공유된 샷 리스트예요. 내 샷 리스트로 가져오거나 바로 내보낼 수 있어요.';
+    document.getElementById('deck-modal-list').innerHTML = list.map((r, i) => `
+      <div class="deck-row">
+        <div class="deck-row-media"><video src="${r.mp4}" autoplay loop muted playsinline preload="metadata"></video></div>
+        <div class="deck-row-body">
+          <div class="deck-row-title"><span class="saved-item-num">${String(i + 1).padStart(2, '0')}</span>${escapeHtml(r.title)}<span class="dp-tag ratio${r.ratio === '9:16' ? ' vertical' : ''}">${ratioLabel(r)}</span></div>
+          <div class="deck-row-en">${escapeHtml(r.en)} · ${escapeHtml(r.cat)} · ${escapeHtml((r.light || []).join('/'))} · ${escapeHtml((r.lens || []).join('/'))} · ${escapeHtml(r.mood || '')}</div>
+          <div class="deck-row-prompt">${escapeHtml(r.prompt)}</div>
+          <div class="deck-row-acts">
+            <button class="mini-btn" data-deck-copy="${i}">프롬프트 복사</button>
+            <a class="mini-btn" href="recipes/${r.id}.html" target="_blank" rel="noopener" style="text-decoration:none;">개별 페이지 ↗</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('[data-deck-copy]').forEach(b => b.addEventListener('click', () => {
+      const r = list[Number(b.dataset.deckCopy)];
+      copyText(r.prompt, `${r.title} 프롬프트 복사 완료`);
+    }));
+    deckBd.classList.add('open');
+    deckBd.setAttribute('aria-hidden', 'false');
+  }
+  function closeSharedDeck(clearHash) {
+    deckBd.classList.remove('open');
+    deckBd.setAttribute('aria-hidden', 'true');
+    if (clearHash) {
+      history.replaceState(null, '', location.pathname + location.search);
+      sharedDeckIds = null;
+    }
+  }
+  function handleDeckHash() {
+    const ids = parseDeckHash();
+    if (ids) {
+      switchTab('recipes');
+      renderSharedDeck(ids);
+    } else if (sharedDeckIds) {
+      closeSharedDeck(false);
+      sharedDeckIds = null;
+    }
+  }
+  document.getElementById('deck-close').addEventListener('click', () => closeSharedDeck(true));
+  document.getElementById('deck-modal-all').addEventListener('click', () => closeSharedDeck(true));
+  deckBd.addEventListener('click', e => { if (e.target === deckBd) closeSharedDeck(true); });
+  document.getElementById('deck-import').addEventListener('click', () => {
+    if (!sharedDeckIds) return;
+    let added = 0;
+    sharedDeckIds.slice().reverse().forEach(id => {
+      const r = RECIPES.find(x => x.id === id);
+      if (!r) return;
+      if (!savedItems.some(it => it.id === r.id || it.prompt === r.prompt)) {
+        savedItems.unshift({ id: r.id, title: r.title, prompt: r.prompt, at: Date.now() });
+        added++;
+      }
+    });
+    persistSaved(); renderRecipes(); renderDrawer();
+    showToast(added ? `${added}컷을 내 샷 리스트에 담았어요` : '이미 내 샷 리스트에 있어요');
+  });
+  document.getElementById('deck-modal-md-copy').addEventListener('click', () => {
+    const list = deckRecipesFromIds(sharedDeckIds || []);
+    if (!list.length) return;
+    copyText(exportMarkdown(list), '마크다운 복사 완료');
+  });
+  document.getElementById('deck-modal-csv').addEventListener('click', () => {
+    const list = deckRecipesFromIds(sharedDeckIds || []);
+    if (!list.length) return;
+    downloadFile('shotlab-deck.csv', exportCsv(list), 'text/csv;charset=utf-8');
+  });
+  document.getElementById('deck-modal-print').addEventListener('click', () => {
+    const list = deckRecipesFromIds(sharedDeckIds || []);
+    if (!list.length) return;
+    printDeck(list);
+  });
+  window.addEventListener('hashchange', handleDeckHash);
 
   // ===== Methods =====
   const mCats = ['전체', ...new Set(METHODS.map(m => m.cat))];
@@ -2417,17 +3662,49 @@ button, input, select { font-family: inherit; }
       updatePb();
     });
   });
-  function updatePb() {
+  function pbBaseText() {
     const subj = (document.getElementById('pb-subject').value || '').trim();
     if (pbMode === 'i2v') {
       const move = [pbSel.camera, pbSel.shot].filter(Boolean).join(', ');
       const aud = pbSel.audio ? ` ${pbSel.audio}.` : '';
-      document.getElementById('pb-output').textContent =
-        `The camera performs a ${move || 'smooth subtle movement'} while keeping the subject and lighting consistent with the first frame.${aud}`;
-    } else {
-      const parts = [pbSel.shot, pbSel.camera, subj, pbSel.light, pbSel.style, pbSel.audio].filter(Boolean);
-      document.getElementById('pb-output').textContent = parts.join(', ') + '.';
+      return `The camera performs a ${move || 'smooth subtle movement'} while keeping the subject and lighting consistent with the first frame.${aud}`;
     }
+    const parts = [pbSel.shot, pbSel.camera, subj, pbSel.light, pbSel.style, pbSel.audio].filter(Boolean);
+    return parts.join(', ') + '.';
+  }
+  function pbCtx() {
+    const base = pbBaseText();
+    const camVal = pbSel.camera || '';
+    let hailuo = 'Static';
+    if (/dolly in|push-in/i.test(camVal)) hailuo = 'Push in';
+    else if (/dolly out|pullback/i.test(camVal)) hailuo = 'Pull out';
+    else if (/orbital/i.test(camVal)) hailuo = 'Orbit';
+    else if (/drone/i.test(camVal)) hailuo = 'Pull out';
+    else if (/handheld/i.test(camVal)) hailuo = 'Handheld';
+    const moveClean = camVal ? camVal.replace(/^(a|an)\s+/i, '') : 'a smooth controlled camera move';
+    return {
+      id: 'custom',
+      prompt: trimPeriod(base) + '.',
+      move: moveClean,
+      lightText: pbSel.light || 'cinematic lighting',
+      lensText: pbSel.shot || 'cinematic lens',
+      audio: pbSel.audio ? pbSel.audio.replace(/^Audio:\s*/i, '').replace(/\.$/, '') : 'soft ambient room tone, subtle cinematic atmosphere',
+      bgm: 'minimal ambient music',
+      sfx: 'subtle whoosh and room tone',
+      start: 'the opening frame with the subject clearly placed',
+      reveal: 'the final frame after ' + moveClean,
+      hailuo: hailuo,
+      lockedOff: /static/i.test(camVal),
+      line: '',
+      ratio: /9:16/.test(pbSel.shot || '') ? '9:16' : ''
+    };
+  }
+  function updatePb() {
+    const out = pbModel === 'base' ? pbBaseText() : convertPrompt(pbModel, pbCtx());
+    document.getElementById('pb-output').textContent = out;
+    const mt = MODEL_TABS.find(t => t.id === pbModel) || MODEL_TABS[0];
+    document.getElementById('pb-model-tip').innerHTML = `<b>${mt.label}</b><span>${mt.tip}</span>`;
+    document.querySelectorAll('#pb-model-tabs .model-tab').forEach(b => b.classList.toggle('active', b.dataset.model === pbModel));
   }
   mountPb('pb-camera', 'camera');
   mountPb('pb-shot', 'shot');
@@ -2435,9 +3712,12 @@ button, input, select { font-family: inherit; }
   mountPb('pb-style', 'style');
   mountPb('pb-audio', 'audio');
   document.getElementById('pb-subject').addEventListener('input', updatePb);
-  document.getElementById('pb-copy').addEventListener('click', () => copyText(document.getElementById('pb-output').textContent));
-  document.getElementById('pb-save').addEventListener('click', () => toggleSave('커스텀 프롬프트', document.getElementById('pb-output').textContent));
-  updatePb();
+  renderModelTabs('pb-model-tabs', 'base', (id) => { pbModel = id; updatePb(); });
+  document.getElementById('pb-copy').addEventListener('click', () => {
+    const lbl = pbModel === 'base' ? '프롬프트' : (MODEL_TABS.find(t => t.id === pbModel) || {}).label + ' 프롬프트';
+    copyText(document.getElementById('pb-output').textContent, `${lbl} 복사 완료!`);
+  });
+  document.getElementById('pb-save').addEventListener('click', () => toggleSave('커스텀 프롬프트', pbBaseText(), ''));
 
   // ===== Workflows =====
   function renderWorkflows() {
@@ -2469,11 +3749,17 @@ button, input, select { font-family: inherit; }
   }
 
   // Initial render
+  renderDpFilters();
+  syncDpUi();
   renderRecipes();
   renderMethods();
   renderModels();
   renderWorkflows();
+  renderDrawer();
+  updatePb();
+  handleDeckHash();
 })();
+
 </script>
 </body>
 </html>

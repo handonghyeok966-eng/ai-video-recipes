@@ -11,3 +11,9 @@ Cloudflare Pages에 이 저장소를 연결해 정적 사이트로 배포합니�
 - Production branch: `main`
 - Build command: (비움)
 - Build output directory: `/`
+
+## SEO 정적 페이지
+`build_seo.py`가 `index.html`의 RECIPES / RECIPE_META / MODELS를 읽어 개별 기법 페이지(`recipes/{id}.html` 30개), 전체 목록(`recipes/index.html`), 모델 비교 가이드(`guides/models-2026.html`), `sitemap.xml`, `robots.txt`, 포스터(`posters/`)를 생성합니다. 레시피를 수정한 뒤 다시 실행하세요.
+```
+python3 build_seo.py
+```
