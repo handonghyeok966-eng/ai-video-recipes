@@ -3747,6 +3747,15 @@ button:focus:not(:focus-visible) { outline: none; }
 }
 .i23-back:hover { background: rgba(118, 118, 128, 0.36); }
 .i23-back:active { transform: scale(0.96); }
+/* v25: 빌더 단계 화면 상단 '↺ 처음으로' 버튼 (영상·이미지 빌더 공통) */
+.v21-head-row, .i23-head-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v21-back.v21-home, .i23-back.i23-home {
+  border-color: rgba(100, 210, 255, 0.4); background: rgba(10, 132, 255, 0.18); color: #d7f1ff;
+}
+.v21-back.v21-home:hover, .i23-back.i23-home:hover { background: rgba(10, 132, 255, 0.3); }
+@media (max-width: 560px) {
+  .v21-back, .i23-back { height: 44px; padding: 0 15px; font-size: 13px; }
+}
 .i23-eyebrow {
   display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px;
   border-radius: 999px; border: 0.5px solid rgba(255, 255, 255, 0.14);
@@ -4420,7 +4429,10 @@ button:focus:not(:focus-visible) { outline: none; }
       <div class="v21-screen" id="v21-step" hidden>
         <div class="v21-step-head">
           <div class="v21-step-left">
-            <button class="v21-back" id="v21-back" type="button">← 이전 단계</button>
+            <div class="v21-head-row">
+              <button class="v21-back" id="v21-back" type="button">← 이전 단계</button>
+              <button class="v21-back v21-home" id="v21-home" type="button">↺ 처음으로</button>
+            </div>
             <span class="v21-eyebrow">TEXT TO VIDEO</span>
             <h2 class="v21-section-title" id="v21-step-title"></h2>
             <p class="v21-step-copy" id="v21-step-copy"></p>
@@ -4537,7 +4549,10 @@ button:focus:not(:focus-visible) { outline: none; }
       <div class="v21-screen" id="v21-i2v" hidden>
         <div class="v21-step-head">
           <div class="v21-step-left">
-            <button class="v21-back" id="v21-i2v-back" type="button">← 이전 단계</button>
+            <div class="v21-head-row">
+              <button class="v21-back" id="v21-i2v-back" type="button">← 이전 단계</button>
+              <button class="v21-back v21-home" id="v21-i2v-home" type="button">↺ 처음으로</button>
+            </div>
             <span class="v21-eyebrow">IMAGE TO VIDEO</span>
             <h2 class="v21-section-title">이미지는 이미 많은 걸 말하고 있어요</h2>
             <p class="v21-step-copy">여기서는 장면을 고르거나 메모를 적지 않습니다. 이미지와 지시문만 LLM에 넘기면, LLM이 먼저 보고 필요한 것만 물어보게 됩니다.</p>
@@ -4613,7 +4628,10 @@ button:focus:not(:focus-visible) { outline: none; }
       <section class="i23-step-card" id="i23-stepPanel">
         <div class="i23-step-head">
           <div class="i23-step-left">
-            <button class="i23-back" id="i23-prevStepBtn" type="button">← 이전 단계</button>
+            <div class="i23-head-row">
+              <button class="i23-back" id="i23-prevStepBtn" type="button">← 이전 단계</button>
+              <button class="i23-back i23-home" id="i23-homeBtn" type="button">↺ 처음으로</button>
+            </div>
             <span class="i23-eyebrow">IMAGE FLOW</span>
             <h2 class="i23-title" id="i23-stepTitle">어떤 사진을 만들 건가요?</h2>
             <p class="i23-sub" id="i23-stepDescription"></p>
@@ -15902,85 +15920,161 @@ Quality rules:
       return `--tone-a:${tone.a};--tone-b:${tone.b};--tone-glow:${tone.glow};--tone-shape:${tone.shape};`;
     }
 
-    /* SHOTLAB 120종 실사 포스터 매칭 — 주제별 풀 + 구도/분위기 전용 풀 */
-    const I23_POSTER_POOLS = {
-      "thumbnail-person": ["lipsync", "over_the_shoulder", "two_shot_conversation", "bokeh_dream", "neon_noir_glow", "dutch_angle", "crash_zoom", "snorricam", "split_diopter", "freeze_frame"],
-      portrait: ["bokeh_dream", "extreme_closeup_eye", "rim_light_halo", "chiaroscuro_lighting", "silhouette", "reflection_window", "teal_orange", "candlelight_intimate", "rule_of_thirds", "low_angle"],
-      "selfie-sns": ["reflection_window", "neon_puddle_walk", "handheld", "mirror_shot", "golden_dust", "rain_backlit", "bokeh_dream", "low_angle", "dutch_angle", "shutter_drag"],
-      "group-family": ["two_shot_conversation", "over_the_shoulder", "symmetrical_center", "golden_dust", "dawn_horizon", "handheld", "pan", "establishing_shot", "rule_of_thirds", "cowboy_shot"],
-      "fashion-beauty": ["silhouette_dancer", "neon_noir_glow", "chiaroscuro_lighting", "teal_orange", "spotlight_isolation", "slow_motion", "orbit", "rim_light_halo", "dutch_angle", "freeze_frame"],
-      "profile-id": ["rim_light_halo", "bokeh_dream", "symmetrical_center", "spotlight_isolation", "low_angle", "rule_of_thirds", "chiaroscuro_lighting", "teal_orange", "negative_space", "establishing_shot"],
-      product: ["orbit", "macro_probe", "top_down_flatlay", "macro_droplet", "under_glass", "smoke_reveal", "time_freeze_orbit", "slow_motion", "anamorphic_flare", "overhead", "insert_shot", "rack_focus"],
-      "food-drink": ["top_down_flatlay", "macro_droplet", "slow_motion", "overhead", "insert_shot", "candlelight_intimate", "macro_probe", "golden_dust", "rack_focus", "smoke_reveal"],
-      vehicle: ["car_drift_chase", "car_interior_side", "motorcycle_weave", "tracking", "slider_lateral", "anamorphic_flare", "drone_fpv_dive", "pan", "orbit", "macro_probe"],
-      space: ["establishing_shot", "symmetrical_center", "leading_lines", "infinity_mirror", "god_rays", "layered_depth", "spiral_staircase", "spotlight_isolation", "panoramic_ultrawide", "negative_space"],
-      architecture: ["worm_eye_view", "low_angle", "symmetrical_center", "leading_lines", "dutch_angle", "tilt_shift_miniature", "parallax_2d", "panoramic_ultrawide", "spiral_staircase", "establishing_shot"],
-      landscape: ["dawn_horizon", "bird_eye_urban", "panoramic_ultrawide", "timelapse", "whip_tilt_sky", "drone_pullback", "tunnel_exit", "rain_backlit", "snowfall_drift", "god_rays", "underwater", "layered_depth"],
-      travel: ["tracking", "pov_first_person", "handheld", "establishing_shot", "panoramic_ultrawide", "golden_dust", "rain_backlit", "drone_pullback", "tunnel_exit", "neon_puddle_walk"],
-      animal: ["bokeh_dream", "slow_motion", "tracking", "rim_light_halo", "candlelight_intimate", "handheld", "extreme_closeup_eye", "dawn_horizon", "macro_probe", "golden_dust"],
-      workspace: ["top_down_flatlay", "insert_shot", "over_the_shoulder", "rack_focus", "symmetrical_center", "negative_space", "rule_of_thirds", "macro_probe", "layered_depth", "dolly_in"],
-      service: ["floating_camera", "infinity_mirror", "layered_depth", "morph", "orbit", "symmetrical_center", "tilt_shift_miniature", "glass_shatter_dive", "zoom_through", "split_screen"],
-      poster: ["silhouette", "hero_landing_dust", "teal_orange", "neon_noir_glow", "explosion_shockwave", "spotlight_isolation", "freeze_frame", "morph", "chiaroscuro_lighting", "low_angle"],
-      fantasy: ["morph", "underwater", "god_rays", "tunnel_exit", "whip_tilt_sky", "glass_shatter_dive", "jetpack_boost_chase", "floating_camera", "explosion_shockwave", "drone_fpv_dive"],
-      illustration: ["morph", "freeze_frame", "split_screen", "parallax_2d", "zoom_through", "reflection_window", "silhouette_dancer", "tilt_shift_miniature", "mirror_shot", "infinity_mirror"],
-      event: ["spotlight_isolation", "silhouette_dancer", "whip_pan", "zoom_burst", "crash_zoom", "sword_clash_spark", "low_angle", "panoramic_ultrawide", "god_rays", "explosion_shockwave"],
-      broll: ["insert_shot", "golden_dust", "negative_space", "layered_depth", "rain_backlit", "snowfall_drift", "candlelight_intimate", "fire_embers", "tunnel_exit", "foreground_reveal"],
-      "manual-subject": ["establishing_shot", "dolly_in", "bokeh_dream", "rule_of_thirds", "teal_orange", "god_rays", "layered_depth", "silhouette"]
+    /* v25: 이미지 빌더 카드 사진 매칭 — 옵션 설명과 맞는 사진만 쓴다 (기존 포스터 재사용 + 신규 생성 assets/img-builder). */
+    /* 옵션별 전용 사진이 없는 카드는 같은 주제의 대표 사진(subject 이미지)을 보여줘 엉뚱한 스틸컷이 섞이지 않게 한다. */
+    const I23_SUBJECT_IMAGE = {
+      // 주제 카드 21종 대표 사진 (기존 포스터 7 + 신규 생성 14)
+      "thumbnail-person": "posters/lipsync.jpg",
+      "portrait": "posters/bokeh_dream.jpg",
+      "selfie-sns": "assets/img-builder/subj-selfie-sns.jpg",
+      "product": "posters/orbit.jpg",
+      "food-drink": "assets/img-builder/subj-food-drink.jpg",
+      "landscape": "posters/dawn_horizon.jpg",
+      "travel": "assets/img-builder/subj-travel.jpg",
+      "profile-id": "assets/img-builder/subj-profile-id.jpg",
+      "workspace": "assets/img-builder/subj-workspace.jpg",
+      "service": "assets/img-builder/subj-service.jpg",
+      "group-family": "assets/img-builder/subj-group-family.jpg",
+      "fashion-beauty": "assets/img-builder/subj-fashion-beauty.jpg",
+      "animal": "assets/img-builder/subj-animal.jpg",
+      "space": "assets/img-builder/subj-space.jpg",
+      "poster": "assets/img-builder/subj-poster.jpg",
+      "illustration": "assets/img-builder/subj-illustration.jpg",
+      "fantasy": "assets/img-builder/subj-fantasy.jpg",
+      "event": "posters/spotlight_isolation.jpg",
+      "vehicle": "posters/tracking.jpg",
+      "architecture": "posters/worm_eye_view.jpg",
+      "broll": "assets/img-builder/subj-broll.jpg",
     };
-
-    const I23_SUBJECT_CARD = {
-      "thumbnail-person": "lipsync",
-      portrait: "bokeh_dream",
-      "selfie-sns": "reflection_window",
-      "group-family": "two_shot_conversation",
-      "fashion-beauty": "silhouette_dancer",
-      "profile-id": "rim_light_halo",
-      product: "orbit",
-      "food-drink": "top_down_flatlay",
-      vehicle: "car_drift_chase",
-      space: "establishing_shot",
-      architecture: "worm_eye_view",
-      landscape: "dawn_horizon",
-      travel: "tracking",
-      animal: "extreme_closeup_eye",
-      workspace: "insert_shot",
-      service: "floating_camera",
-      poster: "teal_orange",
-      fantasy: "god_rays",
-      illustration: "morph",
-      event: "spotlight_isolation",
-      broll: "golden_dust"
+    const I23_OPTION_IMAGE = {
+      // 공통 구도·분위기, 빛/시간/날씨, 배경, 공간 스타일, 제품·음식 연출 (공통 키는 한 장을 재사용)
+      "comp-close": "posters/bokeh_dream.jpg",
+      "comp-bust": "posters/rim_light_halo.jpg",
+      "comp-medium": "posters/rack_focus.jpg",
+      "comp-wide": "posters/establishing_shot.jpg",
+      "comp-low": "posters/worm_eye_view.jpg",
+      "comp-top": "posters/overhead.jpg",
+      "comp-pov": "posters/pov_first_person.jpg",
+      "comp-symmetry": "posters/symmetrical_center.jpg",
+      "comp-asymmetry": "posters/negative_space.jpg",
+      "comp-poster": "posters/silhouette_dancer.jpg",
+      "land-panorama": "posters/panoramic_ultrawide.jpg",
+      "land-mid": "posters/dawn_horizon.jpg",
+      "land-foreground": "posters/lens_breath.jpg",
+      "land-silhouette": "posters/silhouette.jpg",
+      "land-road": "assets/img-builder/land-road.jpg",
+      "land-top": "posters/tilt_shift_miniature.jpg",
+      "land-framed": "posters/frame_within_frame.jpg",
+      "land-detail": "posters/macro_droplet.jpg",
+      "poster-center": "posters/spotlight_isolation.jpg",
+      "poster-left-space": "posters/rule_of_thirds.jpg",
+      "poster-right-space": "posters/silhouette.jpg",
+      "poster-top-space": "posters/dawn_horizon.jpg",
+      "poster-bottom-space": "assets/img-builder/poster-bottom-space.jpg",
+      "poster-diagonal": "posters/diagonal_axis.jpg",
+      "poster-collage": "posters/split_screen.jpg",
+      "poster-minimal": "posters/negative_space.jpg",
+      "mood-bright": "posters/lipsync.jpg",
+      "mood-clean": "posters/slider_lateral.jpg",
+      "mood-warm": "posters/candlelight_intimate.jpg",
+      "mood-calm": "posters/pan.jpg",
+      "mood-cinematic": "posters/teal_orange.jpg",
+      "mood-dramatic": "posters/chiaroscuro_lighting.jpg",
+      "mood-luxury": "posters/orbit.jpg",
+      "mood-playful": "posters/bird_eye_urban.jpg",
+      "mood-future": "posters/infinity_mirror.jpg",
+      "mood-vintage": "posters/match_cut.jpg",
+      "trust-clear": "posters/tracking_backward.jpg",
+      "trust-friendly": "posters/lipsync.jpg",
+      "trust-premium": "posters/tracking.jpg",
+      "trust-smart": "posters/infinity_mirror.jpg",
+      "trust-human": "posters/two_shot_conversation.jpg",
+      "trust-calm": "posters/slider_lateral.jpg",
+      "trust-bold": "posters/low_angle.jpg",
+      "trust-soft": "posters/golden_dust.jpg",
+      "space-light-morning": "assets/img-builder/light-morning.jpg",
+      "space-light-noon": "assets/img-builder/light-noon.jpg",
+      "space-light-sunset": "assets/img-builder/light-sunset.jpg",
+      "space-light-lamp": "assets/img-builder/light-lamp.jpg",
+      "space-light-window": "assets/img-builder/light-window.jpg",
+      "space-light-soft": "assets/img-builder/light-soft.jpg",
+      "space-light-contrast": "assets/img-builder/light-contrast.jpg",
+      "space-light-night": "assets/img-builder/light-night-interior.jpg",
+      "arch-time-morning": "assets/img-builder/light-morning.jpg",
+      "arch-time-noon": "assets/img-builder/light-noon.jpg",
+      "arch-time-sunset": "assets/img-builder/light-sunset.jpg",
+      "arch-time-bluehour": "assets/img-builder/light-bluehour.jpg",
+      "arch-time-night": "assets/img-builder/light-night.jpg",
+      "arch-time-rain": "assets/img-builder/light-rain.jpg",
+      "arch-time-fog": "assets/img-builder/light-fog.jpg",
+      "arch-time-spring": "assets/img-builder/light-spring.jpg",
+      "land-time-sunrise": "assets/img-builder/light-sunrise.jpg",
+      "land-time-morning": "assets/img-builder/light-morning.jpg",
+      "land-time-noon": "assets/img-builder/light-noon.jpg",
+      "land-time-sunset": "assets/img-builder/light-sunset.jpg",
+      "land-time-bluehour": "assets/img-builder/light-bluehour.jpg",
+      "land-time-night": "assets/img-builder/light-night.jpg",
+      "land-time-rain": "assets/img-builder/light-rain.jpg",
+      "land-time-fog": "assets/img-builder/light-fog.jpg",
+      "land-time-snow": "assets/img-builder/light-snow.jpg",
+      "land-time-wind": "assets/img-builder/light-wind.jpg",
+      "profile-bg-white": "assets/img-builder/pbg-white.jpg",
+      "profile-bg-gray": "assets/img-builder/pbg-gray.jpg",
+      "profile-bg-office": "assets/img-builder/pbg-office.jpg",
+      "profile-bg-window": "assets/img-builder/pbg-window.jpg",
+      "profile-bg-color": "assets/img-builder/pbg-color.jpg",
+      "profile-bg-deep": "assets/img-builder/pbg-deep.jpg",
+      "profile-bg-books": "assets/img-builder/pbg-books.jpg",
+      "profile-bg-minimal": "assets/img-builder/pbg-minimal.jpg",
+      "product-bg-white": "assets/img-builder/prod-bg-white.jpg",
+      "product-bg-color": "assets/img-builder/prod-bg-color.jpg",
+      "product-bg-dark": "assets/img-builder/prod-bg-dark.jpg",
+      "product-bg-natural": "assets/img-builder/prod-bg-natural.jpg",
+      "product-bg-brand": "assets/img-builder/prod-bg-brand.jpg",
+      "product-bg-soft": "assets/img-builder/prod-bg-soft.jpg",
+      "product-bg-texture": "assets/img-builder/prod-bg-texture.jpg",
+      "product-bg-minimal": "assets/img-builder/prod-bg-minimal.jpg",
+      "space-style-minimal": "assets/img-builder/style-minimal.jpg",
+      "space-style-natural": "assets/img-builder/style-natural.jpg",
+      "space-style-nordic": "assets/img-builder/style-nordic.jpg",
+      "space-style-luxury": "assets/img-builder/style-luxury.jpg",
+      "space-style-black": "assets/img-builder/style-black.jpg",
+      "space-style-vintage": "assets/img-builder/style-vintage.jpg",
+      "space-style-color": "assets/img-builder/style-color.jpg",
+      "space-style-cozy": "assets/img-builder/style-cozy.jpg",
+      "space-style-industrial": "assets/img-builder/style-industrial.jpg",
+      "space-style-editorial": "assets/img-builder/style-editorial.jpg",
+      "product-single": "assets/img-builder/prod-pres-single.jpg",
+      "product-angle": "assets/img-builder/prod-pres-angle.jpg",
+      "product-hand": "assets/img-builder/prod-pres-hand.jpg",
+      "product-lifestyle": "assets/img-builder/prod-pres-lifestyle.jpg",
+      "product-set": "assets/img-builder/prod-pres-set.jpg",
+      "product-repeat": "assets/img-builder/prod-pres-repeat.jpg",
+      "product-float": "assets/img-builder/prod-pres-float.jpg",
+      "product-material": "assets/img-builder/prod-pres-material.jpg",
+      "product-beforeafter": "assets/img-builder/prod-pres-beforeafter.jpg",
+      "product-splash": "assets/img-builder/prod-pres-splash.jpg",
+      "food-single": "assets/img-builder/food-pres-single.jpg",
+      "food-table": "assets/img-builder/food-pres-table.jpg",
+      "food-topview": "assets/img-builder/food-pres-topview.jpg",
+      "food-hand": "assets/img-builder/food-pres-hand.jpg",
+      "food-cafe": "assets/img-builder/food-pres-cafe.jpg",
+      "food-close": "assets/img-builder/food-pres-close.jpg",
+      "food-set": "assets/img-builder/food-pres-set.jpg",
+      "food-menu-board": "assets/img-builder/food-pres-menuboard.jpg",
     };
-
-    const I23_POSTER_STEP_OVERRIDES = {
-      composition: ["extreme_closeup_eye", "cowboy_shot", "establishing_shot", "panoramic_ultrawide", "low_angle", "top_down_flatlay", "pov_first_person", "symmetrical_center", "rule_of_thirds", "silhouette"],
-      mood: ["teal_orange", "chiaroscuro_lighting", "golden_dust", "neon_noir_glow", "candlelight_intimate", "dawn_horizon", "silhouette", "black_white_noir", "fire_embers", "snowfall_drift", "god_rays", "rain_backlit"]
-    };
-
-    function i23Hash(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i += 1) h = (h * 31 + str.charCodeAt(i)) >>> 0;
-      return h;
-    }
-
-    function i23PosterFor(step, option) {
-      if (!step || !option) return "establishing_shot";
-      if (option.key === "__direct__") return "arc_shot";
-      if (step.key === "subject") {
-        return I23_SUBJECT_CARD[option.key] || "establishing_shot";
-      }
-      const subjectKey = state.currentSubject || "manual-subject";
-      const pool = I23_POSTER_STEP_OVERRIDES[step.key] || I23_POSTER_POOLS[subjectKey] || I23_POSTER_POOLS["manual-subject"];
-      const resolved = getResolvedOptions(step);
-      let idx = resolved.findIndex((item) => item.key === option.key);
-      if (idx < 0) idx = i23Hash(step.key + ":" + option.key);
-      return pool[idx % pool.length];
+    function i23CardImagePath(step, option) {
+      if (!step || !option) return "";
+      if (option.key === "__direct__") return "posters/arc_shot.jpg";
+      if (step.key === "subject") return I23_SUBJECT_IMAGE[option.key] || "posters/establishing_shot.jpg";
+      return I23_OPTION_IMAGE[option.key] || I23_SUBJECT_IMAGE[state.currentSubject] || "posters/establishing_shot.jpg";
     }
 
     function getCardAssetPath(step, option) {
       if (!step || !option) return "";
-      return `posters/${i23PosterFor(step, option)}.jpg`;
+      return i23CardImagePath(step, option);
     }
+
 
     function renderCardThumb(step, option) {
       const assetPath = getCardAssetPath(step, option);
@@ -16320,6 +16414,8 @@ Quality rules:
         i23GoBack();
       });
 
+      byId("homeBtn").addEventListener("click", () => resetState(true));
+
       byId("copyBtn").addEventListener("click", async () => {
         byId("resultBox").value = buildPromptText();
         try {
@@ -16625,6 +16721,8 @@ Quality rules:
       }
     });
     v21El('v21-result-back')?.addEventListener('click', () => { v21RenderStep(); v21ScrollTop(); });
+    v21El('v21-home')?.addEventListener('click', () => v21ShowChooser(true));
+    v21El('v21-i2v-home')?.addEventListener('click', () => v21ShowChooser(true));
     v21El('v21-reset')?.addEventListener('click', () => v21ShowChooser(true));
     v21El('v21-i2v-back')?.addEventListener('click', () => v21ShowChooser(true));
     v21El('v21-i2v-reset')?.addEventListener('click', () => v21ShowChooser(true));
