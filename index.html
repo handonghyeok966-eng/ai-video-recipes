@@ -4168,6 +4168,7 @@ button:focus:not(:focus-visible) { outline: none; }
   .coach-text { flex: 1 1 100%; }
 }
 </style>
+<link rel="stylesheet" href="assets/shotlab-tools.css">
 </head>
 <body>
 
@@ -4366,6 +4367,9 @@ button:focus:not(:focus-visible) { outline: none; }
     </div>
     <span class="i23-seg-hint" id="builder-seg-hint">장면을 단계별 카드로 고르면 LLM 상담 지시문이 완성됩니다.</span>
   </div>
+
+  <!-- v26: 컨티뉴이티 시트 + 멀티샷 빌더 / 프롬프트 린터 (assets/shotlab-tools.js·css) -->
+  <div id="sl-tools-root"></div>
 
     <div class="v21-builder" id="v21-builder">
       <!-- v24: 원클릭 스타터 프리셋 8종 + 충돌·과다 조합 실시간 경고 -->
@@ -16781,5 +16785,7 @@ Quality rules:
 })();
 
 </script>
+<!-- v26: SHOTLAB 컨티뉴이티·멀티샷 빌더 + 프롬프트 린터 -->
+<script src="assets/shotlab-tools.js" defer></script>
 </body>
 </html>
